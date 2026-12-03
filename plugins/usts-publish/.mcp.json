@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "usts-publish": {
+      "type": "http",
+      "url": "https://publish.usts.ai/mcp"
+    }
+  }
+}

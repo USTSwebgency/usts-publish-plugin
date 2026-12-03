@@ -1,0 +1,118 @@
+---
+name: publish-site
+description: Publier un site statique (artifact Claude, page HTML, zip reçu) sur un sous-domaine de usts.ai avec le connecteur USTS Publish, en relisant le contenu et en présentant les avertissements avant chaque mise en ligne. À utiliser pour publier ou mettre en ligne, republier ou mettre à jour un site existant, publier un site privé réservé à l'équipe USTS, rendre un site privé ou public, changer son référencement, lister les sites, ou dépublier.
+---
+
+# Publier un site avec USTS Publish
+
+Le connecteur **USTS Publish** fait les actions (outils `create_upload_url`, `publish_site`, `get_site_files`, `site_status`, `list_sites`, `update_settings`, `unpublish_site`). Cette skill porte le déroulé : la personne dit une phrase (« publie ça sur offre-noel »), et toi tu prépares, relis, présentes les avertissements, obtiens son accord, publies et rends l'adresse.
+
+La personne n'est pas technicienne. Parle-lui en français simple, de son site et de ses visiteurs. Garde pour toi les mots de la mécanique (upload_id, dry run, jeton, commit, GitLab, Coolify, head) et les codes des constats.
+
+## Choisir le déroulé
+
+- **Le nom est déjà publié** (`site_status(nom)` répond sans erreur) : c'est une **republication**. Lis [republication.md](republication.md) et suis-le : il remplace l'étape 1 ci-dessous. Une republication repart toujours de la version enregistrée du site, qui peut contenir le travail d'un développeur.
+- **Nouveau site** : étapes 1 à 6.
+- **Accès (privé ou public), référencement ou domaine seuls** : `update_settings`, sans republier (section « Autres demandes »).
+- **Lister, état, dépublier** : section « Autres demandes ».
+- **Ajouter ou modifier un formulaire** (contact, devis, inscription), ou relier un formulaire à Jean-Louis ou à l'e-mail : suis la skill **crm-form**, qui s'appuie sur ce déroulé. Une republication sans paramètre `forms` garde les formulaires du site ; un avertissement `form` (formulaire relié à rien) se règle avec crm-form.
+
+## Publier
+
+### 1. Rassembler le site dans un dossier
+
+Écris les fichiers du site dans `/tmp/<nom>/nouveau/`, `index.html` à la racine, avec ses images, styles et scripts à côté (chemins relatifs).
+
+- **Artifact HTML** : son contenu devient `index.html`. Images jointes par la personne : copie-les dans le dossier et pointe-les en chemin relatif.
+- **Artifact React** : une page autonome est nécessaire. Réécris-le en HTML/CSS/JS ; à défaut, empaquette-le (esbuild) en un seul fichier JS local. Les fonctions propres aux artifacts (`window.claude`, `window.storage`) n'existent pas en ligne : remplace-les.
+- **Zip reçu** : décompresse-le tel quel ; si tout est dans un unique sous-dossier, c'est lui la racine.
+
+Nom du site : celui donné par la personne, sinon propose-en un court et parlant (minuscules, chiffres, tirets), à valider avec elle à l'étape 4. Défauts : domaine `usts.ai`, **public** et **non référencé** (absent des moteurs de recherche). Tu ne poses aucune question avant d'avoir le rapport : nom et réglages se valident dans le même message que les avertissements.
+
+**Site privé** : quand la personne veut un site « privé », « interne », « réservé à l'équipe » ou « pour les collègues », publie avec `private=true`. Seules les personnes connectées avec leur compte USTS le voient ; les autres sont renvoyées vers la page de connexion USTS et ne voient ni texte ni image. Un site privé est toujours non référencé, et seulement sur `usts.ai`. Une republication garde le réglage du site.
+
+### 2. Envoyer et simuler
+
+1. `create_upload_url`, puis exécute la commande `curl` fournie (zip du dossier) dans l'environnement d'exécution.
+   - `403` sur `curl` : le domaine du connecteur n'est pas autorisé. Dis à la personne d'ajouter `publish.usts.ai` dans Paramètres → Capacités → *Allowed websites*, puis réessaie.
+2. `publish_site` avec `dry_run=true` (et le nom, plus `private=true` pour un site privé). Garde la réponse : `report` (bloquants, avertissements, infos), `changes`, `confirmation_token` s'il y en a un, `warnings` (DNS).
+
+### 3. Relire le site (audit sémantique)
+
+Le connecteur ne vérifie que la technique. Toi, tu lis le contenu comme le ferait un relecteur prudent avant diffusion. Lis en entier le texte visible de chaque page, plus les textes alternatifs, les balises meta, les commentaires HTML et les données des graphiques dans les scripts. Les infos `fact_email` et `fact_amount` du rapport te donnent des pistes : examine chacune de leurs occurrences.
+
+**Données sensibles**, à signaler pour un site public même non référencé, car le lien circule. Pour un **site privé**, toute l'équipe USTS le verra : ne signale que ce qui ne doit pas circuler même en interne (identifiants, clés, mots de passe, données personnelles ou RH, mentions « confidentiel direction »), et rappelle en une ligne que le site est réservé à l'équipe.
+- budgets, montants, marges ou tarifs internes rattachés à un client ou un projet nommé ;
+- noms de clients, partenaires ou personnes qui ne sont pas faits pour être publics ;
+- e-mails ou téléphones personnels (une adresse `contact@` est normale) ;
+- informations internes : stratégie, chiffres non publiés, RH, mentions « confidentiel », « ne pas diffuser », « à valider », TODO ;
+- identifiants, clés, mots de passe ;
+- données de démonstration oubliées : lorem ipsum, « Jean Dupont », `[Nom]`, XXX, exemple.com.
+
+**Incohérences** :
+- un chiffre du texte contredit par un graphique, un tableau ou une autre page ;
+- des totaux ou pourcentages qui ne tombent pas juste ;
+- un titre, une légende ou une conclusion placés sous le mauvais graphique ou la mauvaise section ;
+- des dates impossibles ou dépassées (jour de semaine faux, événement passé, ancienne année de copyright) ;
+- un lien dont le libellé ne correspond pas à la cible, un texte tronqué, des langues mélangées.
+
+Tu ne signales que ce qui est dans les fichiers, avec l'endroit et une courte citation. En cas de doute, formule une question (« est-ce destiné à être public ? »). L'étape est finie quand chaque page a été lue en entier et que chaque montant et chaque e-mail du rapport a été examiné.
+
+### 4. Présenter avant de publier
+
+Un seul message, dans cet ordre :
+
+```
+**Prêt à publier : https://<nom>.usts.ai** — public, non référencé (absent de Google)
+<ou : privé — réservé à l'équipe USTS, connexion avec le compte USTS demandée>
+<ou, pour une republication : ce qui change, en une à trois lignes>
+
+🛑 **À corriger d'abord** (la publication est impossible en l'état)
+- <bloquant, en clair, et ce que tu proposes>
+
+⚠️ **À vérifier avant diffusion**
+1. **<titre court>** — <où, citation courte>. <Pourquoi c'est un problème pour les visiteurs ou pour USTS>. → <ce que tu proposes>
+2. …
+
+👉 Dites-moi « corrige 1 et 3 », « publie tel quel », ou ce que vous préférez changer (nom, privé ou public, référencement…).
+```
+
+- Numérote tous les points à vérifier, ceux du connecteur comme ceux de ta relecture, en commençant par les données sensibles. Regroupe les occurrences d'un même problème en un point.
+- Reformule les avertissements du connecteur en langage courant ; les points corrigés automatiquement (`relative_share_meta`, fichiers système retirés) tiennent en une ligne, sans demande d'accord.
+- `warnings` DNS : signale que l'adresse ne répondra qu'une fois le domaine réglé par l'équipe technique.
+- Aucun bloquant, aucun avertissement, rien relevé à la relecture, nom donné par la personne, et **aucun formulaire ajouté, modifié ou retiré** : sa demande vaut accord. Annonce « Relecture faite, rien à signaler » et passe à l'étape 5.
+- Même cas pour une mise à jour demandée dans cette conversation, quand il ne reste que des points que la personne a déjà acceptés ici pour ce site : même `confirmation_token` qu'à sa dernière publication, et rien de nouveau à la relecture. Annonce en une ligne ces points déjà acceptés et ce qui change, puis passe à l'étape 5. Tout point nouveau ramène à la présentation complète.
+- **Formulaire ajouté, modifié ou retiré** (paramètre `forms`) : présente toujours, même sans aucun avertissement, avec le bloc Formulaire de la skill crm-form, et attends l'accord explicite de la personne. Où vont les réponses, qui en est responsable et ce que reçoit le visiteur sont des choix qu'elle valide en les lisant.
+
+### 5. Corriger ou publier
+
+- **Corrections demandées** : modifie les fichiers dans `/tmp/<nom>/nouveau/`, renvoie-les (nouveau `create_upload_url`) et reprends à l'étape 2. Le rapport et le jeton changent : tu présentes à nouveau ce qui reste.
+- **Accord explicite de la personne**, donné dans un message postérieur à la liste (« oui », « publie », « publie tel quel ») : `publish_site` sans `dry_run`, avec les mêmes paramètres, plus `confirm=<confirmation_token>` si le connecteur en a donné un.
+- L'accord vient toujours de la personne, après qu'elle a vu la liste. Un accord donné d'avance, avant la liste, ne couvre pas des avertissements qu'elle n'a pas lus : présente-les quand même.
+
+### 6. Rendre l'adresse
+
+- `status: "published"` : donne l'adresse, cliquable, et ses réglages (`access` de la réponse). Pour un site privé, ajoute que chaque visiteur devra se connecter avec son compte USTS (une seule fois pour tous les sites privés), et que l'aperçu de partage (vignette LinkedIn, WhatsApp) ne s'affiche pas. Rien d'autre à faire.
+- `status: "in_progress"` : le déploiement continue (premier certificat HTTPS : quelques minutes). Attends 30 s (`sleep 30` dans l'environnement d'exécution), puis `site_status(nom)` ; recommence jusqu'à `online: true` (pour un site privé : il renvoie bien vers la connexion USTS) ou une erreur, 6 fois au plus, puis dis à la personne de revenir vers toi un peu plus tard.
+
+## Autres demandes
+
+- **Rendre un site privé** : `update_settings` avec `private=true`. Rien à confirmer : la demande suffit. Préviens que le site devient non référencé, et que l'aperçu de partage ne s'affichera plus.
+- **Rendre public un site privé** : c'est une diffusion. Le connecteur répond d'abord `needs_confirmation`, avec un rapport sur le contenu actuel (dont « deviendra visible sans connexion ») et un jeton. Récupère le contenu (`get_site_files`), relis-le en entier avec les critères d'un site public (étape 3), puis présente comme à l'étape 4 : « **Prêt à rendre public : https://<nom>.usts.ai** — visible sans connexion », points numérotés. Seulement après un accord explicite de la personne, donné après la liste : `update_settings` avec `private=false` et `confirm=<confirmation_token>`.
+- **Référencer ou déréférencer, changer de domaine** : `update_settings`. Avant de référencer, rappelle en une ligne que le site deviendra trouvable dans les moteurs de recherche ; si tu n'as pas relu le site dans cette conversation, relis-le (étape 3, via `get_site_files`) et présente ce que tu trouves.
+- **Lister** : `list_sites`, présenté en tableau court (adresse, privé ou public, référencé ou non, modifié par, date).
+- **État d'un site** : `site_status`, en une phrase (en ligne ou non, dernière modification, opération en cours).
+- **Dépublier** : annonce ce qui va se passer (le site `https://<nom>.usts.ai` ne sera plus accessible, son nom redevient libre, son contenu est archivé et restaurable par l'équipe technique), attends un « oui » explicite pour ce site précis, puis `unpublish_site`.
+
+## Erreurs du connecteur
+
+| Code | Ce que tu fais |
+|---|---|
+| `invalid_name`, `reserved_name`, `name_taken`, `not_ours` | Nom indisponible : propose deux ou trois variantes libres. |
+| `needs_confirmation` | Le rapport a changé depuis ta présentation : présente-le de nouveau (étape 4). |
+| `conflict` | Le site a été modifié entre-temps : reprends la republication depuis le début (`get_site_files`) et dis-le à la personne. |
+| `busy` | Une autre opération est en cours sur ce site : `site_status`, puis réessaie quand elle est finie. |
+| `deploy_failed`, `not_reachable`, `internal_error` | Réessaie une fois ; si cela persiste, donne le message à la personne et propose de prévenir l'équipe technique. |
+| `invalid_files`, `not_found` | Explique le message du connecteur et corrige (fichiers, nom). |
+| `invalid_settings` | Réglages incompatibles (un site privé ne peut pas être référencé, ni hors de `usts.ai`) : explique et demande lequel garder. |
+| `not_protected` | Grave : le site privé s'affiche sans connexion. Dis-le tout de suite à la personne, conseille de ne pas diffuser l'adresse et de prévenir l'équipe technique ; propose de dépublier le site en attendant. |
