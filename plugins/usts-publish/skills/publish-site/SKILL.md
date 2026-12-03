@@ -5,7 +5,7 @@ description: Publier un site statique (artifact Claude, page HTML, zip reçu) su
 
 # Publier un site avec USTS Publish
 
-Le connecteur **USTS Publish** fait les actions (outils `create_upload_url`, `publish_site`, `get_site_files`, `site_status`, `list_sites`, `update_settings`, `unpublish_site`). Cette skill porte le déroulé : la personne dit une phrase (« publie ça sur offre-noel »), et toi tu prépares, relis, présentes les avertissements, obtiens son accord, publies et rends l'adresse.
+Le connecteur **USTS Publish** fait les actions (outils `create_upload_url`, `publish_site`, `get_site_files`, `site_status`, `list_sites`, `update_settings`, `unpublish_site`, `whoami`). Cette skill porte le déroulé : la personne dit une phrase (« publie ça sur offre-noel »), et toi tu prépares, relis, présentes les avertissements, obtiens son accord, publies et rends l'adresse.
 
 La personne n'est pas technicienne. Parle-lui en français simple, de son site et de ses visiteurs. Garde pour toi les mots de la mécanique (upload_id, dry run, jeton, commit, GitLab, Coolify, head) et les codes des constats.
 
@@ -66,6 +66,7 @@ Un seul message, dans cet ordre :
 **Prêt à publier : https://<nom>.usts.ai** — public, non référencé (absent de Google)
 <ou : privé — réservé à l'équipe USTS, connexion avec le compte USTS demandée>
 <ou, pour une republication : ce qui change, en une à trois lignes>
+Publié au nom de : <acting_as de la réponse>
 
 🛑 **À corriger d'abord** (la publication est impossible en l'état)
 - <bloquant, en clair, et ce que tu proposes>
@@ -80,8 +81,9 @@ Un seul message, dans cet ordre :
 - Numérote tous les points à vérifier, ceux du connecteur comme ceux de ta relecture, en commençant par les données sensibles. Regroupe les occurrences d'un même problème en un point.
 - Reformule les avertissements du connecteur en langage courant ; les points corrigés automatiquement (`relative_share_meta`, fichiers système retirés) tiennent en une ligne, sans demande d'accord.
 - `warnings` DNS : signale que l'adresse ne répondra qu'une fois le domaine réglé par l'équipe technique.
-- Aucun bloquant, aucun avertissement, rien relevé à la relecture, nom donné par la personne, et **aucun formulaire ajouté, modifié ou retiré** : sa demande vaut accord. Annonce « Relecture faite, rien à signaler » et passe à l'étape 5.
+- Aucun bloquant, aucun avertissement, rien relevé à la relecture, nom donné par la personne, et **aucun formulaire ajouté, modifié ou retiré** : sa demande vaut accord. Annonce « Relecture faite, rien à signaler — publication au nom de <acting_as> » et passe à l'étape 5.
 - Même cas pour une mise à jour demandée dans cette conversation, quand il ne reste que des points que la personne a déjà acceptés ici pour ce site : même `confirmation_token` qu'à sa dernière publication, et rien de nouveau à la relecture. Annonce en une ligne ces points déjà acceptés et ce qui change, puis passe à l'étape 5. Tout point nouveau ramène à la présentation complète.
+- **Identité** : `acting_as` est la personne qui signera la publication (commits, journal, Jean-Louis). Montre-la toujours. Si la personne dit que ce n'est pas elle (compte Claude partagé avec un collègue), ne publie pas : explique-lui de reconnecter le connecteur avec son propre compte USTS (page du plugin USTS Publish, ligne `usts-publish` : déconnecter puis *Connect*), puis reprends à l'étape 2.
 - **Formulaire ajouté, modifié ou retiré** (paramètre `forms`) : présente toujours, même sans aucun avertissement, avec le bloc Formulaire de la skill crm-form, et attends l'accord explicite de la personne. Où vont les réponses, qui en est responsable et ce que reçoit le visiteur sont des choix qu'elle valide en les lisant.
 
 ### 5. Corriger ou publier
@@ -92,7 +94,7 @@ Un seul message, dans cet ordre :
 
 ### 6. Rendre l'adresse
 
-- `status: "published"` : donne l'adresse, cliquable, et ses réglages (`access` de la réponse). Pour un site privé, ajoute que chaque visiteur devra se connecter avec son compte USTS (une seule fois pour tous les sites privés), et que l'aperçu de partage (vignette LinkedIn, WhatsApp) ne s'affiche pas. Rien d'autre à faire.
+- `status: "published"` : donne l'adresse, cliquable, ses réglages (`access` de la réponse) et au nom de qui elle a été publiée (`acting_as`). Pour un site privé, ajoute que chaque visiteur devra se connecter avec son compte USTS (une seule fois pour tous les sites privés), et que l'aperçu de partage (vignette LinkedIn, WhatsApp) ne s'affiche pas. Rien d'autre à faire.
 - `status: "in_progress"` : le déploiement continue (premier certificat HTTPS : quelques minutes). Attends 30 s (`sleep 30` dans l'environnement d'exécution), puis `site_status(nom)` ; recommence jusqu'à `online: true` (pour un site privé : il renvoie bien vers la connexion USTS) ou une erreur, 6 fois au plus, puis dis à la personne de revenir vers toi un peu plus tard.
 
 ## Autres demandes
@@ -101,6 +103,7 @@ Un seul message, dans cet ordre :
 - **Rendre public un site privé** : c'est une diffusion. Le connecteur répond d'abord `needs_confirmation`, avec un rapport sur le contenu actuel (dont « deviendra visible sans connexion ») et un jeton. Récupère le contenu (`get_site_files`), relis-le en entier avec les critères d'un site public (étape 3), puis présente comme à l'étape 4 : « **Prêt à rendre public : https://<nom>.usts.ai** — visible sans connexion », points numérotés. Seulement après un accord explicite de la personne, donné après la liste : `update_settings` avec `private=false` et `confirm=<confirmation_token>`.
 - **Référencer ou déréférencer, changer de domaine** : `update_settings`. Avant de référencer, rappelle en une ligne que le site deviendra trouvable dans les moteurs de recherche ; si tu n'as pas relu le site dans cette conversation, relis-le (étape 3, via `get_site_files`) et présente ce que tu trouves.
 - **Lister** : `list_sites`, présenté en tableau court (adresse, privé ou public, référencé ou non, modifié par, date).
+- **Au nom de qui je publie** (« sous quel compte ? », « c'est bien moi ? ») : `whoami`, en une phrase. Si ce n'est pas la personne, même explication que pour l'identité à l'étape 4.
 - **État d'un site** : `site_status`, en une phrase (en ligne ou non, dernière modification, opération en cours).
 - **Dépublier** : annonce ce qui va se passer (le site `https://<nom>.usts.ai` ne sera plus accessible, son nom redevient libre, son contenu est archivé et restaurable par l'équipe technique), attends un « oui » explicite pour ce site précis, puis `unpublish_site`.
 
@@ -119,4 +122,4 @@ Un seul message, dans cet ordre :
 
 ---
 
-Plugin USTS Publish, version 1.20261203.911. Si la personne demande quelle version d'USTS Publish elle utilise, donne ce numéro.
+Plugin USTS Publish, version 1.20261203.937. Si la personne demande quelle version d'USTS Publish elle utilise, donne ce numéro.
