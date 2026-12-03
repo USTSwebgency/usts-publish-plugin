@@ -48,14 +48,13 @@ Question à choix « Quelle page de démo ? » :
 
 Explique en trois lignes ce que chaque réglage change pour les visiteurs, et dis que, en temps normal, Claude ne demande que ce que la personne n'a pas précisé (« publie ça en privé sur offre-noel » ne pose aucune question).
 
-Puis une seule question à choix, avec les questions du tableau « Choix de publication » de publish-site, adaptées à la démo :
-- **Nom de l'adresse** : `demo-<prénom>` (recommandé) et une ou deux variantes (`demo-<prénom>-<thème>`). Le prénom vient de `whoami`, en minuscules et sans accent.
-- **Qui peut voir le site** : **Public** (recommandé pour la démo : tout le monde peut l'ouvrir avec le lien) ou **Privé** (équipe USTS seulement, chaque visiteur se connecte avec son compte USTS).
-- Seulement pour un site public :
-  - **Domaine** : **usts.ai** ou **innov.cool**. Un site privé est toujours sur usts.ai.
-  - **Présence dans Google** : **Non référencé** (recommandé pour une démo : seules les personnes qui ont le lien le trouvent) ou **Référencé**.
+Puis pose les quatre questions de l'étape 0 de publish-site, dans un seul appel, adaptées à la démo :
+1. **Quelle adresse pour le site ?** `demo-<prénom>` (recommandé) et une ou deux variantes (`demo-<prénom>-<thème>`). Le prénom vient de `whoami`, en minuscules et sans accent.
+2. **Sur quel domaine ?** **usts.ai** (recommandé) ou **innov.cool**.
+3. **Référencer le site dans Google ?** **Non** (recommandé pour une démo) ou **Oui**.
+4. **Protéger le site par une connexion ?** **Non** (recommandé pour la démo : tout le monde peut l'ouvrir avec le lien) ou **Oui** (réservé à l'équipe USTS, connexion avec le compte USTS).
 
-Si une question ne s'affiche pas en même temps que les autres parce qu'elle dépend d'une réponse (domaine et référencement après « Public »), pose-la dans un second appel.
+Explique ensuite en une ligne qu'un site protégé est toujours sur usts.ai et jamais référencé, si la personne a fait ce choix.
 
 ## 4. Publier, en expliquant
 
@@ -108,4 +107,4 @@ Un souci ou une question : Thomas.
 
 ---
 
-Plugin USTS Publish, version 1.20261203.1056. Si la personne demande quelle version d'USTS Publish elle utilise, donne ce numéro.
+Plugin USTS Publish, version 1.20261203.1112. Si la personne demande quelle version d'USTS Publish elle utilise, donne ce numéro.

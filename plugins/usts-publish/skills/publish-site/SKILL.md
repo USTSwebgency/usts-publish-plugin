@@ -12,7 +12,7 @@ La personne n'est pas technicienne. Parle-lui en français simple, de son site e
 ## Choisir le déroulé
 
 - **Le nom est déjà publié** (`site_status(nom)` répond sans erreur) : c'est une **republication**. Lis [republication.md](republication.md) et suis-le : il remplace l'étape 1 ci-dessous. Une republication repart toujours de la version enregistrée du site, qui peut contenir le travail d'un développeur.
-- **Nouveau site** : étapes 1 à 6.
+- **Nouveau site** : étapes 0 à 6. L'étape 0 (adresse, domaine, référencement, protection) passe toujours en premier.
 - **Accès (privé ou public), référencement ou domaine seuls** : `update_settings`, sans republier (section « Autres demandes »).
 - **Lister, état, dépublier** : section « Autres demandes ».
 - **Ajouter ou modifier un formulaire** (contact, devis, inscription), ou relier un formulaire à Jean-Louis ou à l'e-mail : suis la skill **crm-form**, qui s'appuie sur ce déroulé. Une republication sans paramètre `forms` garde les formulaires du site ; un avertissement `form` (formulaire relié à rien) se règle avec crm-form.
@@ -28,6 +28,23 @@ Quand la personne doit choisir entre quelques options (domaine, accès, suite à
 
 ## Publier
 
+### 0. Demander l'adresse et les réglages
+
+Nouveau site seulement : une republication garde l'adresse et les réglages du site. Avant tout le reste, même avant de rassembler les fichiers, demande à la personne comment publier, avec **quatre questions distinctes, toujours les mêmes, dans un seul appel** de l'outil de questions à choix (section « Poser une question à choix »). Sans cet outil, pose les quatre en liste numérotée, dans un seul message, et attends la réponse.
+
+| # | Question | Options (la première est recommandée) |
+|---|---|---|
+| 1 | **Quelle adresse pour le site ?** | deux ou trois noms courts et parlants que tu proposes d'après le contenu (minuscules, chiffres, tirets) ; la personne peut en écrire un autre dans « Autre » |
+| 2 | **Sur quel domaine ?** | **usts.ai** (`<nom>.usts.ai`) · **innov.cool** (`<nom>.innov.cool`) |
+| 3 | **Référencer le site dans Google ?** | **Non** : seules les personnes qui ont le lien le trouvent · **Oui** : il apparaît dans les moteurs de recherche |
+| 4 | **Protéger le site par une connexion ?** | **Non** : toute personne qui a le lien le voit · **Oui** : réservé à l'équipe USTS, chaque visiteur se connecte avec son compte USTS |
+
+- Chaque question reste séparée : ne fusionne pas deux questions en une, ne remplace pas une question par une mention dans la description d'une option, et ne saute pas une question parce que la réponse par défaut te paraît évidente.
+- Une question n'est retirée que si la demande y répond déjà explicitement : « sur offre-noel.innov.cool » règle les questions 1 et 2, « en privé » ou « réservé à l'équipe » la 4, « visible dans Google » la 3. Si la demande règle les quatre, ne pose rien.
+- **Réponses incompatibles** : un site protégé n'est jamais référencé, et il est toujours sur usts.ai. Si la personne a répondu « Oui » à la 4 et « Oui » à la 3 ou « innov.cool » à la 2, explique-le en une phrase et pose une question à choix pour trancher : **Protégé, sur usts.ai, non référencé** ou **Public** avec les réglages qu'elle a choisis.
+- **Le site a un formulaire** (balise `<form>`, champs à remplir, bouton « Envoyer ») ou la demande en ajoute un : dès ces quatre réponses reçues, pose dans un second appel les quatre questions du formulaire de la skill **crm-form** (étape 1 : où vont les réponses, adresse de réception, suivi dans Jean-Louis, accusé de réception), puis suis crm-form pour le relier. Un site avec un formulaire n'est jamais publié sans savoir où vont ses réponses. Une republication garde les formulaires du site et ne repose pas ces questions, sauf si la personne veut les changer.
+- Garde ces réponses pour toute la suite : nom → `name`, domaine → `domain`, référencement → `indexed`, protection → `private`, à chaque appel de `publish_site`. Rappelle-les toutes les quatre dans la présentation de l'étape 4.
+
 ### 1. Rassembler le site dans un dossier
 
 Écris les fichiers du site dans `/tmp/<nom>/nouveau/`, `index.html` à la racine, avec ses images, styles et scripts à côté (chemins relatifs).
@@ -35,17 +52,6 @@ Quand la personne doit choisir entre quelques options (domaine, accès, suite à
 - **Artifact HTML** : son contenu devient `index.html`. Images jointes par la personne : copie-les dans le dossier et pointe-les en chemin relatif.
 - **Artifact React** : une page autonome est nécessaire. Réécris-le en HTML/CSS/JS ; à défaut, empaquette-le (esbuild) en un seul fichier JS local. Les fonctions propres aux artifacts (`window.claude`, `window.storage`) n'existent pas en ligne : remplace-les.
 - **Zip reçu** : décompresse-le tel quel ; si tout est dans un unique sous-dossier, c'est lui la racine.
-
-**Choix de publication** (nouveau site seulement : une republication garde les réglages du site). Ce que dit la demande est acquis : « sur offre-noel.innov.cool » fixe le nom et le domaine, « en privé », « pour l'équipe » fixe l'accès, « visible dans Google » le référencement. Pour ce qui n'est pas dit, pose une seule série de questions à choix (section « Poser une question à choix »), avant l'étape 2 :
-
-| Question | Options (la première est recommandée) | Quand la poser |
-|---|---|---|
-| Nom de l'adresse | deux ou trois noms courts et parlants que tu proposes (minuscules, chiffres, tirets) | nom non donné |
-| Qui peut voir le site | **Public** (toute personne qui a le lien) · **Privé** (équipe USTS seulement, connexion avec le compte USTS) | accès non précisé |
-| Domaine | **usts.ai** · **innov.cool** | site public, domaine non précisé |
-| Présence dans Google | **Non référencé** (seules les personnes qui ont le lien) · **Référencé** (trouvable dans les moteurs de recherche) | site public, référencement non précisé |
-
-Si la demande précise tout, ne pose aucune question. Les réglages choisis sont rappelés dans la présentation de l'étape 4.
 
 **Site privé** : quand la personne veut un site « privé », « interne », « réservé à l'équipe » ou « pour les collègues », publie avec `private=true`. Seules les personnes connectées avec leur compte USTS le voient ; les autres sont renvoyées vers la page de connexion USTS et ne voient ni texte ni image. Un site privé est toujours non référencé, et seulement sur `usts.ai`. Une republication garde le réglage du site.
 
@@ -81,8 +87,8 @@ Tu ne signales que ce qui est dans les fichiers, avec l'endroit et une courte ci
 Un seul message, dans cet ordre :
 
 ```
-**Prêt à publier : https://<nom>.usts.ai** — public, non référencé (absent de Google)
-<ou : privé — réservé à l'équipe USTS, connexion avec le compte USTS demandée>
+**Prêt à publier : https://<nom>.<domaine>**
+Référencé dans Google : <oui / non> · Protégé par une connexion : <non / oui, réservé à l'équipe USTS>
 <ou, pour une republication : ce qui change, en une à trois lignes>
 Publié au nom de : <acting_as de la réponse>
 
@@ -142,4 +148,4 @@ Publié au nom de : <acting_as de la réponse>
 
 ---
 
-Plugin USTS Publish, version 1.20261203.1056. Si la personne demande quelle version d'USTS Publish elle utilise, donne ce numéro.
+Plugin USTS Publish, version 1.20261203.1112. Si la personne demande quelle version d'USTS Publish elle utilise, donne ce numéro.
