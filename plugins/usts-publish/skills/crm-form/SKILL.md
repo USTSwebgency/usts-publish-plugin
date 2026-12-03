@@ -117,4 +117,4 @@ Si la personne signale qu'une réponse n'est pas arrivée : vérifie avec `site_
 
 ---
 
-Plugin USTS Publish, version 1.20261203.1142. Si la personne demande quelle version d'USTS Publish elle utilise, donne ce numéro.
+Plugin USTS Publish, version 1.20261203.1147. Si la personne demande quelle version d'USTS Publish elle utilise, donne ce numéro.

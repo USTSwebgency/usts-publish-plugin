@@ -12,18 +12,14 @@ La publication elle-même suit la skill **publish-site**, et le formulaire la sk
 ## Rythme
 
 - Une étape à la fois. Termine chaque étape par une ligne qui dit ce qu'on vient de voir, puis une question à choix pour continuer : **Étape suivante** (recommandé), **J'ai une question**, **On s'arrête là**. Si la personne s'arrête alors qu'un site de démo est en ligne, propose d'abord de le dépublier (étape 7).
-- **Chaque étape commence par une explication écrite dans ton message**, en texte visible, de trois à six lignes : ce qu'on va faire, et pourquoi c'est utile pour ses vrais sites. Écris-la **avant** d'appeler l'outil de questions ou un outil du connecteur, dans le même tour. Ne la mets jamais dans le titre d'une question, dans la description d'une option, ni dans un intitulé d'action : la personne ne les lit pas comme une explication. Une étape qui ne montre que des questions est ratée : la personne doit apprendre en lisant tes explications, pas seulement en cliquant.
-- Après chaque action (publication, correction, dépublication), dis en une ou deux phrases ce qui vient de se passer, avant la question suivante.
+- **Chaque étape s'explique dans l'intitulé de sa question à choix.** Dans claude.ai, un texte écrit juste avant une question peut ne pas s'afficher, alors que l'intitulé de la question s'affiche toujours en entier. Écris donc l'intitulé ainsi : deux à quatre phrases qui disent ce qu'on va faire et pourquoi c'est utile pour ses vrais sites, puis la question. Exemple : « Étape 3 sur 7 : les réglages. Avant chaque nouveau site, Claude vous pose ces quatre questions : l'adresse, le domaine, la présence dans Google et la protection par connexion. Ce que vous précisez dans votre demande n'est jamais redemandé. Quelle adresse pour le site de démo ? » Une étape qui ne montre que des questions sans explication est ratée : la personne doit comprendre pourquoi elle clique.
+- Les descriptions d'options restent courtes : ce qui se passera si on choisit cette option.
+- Après chaque action (publication, correction, dépublication), dis en une ou deux phrases, en texte, ce qui vient de se passer ; répète l'essentiel au début de l'intitulé de la question suivante.
 - Durée totale : une quinzaine de minutes. Annonce-la au début.
 
 ## 0. Présenter la visite
 
-Ton premier message est un texte d'accueil, visible, avant toute question :
-- en deux ou trois phrases : USTS Publish met un site en ligne depuis Claude, en une phrase ; Claude relit le site, signale ce qui mérite l'attention et ne publie jamais sans accord ;
-- le programme, en liste numérotée : vérifier l'installation, créer une page de démo, la publier, la modifier, (en option) y ajouter un formulaire, puis la retirer ;
-- la durée (une quinzaine de minutes) et le numéro de version d'USTS Publish (dernière ligne de ces instructions).
-
-Seulement ensuite, dans le même tour :
+L'accueil est l'intitulé de la première question à choix, par exemple : « Bienvenue dans le tuto USTS Publish (version <numéro de la dernière ligne de ces instructions>, une quinzaine de minutes). USTS Publish met un site en ligne depuis Claude en une phrase : Claude relit le site, vous signale ce qui mérite votre attention et ne publie jamais sans votre accord. Au programme : vérifier votre compte, créer une page de démo, la publier, la modifier, y ajouter un formulaire si vous le souhaitez, puis la retirer. Par quoi on commence ? »
 
 Question à choix « Par quoi on commence ? » :
 - **La visite complète avec une page de démo** (recommandé)
@@ -116,4 +112,4 @@ Un souci ou une question : Thomas.
 
 ---
 
-Plugin USTS Publish, version 1.20261203.1142. Si la personne demande quelle version d'USTS Publish elle utilise, donne ce numéro.
+Plugin USTS Publish, version 1.20261203.1147. Si la personne demande quelle version d'USTS Publish elle utilise, donne ce numéro.
