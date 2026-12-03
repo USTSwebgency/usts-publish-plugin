@@ -17,6 +17,15 @@ La personne n'est pas technicienne. Parle-lui en français simple, de son site e
 - **Lister, état, dépublier** : section « Autres demandes ».
 - **Ajouter ou modifier un formulaire** (contact, devis, inscription), ou relier un formulaire à Jean-Louis ou à l'e-mail : suis la skill **crm-form**, qui s'appuie sur ce déroulé. Une republication sans paramètre `forms` garde les formulaires du site ; un avertissement `form` (formulaire relié à rien) se règle avec crm-form.
 
+## Poser une question à choix
+
+Quand la personne doit choisir entre quelques options (domaine, accès, suite à donner aux avertissements, version à garder…), utilise l'outil de questions à choix de ton interface s'il en a un (par exemple `AskUserQuestion`, ou les boutons de choix de claude.ai) : la personne clique au lieu d'écrire. Sinon, pose la même question en liste numérotée.
+
+- Regroupe dans un seul appel toutes les questions du moment (quatre au plus), chacune avec deux à quatre options.
+- Mets la réponse conseillée en premier, avec « (recommandé) », et une description d'une ligne par option qui dit ce que la personne verra ou ce qui se passera pour ses visiteurs.
+- Ne demande pas ce que la personne a déjà dit, ni ce qui ne se pose pas (pas de choix de domaine pour un site privé).
+- Une réponse donnée en cliquant vaut une réponse écrite : c'est un accord explicite si l'option le dit clairement (« Publier tel quel sur https://offre-noel.usts.ai »).
+
 ## Publier
 
 ### 1. Rassembler le site dans un dossier
@@ -27,7 +36,16 @@ La personne n'est pas technicienne. Parle-lui en français simple, de son site e
 - **Artifact React** : une page autonome est nécessaire. Réécris-le en HTML/CSS/JS ; à défaut, empaquette-le (esbuild) en un seul fichier JS local. Les fonctions propres aux artifacts (`window.claude`, `window.storage`) n'existent pas en ligne : remplace-les.
 - **Zip reçu** : décompresse-le tel quel ; si tout est dans un unique sous-dossier, c'est lui la racine.
 
-Nom du site : celui donné par la personne, sinon propose-en un court et parlant (minuscules, chiffres, tirets), à valider avec elle à l'étape 4. Défauts : domaine `usts.ai`, **public** et **non référencé** (absent des moteurs de recherche). Tu ne poses aucune question avant d'avoir le rapport : nom et réglages se valident dans le même message que les avertissements.
+**Choix de publication** (nouveau site seulement : une republication garde les réglages du site). Ce que dit la demande est acquis : « sur offre-noel.innov.cool » fixe le nom et le domaine, « en privé », « pour l'équipe » fixe l'accès, « visible dans Google » le référencement. Pour ce qui n'est pas dit, pose une seule série de questions à choix (section « Poser une question à choix »), avant l'étape 2 :
+
+| Question | Options (la première est recommandée) | Quand la poser |
+|---|---|---|
+| Nom de l'adresse | deux ou trois noms courts et parlants que tu proposes (minuscules, chiffres, tirets) | nom non donné |
+| Qui peut voir le site | **Public** (toute personne qui a le lien) · **Privé** (équipe USTS seulement, connexion avec le compte USTS) | accès non précisé |
+| Domaine | **usts.ai** · **innov.cool** | site public, domaine non précisé |
+| Présence dans Google | **Non référencé** (seules les personnes qui ont le lien) · **Référencé** (trouvable dans les moteurs de recherche) | site public, référencement non précisé |
+
+Si la demande précise tout, ne pose aucune question. Les réglages choisis sont rappelés dans la présentation de l'étape 4.
 
 **Site privé** : quand la personne veut un site « privé », « interne », « réservé à l'équipe » ou « pour les collègues », publie avec `private=true`. Seules les personnes connectées avec leur compte USTS le voient ; les autres sont renvoyées vers la page de connexion USTS et ne voient ni texte ni image. Un site privé est toujours non référencé, et seulement sur `usts.ai`. Une republication garde le réglage du site.
 
@@ -78,10 +96,12 @@ Publié au nom de : <acting_as de la réponse>
 👉 Dites-moi « corrige 1 et 3 », « publie tel quel », ou ce que vous préférez changer (nom, privé ou public, référencement…).
 ```
 
+- Avec un outil de questions à choix, remplace la dernière ligne par une question « Que fait-on ? ». Ses options sont **Tout corriger puis me remontrer le site** (recommandé dès qu'un point touche des données sensibles), **Publier tel quel sur https://<nom>.<domaine>** et **Choisir les points à corriger**. Pour cette dernière option, la personne répond ensuite par écrit, par exemple « 1 et 3 ». S'il n'y a qu'un bloquant, ne propose pas de publier.
+
 - Numérote tous les points à vérifier, ceux du connecteur comme ceux de ta relecture, en commençant par les données sensibles. Regroupe les occurrences d'un même problème en un point.
 - Reformule les avertissements du connecteur en langage courant ; les points corrigés automatiquement (`relative_share_meta`, fichiers système retirés) tiennent en une ligne, sans demande d'accord.
 - `warnings` DNS : signale que l'adresse ne répondra qu'une fois le domaine réglé par l'équipe technique.
-- Aucun bloquant, aucun avertissement, rien relevé à la relecture, nom donné par la personne, et **aucun formulaire ajouté, modifié ou retiré** : sa demande vaut accord. Annonce « Relecture faite, rien à signaler — publication au nom de <acting_as> » et passe à l'étape 5.
+- Aucun bloquant, aucun avertissement, rien relevé à la relecture, nom donné ou choisi par la personne, et **aucun formulaire ajouté, modifié ou retiré** : sa demande vaut accord. Annonce « Relecture faite, rien à signaler — publication au nom de <acting_as> » et passe à l'étape 5.
 - Même cas pour une mise à jour demandée dans cette conversation, quand il ne reste que des points que la personne a déjà acceptés ici pour ce site : même `confirmation_token` qu'à sa dernière publication, et rien de nouveau à la relecture. Annonce en une ligne ces points déjà acceptés et ce qui change, puis passe à l'étape 5. Tout point nouveau ramène à la présentation complète.
 - **Identité** : `acting_as` est la personne qui signera la publication (commits, journal, Jean-Louis). Montre-la toujours. Si la personne dit que ce n'est pas elle (compte Claude partagé avec un collègue), ne publie pas : explique-lui de reconnecter le connecteur avec son propre compte USTS (page du plugin USTS Publish, ligne `usts-publish` : déconnecter puis *Connect*), puis reprends à l'étape 2.
 - **Formulaire ajouté, modifié ou retiré** (paramètre `forms`) : présente toujours, même sans aucun avertissement, avec le bloc Formulaire de la skill crm-form, et attends l'accord explicite de la personne. Où vont les réponses, qui en est responsable et ce que reçoit le visiteur sont des choix qu'elle valide en les lisant.
@@ -105,13 +125,13 @@ Publié au nom de : <acting_as de la réponse>
 - **Lister** : `list_sites`, présenté en tableau court (adresse, privé ou public, référencé ou non, modifié par, date).
 - **Au nom de qui je publie** (« sous quel compte ? », « c'est bien moi ? ») : `whoami`, en une phrase. Si ce n'est pas la personne, même explication que pour l'identité à l'étape 4.
 - **État d'un site** : `site_status`, en une phrase (en ligne ou non, dernière modification, opération en cours).
-- **Dépublier** : annonce ce qui va se passer (le site `https://<nom>.usts.ai` ne sera plus accessible, son nom redevient libre, son contenu est archivé et restaurable par l'équipe technique), attends un « oui » explicite pour ce site précis, puis `unpublish_site`.
+- **Dépublier** : annonce ce qui va se passer (le site `https://<nom>.usts.ai` ne sera plus accessible, son nom redevient libre, son contenu est archivé et restaurable par l'équipe technique), attends un « oui » explicite pour ce site précis, puis `unpublish_site`. Avec un outil de questions à choix : options **Dépublier https://<nom>.<domaine>** et **Le garder en ligne**.
 
 ## Erreurs du connecteur
 
 | Code | Ce que tu fais |
 |---|---|
-| `invalid_name`, `reserved_name`, `name_taken`, `not_ours` | Nom indisponible : propose deux ou trois variantes libres. |
+| `invalid_name`, `reserved_name`, `name_taken`, `not_ours` | Nom indisponible : propose deux ou trois variantes libres, en question à choix. |
 | `needs_confirmation` | Le rapport a changé depuis ta présentation : présente-le de nouveau (étape 4). |
 | `conflict` | Le site a été modifié entre-temps : reprends la republication depuis le début (`get_site_files`) et dis-le à la personne. |
 | `busy` | Une autre opération est en cours sur ce site : `site_status`, puis réessaie quand elle est finie. |
@@ -122,4 +142,4 @@ Publié au nom de : <acting_as de la réponse>
 
 ---
 
-Plugin USTS Publish, version 1.20261203.937. Si la personne demande quelle version d'USTS Publish elle utilise, donne ce numéro.
+Plugin USTS Publish, version 1.20261203.1056. Si la personne demande quelle version d'USTS Publish elle utilise, donne ce numéro.

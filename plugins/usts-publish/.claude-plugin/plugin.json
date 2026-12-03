@@ -1,7 +1,7 @@
 {
   "name": "usts-publish",
   "displayName": "USTS Publish",
-  "version": "1.20261203.937",
+  "version": "1.20261203.1056",
   "description": "Publier des sites sur usts.ai depuis Claude, avec relecture avant chaque mise en ligne, sites privés réservés à l'équipe et formulaires reliés à Jean-Louis. Réservé à l'équipe USTS (connexion avec le compte USTS).",
   "author": {
     "name": "USTS"

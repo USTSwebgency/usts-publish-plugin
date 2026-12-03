@@ -8,16 +8,16 @@ les membres autorisés peuvent publier.
 
 ## Installer (une seule fois)
 
-1. Dans Claude : *Customize → Plugins → Add → Add marketplace*, saisir `USTSwebgency/usts-publish-plugin`,
-   puis activer *Sync automatically*.
+1. Dans Claude : *Customize → Plugins → Add → Add marketplace*, saisir `USTSwebgency/usts-publish-plugin`.
 2. Installer le plugin « USTS Publish ».
 3. Onglet *Connectors* du plugin → *Connect* → se connecter avec son compte USTS.
 4. *Settings → Capabilities* : exécution de code activée, et `publish.usts.ai` dans *Allowed websites*.
 
-Les mises à jour arrivent ensuite d'elles-mêmes.
+Mettre à jour : *Plugins → Add → Manage marketplaces*, menu « … » de
+`usts-publish-plugin`, *Check for updates*.
 
 Dans Claude Code : `/plugin install usts-publish --marketplace USTSwebgency/usts-publish-plugin`.
 
 ---
 
-Version 1.20261203.937. Ce dépôt est une copie publiée depuis le GitLab d'USTS : ne pas le modifier ici.
+Version 1.20261203.1056. Ce dépôt est une copie publiée depuis le GitLab d'USTS : ne pas le modifier ici.
