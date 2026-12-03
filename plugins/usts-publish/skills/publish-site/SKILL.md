@@ -116,3 +116,7 @@ Un seul message, dans cet ordre :
 | `invalid_files`, `not_found` | Explique le message du connecteur et corrige (fichiers, nom). |
 | `invalid_settings` | Réglages incompatibles (un site privé ne peut pas être référencé, ni hors de `usts.ai`) : explique et demande lequel garder. |
 | `not_protected` | Grave : le site privé s'affiche sans connexion. Dis-le tout de suite à la personne, conseille de ne pas diffuser l'adresse et de prévenir l'équipe technique ; propose de dépublier le site en attendant. |
+
+---
+
+Plugin USTS Publish, version 1.20261203.911. Si la personne demande quelle version d'USTS Publish elle utilise, donne ce numéro.

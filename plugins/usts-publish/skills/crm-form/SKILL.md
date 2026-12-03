@@ -102,3 +102,7 @@ Constats propres aux formulaires dans le rapport :
 Donne l'adresse, rappelle où vont les réponses et où les retrouver dans Jean-Louis (**Clients → Prospects B2B**, étiquette « Formulaire · nom du site », filtres *Origine*, *Site du formulaire* et *Campagne* ; « Sans responsable » pour les leads à attribuer), et propose à la personne de **faire elle-même un essai** avec sa propre adresse e-mail : il créera une vraie fiche dans Jean-Louis (à supprimer ensuite si besoin) et enverra les e-mails prévus. N'envoie pas de réponse d'essai toi-même sans qu'elle le demande.
 
 Si la personne signale qu'une réponse n'est pas arrivée : vérifie avec `site_status` que le formulaire est bien défini (`forms`), puis oriente vers l'équipe technique avec le nom du site, du formulaire, et l'heure de l'envoi.
+
+---
+
+Plugin USTS Publish, version 1.20261203.911. Si la personne demande quelle version d'USTS Publish elle utilise, donne ce numéro.
