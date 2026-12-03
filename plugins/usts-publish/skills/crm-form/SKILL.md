@@ -26,14 +26,19 @@ Il te faut, pour chaque formulaire :
 6. **Campagne** (facultatif) : un nom de campagne par défaut (« Salon 2026 », « Offre de Noël ») pour retrouver ces leads dans Jean-Louis. Les liens de campagne avec `utm_campaign` (e-mailing, LinkedIn, publicité) sont reconnus tout seuls et priment.
 7. **Consentement RGPD** : la case est toujours présente, avec un texte (« J'accepte qu'USTS utilise ces informations pour me recontacter au sujet de ma demande. »). Le lien vers une **politique de confidentialité** est facultatif : mets-le si le site en a déjà une, sans le demander sinon.
 
-Ne demande que ce que la personne n'a pas déjà dit. Pose toutes tes questions **en une seule fois**, avec une proposition par défaut pour chacune, pour que la personne puisse répondre « ok ».
+**Les quatre questions du formulaire**, toujours les mêmes, dans un seul appel de l'outil de questions à choix (section « Poser une question à choix » de la skill **publish-site**), sans en attendre une pour décider des suivantes. Sans cet outil, pose les quatre en liste numérotée, dans un seul message.
 
-- Les questions qui ont peu de réponses possibles passent par l'outil de questions à choix (voir la section « Poser une question à choix » de la skill **publish-site**), quatre au plus par appel :
-  - **Où vont les réponses** : **Les deux** (recommandé), **Jean-Louis**, **E-mail** ;
-  - **Accusé de réception** : **Oui**, avec le texte proposé, ou **Non** ;
-  - **Responsable des leads** : **Moi** (avec son adresse), **À attribuer** (visible de toute l'équipe), ou une autre personne, saisie dans « Autre » ;
-  - **Campagne** : **Sans campagne** ou un nom que tu proposes.
-- Les champs du formulaire et les adresses qui reçoivent les e-mails se demandent par écrit, dans le même message, avec ta proposition.
+| # | Question | Options (la première est recommandée) |
+|---|---|---|
+| 1 | **Où vont les réponses des visiteurs ?** | **Les deux** : fiche prospect dans Jean-Louis et e-mail à l'équipe · **Jean-Louis** seulement · **E-mail** seulement |
+| 2 | **Quelle adresse reçoit les réponses par e-mail ?** (description : « avec Jean-Louis seul, elle est prévenue s'il est indisponible ») | **Moi** (l'adresse donnée par `whoami`) · une adresse d'équipe déjà présente sur le site, s'il y en a une ; une autre se saisit dans « Autre ». Adresses `@usts.fr`, `@usts.ai` ou `@innov.cool` uniquement |
+| 3 | **Qui suit les demandes dans Jean-Louis ?** (description : « sans effet si les réponses ne vont que par e-mail ») | **Moi** : je deviens responsable de chaque nouvelle fiche et je suis notifié · **Personne pour l'instant** : les fiches arrivent « à attribuer », visibles de toute l'équipe |
+| 4 | **Envoyer un accusé de réception au visiteur ?** | **Oui**, avec un texte court que tu proposes · **Non** |
+
+- Chaque question reste séparée, et n'est retirée que si la personne y a déjà répondu explicitement (« les demandes doivent arriver dans Jean-Louis » règle la 1).
+- Une réponse saisie dans « Autre » à la question 2 doit être une adresse de l'équipe ; sinon, redemande-la.
+- **Les champs** : pour un formulaire déjà présent sur le site, reprends ses champs tels quels, sans les demander. Pour un formulaire à créer, propose une liste courte (nom, e-mail, message) dans le même message, en texte, pour que la personne puisse répondre « ok ».
+- **Campagne** : pas de question. Sans campagne par défaut ; la personne peut en demander une, et les liens avec `utm_campaign` sont reconnus tout seuls.
 
 Site existant : `site_status(nom)` donne ses formulaires (`forms`) et leurs définitions complètes (`form_definitions`) ; pars de là pour une modification. Le contenu du site se récupère comme une republication (skill publish-site, `republication.md`).
 
@@ -112,4 +117,4 @@ Si la personne signale qu'une réponse n'est pas arrivée : vérifie avec `site_
 
 ---
 
-Plugin USTS Publish, version 1.20261203.1056. Si la personne demande quelle version d'USTS Publish elle utilise, donne ce numéro.
+Plugin USTS Publish, version 1.20261203.1112. Si la personne demande quelle version d'USTS Publish elle utilise, donne ce numéro.

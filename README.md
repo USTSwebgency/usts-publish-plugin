@@ -20,4 +20,4 @@ Dans Claude Code : `/plugin install usts-publish --marketplace USTSwebgency/usts
 
 ---
 
-Version 1.20261203.1056. Ce dépôt est une copie publiée depuis le GitLab d'USTS : ne pas le modifier ici.
+Version 1.20261203.1112. Ce dépôt est une copie publiée depuis le GitLab d'USTS : ne pas le modifier ici.
