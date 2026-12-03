@@ -26,7 +26,14 @@ Il te faut, pour chaque formulaire :
 6. **Campagne** (facultatif) : un nom de campagne par défaut (« Salon 2026 », « Offre de Noël ») pour retrouver ces leads dans Jean-Louis. Les liens de campagne avec `utm_campaign` (e-mailing, LinkedIn, publicité) sont reconnus tout seuls et priment.
 7. **Consentement RGPD** : la case est toujours présente, avec un texte (« J'accepte qu'USTS utilise ces informations pour me recontacter au sujet de ma demande. »). Le lien vers une **politique de confidentialité** est facultatif : mets-le si le site en a déjà une, sans le demander sinon.
 
-Pose toutes tes questions en **un seul message**, avec une proposition par défaut pour chacune, pour que la personne puisse répondre « ok ».
+Ne demande que ce que la personne n'a pas déjà dit. Pose toutes tes questions **en une seule fois**, avec une proposition par défaut pour chacune, pour que la personne puisse répondre « ok ».
+
+- Les questions qui ont peu de réponses possibles passent par l'outil de questions à choix (voir la section « Poser une question à choix » de la skill **publish-site**), quatre au plus par appel :
+  - **Où vont les réponses** : **Les deux** (recommandé), **Jean-Louis**, **E-mail** ;
+  - **Accusé de réception** : **Oui**, avec le texte proposé, ou **Non** ;
+  - **Responsable des leads** : **Moi** (avec son adresse), **À attribuer** (visible de toute l'équipe), ou une autre personne, saisie dans « Autre » ;
+  - **Campagne** : **Sans campagne** ou un nom que tu proposes.
+- Les champs du formulaire et les adresses qui reçoivent les e-mails se demandent par écrit, dans le même message, avec ta proposition.
 
 Site existant : `site_status(nom)` donne ses formulaires (`forms`) et leurs définitions complètes (`form_definitions`) ; pars de là pour une modification. Le contenu du site se récupère comme une republication (skill publish-site, `republication.md`).
 
@@ -105,4 +112,4 @@ Si la personne signale qu'une réponse n'est pas arrivée : vérifie avec `site_
 
 ---
 
-Plugin USTS Publish, version 1.20261203.937. Si la personne demande quelle version d'USTS Publish elle utilise, donne ce numéro.
+Plugin USTS Publish, version 1.20261203.1056. Si la personne demande quelle version d'USTS Publish elle utilise, donne ce numéro.

@@ -20,7 +20,7 @@ Selon ce que la personne apporte :
   python3 <dossier de cette skill>/scripts/fusion.py /tmp/<nom>/base /tmp/<nom>/depot /tmp/<nom>/version /tmp/<nom>/nouveau
   ```
 
-  Le script garde les changements des deux côtés et liste ce qu'il a fait. Code de sortie 2 : des **conflits**, c'est-à-dire des passages modifiés des deux côtés, marqués dans les fichiers de `nouveau/` entre `<<<<<<<` et `>>>>>>>`. Montre chaque conflit à la personne (sa version, celle du développeur), demande laquelle garder, puis retire tous les marqueurs. `grep -rn '^<<<<<<<\|^>>>>>>>' /tmp/<nom>/nouveau` ne doit plus rien trouver.
+  Le script garde les changements des deux côtés et liste ce qu'il a fait. Code de sortie 2 : des **conflits**, c'est-à-dire des passages modifiés des deux côtés, marqués dans les fichiers de `nouveau/` entre `<<<<<<<` et `>>>>>>>`. Montre chaque conflit à la personne (sa version, celle du développeur), demande laquelle garder (question à choix, une par conflit, quatre au plus par appel : **Ma version** / **Celle du développeur**, chacune citée en une ligne), puis retire tous les marqueurs. `grep -rn '^<<<<<<<\|^>>>>>>>' /tmp/<nom>/nouveau` ne doit plus rien trouver.
 - **Une refonte complète** (un tout autre site sous le même nom) : demande à la personne si elle veut remplacer l'ancien site, en citant le travail du développeur qui serait perdu (`developer_changes`).
 
 ## 3. Mesurer ce qui change
