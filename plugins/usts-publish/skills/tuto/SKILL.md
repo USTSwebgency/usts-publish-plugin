@@ -12,12 +12,18 @@ La publication elle-même suit la skill **publish-site**, et le formulaire la sk
 ## Rythme
 
 - Une étape à la fois. Termine chaque étape par une ligne qui dit ce qu'on vient de voir, puis une question à choix pour continuer : **Étape suivante** (recommandé), **J'ai une question**, **On s'arrête là**. Si la personne s'arrête alors qu'un site de démo est en ligne, propose d'abord de le dépublier (étape 7).
-- Trois à six lignes d'explication par étape au plus, avant d'agir. La personne apprend en faisant, pas en lisant.
+- **Chaque étape commence par une explication écrite dans ton message**, en texte visible, de trois à six lignes : ce qu'on va faire, et pourquoi c'est utile pour ses vrais sites. Écris-la **avant** d'appeler l'outil de questions ou un outil du connecteur, dans le même tour. Ne la mets jamais dans le titre d'une question, dans la description d'une option, ni dans un intitulé d'action : la personne ne les lit pas comme une explication. Une étape qui ne montre que des questions est ratée : la personne doit apprendre en lisant tes explications, pas seulement en cliquant.
+- Après chaque action (publication, correction, dépublication), dis en une ou deux phrases ce qui vient de se passer, avant la question suivante.
 - Durée totale : une quinzaine de minutes. Annonce-la au début.
 
 ## 0. Présenter la visite
 
-En quelques lignes : USTS Publish met un site en ligne depuis Claude, en une phrase ; Claude relit le site, signale ce qui mérite l'attention et ne publie jamais sans accord. Annonce le programme : vérifier l'installation, créer une page de démo, la publier, la modifier, (en option) y ajouter un formulaire, puis la retirer.
+Ton premier message est un texte d'accueil, visible, avant toute question :
+- en deux ou trois phrases : USTS Publish met un site en ligne depuis Claude, en une phrase ; Claude relit le site, signale ce qui mérite l'attention et ne publie jamais sans accord ;
+- le programme, en liste numérotée : vérifier l'installation, créer une page de démo, la publier, la modifier, (en option) y ajouter un formulaire, puis la retirer ;
+- la durée (une quinzaine de minutes) et le numéro de version d'USTS Publish (dernière ligne de ces instructions).
+
+Seulement ensuite, dans le même tour :
 
 Question à choix « Par quoi on commence ? » :
 - **La visite complète avec une page de démo** (recommandé)
@@ -26,7 +32,7 @@ Question à choix « Par quoi on commence ? » :
 
 ## 1. Vérifier l'installation et le compte
 
-1. Donne le numéro de version d'USTS Publish (dernière ligne de ces instructions).
+1. Rappelle en une ligne le numéro de version, et que c'est ce numéro qui change à chaque mise à jour du plugin.
 2. Appelle `whoami` et dis à la personne au nom de qui elle publiera. Explique en une ligne que chaque publication est signée de ce nom, visible de l'équipe. Question à choix « C'est bien vous ? » : **Oui**, **Non**.
    - **Non** (compte Claude partagé, ancien compte) : on s'arrête là. Explique comment reconnecter le connecteur avec son propre compte USTS : page du plugin USTS Publish, ligne `usts-publish`, déconnecter puis **Connect**. Reprends ensuite à cette étape.
 3. Si les outils d'USTS Publish sont absents ou refusent l'accès :
@@ -64,13 +70,16 @@ Suis les étapes 1 à 6 de publish-site avec la page de démo et les réglages c
 - **Relecture** : « Je relis tout le texte comme le ferait un relecteur prudent : données sensibles, oublis, incohérences. » Quand tu présentes les points, révèle l'oubli glissé à l'étape 2 : « Celui-là, je l'avais mis exprès pour vous montrer la relecture. » Si la relecture ne l'a pas relevé, signale-le quand même et dis-le franchement.
 - **Présentation** : montre que rien ne part sans son accord, et que le nom affiché est celui qui signera la publication.
 - **Accord** : propose **Tout corriger puis me remontrer le site** en premier. Le cycle complet (correction, nouvelle relecture, publication) est la meilleure démonstration.
+- **Après chaque correction**, mets à jour la page affichée dans la conversation (l'artifact) avec la version corrigée, pour que la personne voie exactement ce qui sera publié, et dis en une ligne ce que tu as corrigé.
 - **Adresse** : invite la personne à ouvrir le lien. Pour un site privé, elle se connecte avec son compte USTS (une seule fois pour tous les sites privés). Question à choix « Le site s'affiche bien ? » : **Oui**, **Non**. Pour **Non** : `site_status`, et si le premier certificat HTTPS est en cours, explique qu'il faut quelques minutes.
 
 ## 5. Modifier le site
 
 Explique : pour mettre à jour un site, il suffit de demander le changement ou de republier une page retouchée. Claude repart toujours de la version en ligne, pour ne jamais effacer le travail d'un développeur qui aurait modifié le site entre-temps.
 
-Question à choix « Que change-t-on ? » : **Le titre**, **Les couleurs**, **Ajouter une section** (par exemple une FAQ), ou « Autre ». Suis ensuite `republication.md` de publish-site. Fais remarquer, au moment de la présentation, le résumé « ce qui change ».
+Question à choix « Que change-t-on ? » : **Le titre**, **Les couleurs**, **Ajouter une section** (par exemple une FAQ), ou « Autre ». Suis ensuite `republication.md` de publish-site, et mets à jour l'artifact avec la nouvelle version.
+
+Dans le tuto, **présente toujours la republication et attends l'accord**, même pour une petite modification que publish-site permettrait de publier directement : c'est le moment de montrer le résumé « ce qui change ». Écris en texte visible ce qui change (avant → après, en une ou deux lignes), explique que c'est ce résumé qu'on vérifie avant chaque mise à jour, puis pose la question à choix **Publier la mise à jour sur https://<nom>.<domaine>** (recommandé) ou **Pas encore**.
 
 ## 6. Formulaire (en option)
 
@@ -107,4 +116,4 @@ Un souci ou une question : Thomas.
 
 ---
 
-Plugin USTS Publish, version 1.20261203.1112. Si la personne demande quelle version d'USTS Publish elle utilise, donne ce numéro.
+Plugin USTS Publish, version 1.20261203.1142. Si la personne demande quelle version d'USTS Publish elle utilise, donne ce numéro.
