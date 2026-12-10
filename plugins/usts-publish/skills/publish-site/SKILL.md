@@ -13,6 +13,7 @@ La personne n'est pas technicienne. Parle-lui en français simple, de son site e
 
 - **Le nom est déjà publié** (`site_status(nom)` répond sans erreur) : c'est une **republication**. Lis [republication.md](republication.md) et suis-le : il remplace l'étape 1 ci-dessous. Une republication repart toujours de la version enregistrée du site, qui peut contenir le travail d'un collègue (n'importe qui dans l'équipe peut reprendre un site) ou d'un développeur.
 - **Nouveau site** : étapes 0 à 6. L'étape 0 (adresse, domaine, référencement, protection) passe toujours en premier.
+- **Mettre sa copie (artifact) à jour avec la version en ligne, sans publier** (« mets mon artifact à jour », « récupère la dernière version du site ») : section « Mettre l'artifact à jour » de [republication.md](republication.md).
 - **Accès (privé ou public), référencement ou domaine seuls** : `update_settings`, sans republier (section « Autres demandes »).
 - **Lister, état, dépublier** : section « Autres demandes ».
 - **Ajouter ou modifier un formulaire** (contact, devis, inscription), ou relier un formulaire à Jean-Louis ou à l'e-mail : suis la skill **crm-form**, qui s'appuie sur ce déroulé. Une republication sans paramètre `forms` garde les formulaires du site ; un avertissement `form` (formulaire relié à rien) se règle avec crm-form.
@@ -149,4 +150,4 @@ Publié au nom de : <acting_as de la réponse>
 
 ---
 
-Plugin USTS Publish, version 1.20261210.1415. Si la personne demande quelle version d'USTS Publish elle utilise, donne ce numéro.
+Plugin USTS Publish, version 1.20261210.1423. Si la personne demande quelle version d'USTS Publish elle utilise, donne ce numéro.

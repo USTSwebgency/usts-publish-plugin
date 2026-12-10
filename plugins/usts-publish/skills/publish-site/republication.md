@@ -14,9 +14,15 @@ Ces modifications seront conservées.
 
 Même sans `developer_changes`, regarde `site_status(nom)` : si le site a été créé (`created_by`) ou modifié en dernier (`updated_by`, `updated_at`) par quelqu'un d'autre que la personne, dis-le en une phrase (« site créé par Hugo, dernière mise à jour par Suzanna le 8 décembre »). Un changement de réglages seul (privé, référencement) n'apparaît que là.
 
+**Artifact de cette conversation dépassé** : si le site vient d'un artifact de cette conversation et que `developer_changes` montre des modifications faites par d'autres, l'artifact ne les contient pas. Avant toute retouche, pose une question à choix :
+- **Mettre mon artifact à jour avec la version en ligne** (recommandé) : la personne voit et retouche la version actuelle, travail des autres compris. Fais-le comme indiqué à la section « Mettre l'artifact à jour », puis continue avec sa demande.
+- **Garder mon artifact tel quel** : ses retouches seront fusionnées avec la version en ligne à la publication (étape 2).
+
+Si la personne a déjà donné sa demande (« change le titre »), la question ne bloque pas : applique la demande sur `depot/` (étape 2) et mets l'artifact à jour après la publication (étape 5).
+
 ## 2. Construire la nouvelle version dans `/tmp/<nom>/nouveau/`
 
-Selon ce que la personne apporte :
+Selon ce que la personne apporte. Une version qui vient d'un artifact (une seule page) se reconstitue comme indiqué à la fin de « Mettre l'artifact à jour » : `index.html` remplacé, les autres fichiers du site gardés.
 
 - **Une demande de modification** (« change la date », « ajoute le logo ») : copie `depot/` dans `nouveau/` et fais les changements dans `nouveau/`.
 - **Une version modifiée du site** (artifact retouché, nouveau zip), sans `developer_changes` : cette version devient `nouveau/`. C'est le cas quand la personne a été la dernière à publier ce site.
@@ -51,4 +57,17 @@ Ne passe ni `domain`, ni `indexed`, ni `private` : le site garde ses réglages, 
 
 ## 5. Après la publication
 
-Si le site venait d'un artifact de cette conversation, mets l'artifact à jour avec le contenu publié (`nouveau/`), pour que la prochaine modification parte de la bonne version.
+Si le site venait d'un artifact de cette conversation, mets l'artifact à jour avec le contenu publié (`nouveau/`), comme indiqué à la section « Mettre l'artifact à jour », pour que la prochaine modification parte de la bonne version.
+
+## Mettre l'artifact à jour
+
+Sert après une publication (étape 5), à la reprise d'un artifact dépassé (étape 1), et à la demande de la personne, **sans publier** (« mets mon artifact à jour avec la version en ligne », « montre-moi la version actuelle du site »). Pour une demande seule : `get_site_files(nom)` et `how_to_fetch` (étape 1), dis qui a modifié quoi depuis, puis ce qui suit. Rien n'est publié : le site en ligne ne change pas.
+
+- **Source** : `nouveau/` après une publication, `depot/` sinon.
+- **Artifact existant dans cette conversation** : mets-le à jour (même artifact), plutôt que d'en créer un second. Sinon, crée-en un, titré du nom du site.
+- **Contenu** : l'artifact reprend `index.html` tel quel. Un artifact est une seule page : les autres fichiers ne peuvent pas y entrer.
+  - Feuilles de style et scripts locaux (`css/…`, `js/…`) : intègre-les dans la page (`<style>`, `<script>`) pour l'aperçu.
+  - Images locales : elles ne s'affichent pas dans un artifact. Garde leurs chemins tels quels et dis-le en une ligne (« les images s'affichent sur le site en ligne »).
+  - Autres pages (`contact.html`, `sous-page/…`) : cite-les en une ligne ; l'artifact ne montre que l'accueil.
+- **Annonce** en une phrase ce qui a changé dans l'artifact par rapport à sa version précédente, et qui l'avait fait (« l'artifact reprend le prix à 120 € et la FAQ ajoutés par Suzanna »).
+- **Republier ensuite depuis cet artifact** : la version de la personne est `depot/` (ou `nouveau/` publié) avec `index.html` remplacé par l'artifact, styles et scripts intégrés remis dans leurs fichiers, et rien d'autre de changé. Sans cette précaution, la publication retirerait les fichiers séparés ou dupliquerait les styles.
