@@ -40,7 +40,7 @@ Il te faut, pour chaque formulaire :
 - **Les champs** : pour un formulaire déjà présent sur le site, reprends ses champs tels quels, sans les demander. Pour un formulaire à créer, propose une liste courte (nom, e-mail, message) dans le même message, en texte, pour que la personne puisse répondre « ok ».
 - **Campagne** : pas de question. Sans campagne par défaut ; la personne peut en demander une, et les liens avec `utm_campaign` sont reconnus tout seuls.
 
-Site existant : `site_status(nom)` donne ses formulaires (`forms`) et leurs définitions complètes (`form_definitions`) ; pars de là pour une modification. Le contenu du site se récupère comme une republication (skill publish-site, `republication.md`).
+Site existant : `site_status(nom)` donne ses formulaires (`forms`) et leurs définitions complètes (`form_definitions`) ; pars de là pour une modification, à chaque fois, même si tu as défini le formulaire plus tôt dans la conversation : un collègue a pu le changer depuis (sinon, avertissement `forms_overwrite`). Le contenu du site se récupère comme une republication (skill publish-site, `republication.md`).
 
 ## 2. Vérifier la compatibilité avec Jean-Louis
 
@@ -117,4 +117,4 @@ Si la personne signale qu'une réponse n'est pas arrivée : vérifie avec `site_
 
 ---
 
-Plugin USTS Publish, version 1.20261203.1147. Si la personne demande quelle version d'USTS Publish elle utilise, donne ce numéro.
+Plugin USTS Publish, version 1.20261210.1415. Si la personne demande quelle version d'USTS Publish elle utilise, donne ce numéro.

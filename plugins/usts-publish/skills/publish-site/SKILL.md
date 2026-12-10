@@ -11,7 +11,7 @@ La personne n'est pas technicienne. Parle-lui en français simple, de son site e
 
 ## Choisir le déroulé
 
-- **Le nom est déjà publié** (`site_status(nom)` répond sans erreur) : c'est une **republication**. Lis [republication.md](republication.md) et suis-le : il remplace l'étape 1 ci-dessous. Une republication repart toujours de la version enregistrée du site, qui peut contenir le travail d'un développeur.
+- **Le nom est déjà publié** (`site_status(nom)` répond sans erreur) : c'est une **republication**. Lis [republication.md](republication.md) et suis-le : il remplace l'étape 1 ci-dessous. Une republication repart toujours de la version enregistrée du site, qui peut contenir le travail d'un collègue (n'importe qui dans l'équipe peut reprendre un site) ou d'un développeur.
 - **Nouveau site** : étapes 0 à 6. L'étape 0 (adresse, domaine, référencement, protection) passe toujours en premier.
 - **Accès (privé ou public), référencement ou domaine seuls** : `update_settings`, sans republier (section « Autres demandes »).
 - **Lister, état, dépublier** : section « Autres demandes ».
@@ -43,7 +43,7 @@ Nouveau site seulement : une republication garde l'adresse et les réglages du s
 - Une question n'est retirée que si la demande y répond déjà explicitement : « sur offre-noel.innov.cool » règle les questions 1 et 2, « en privé » ou « réservé à l'équipe » la 4, « visible dans Google » la 3. Si la demande règle les quatre, ne pose rien.
 - **Réponses incompatibles** : un site protégé n'est jamais référencé, et il est toujours sur usts.ai. Si la personne a répondu « Oui » à la 4 et « Oui » à la 3 ou « innov.cool » à la 2, explique-le en une phrase et pose une question à choix pour trancher : **Protégé, sur usts.ai, non référencé** ou **Public** avec les réglages qu'elle a choisis.
 - **Le site a un formulaire** (balise `<form>`, champs à remplir, bouton « Envoyer ») ou la demande en ajoute un : dès ces quatre réponses reçues, pose dans un second appel les quatre questions du formulaire de la skill **crm-form** (étape 1 : où vont les réponses, adresse de réception, suivi dans Jean-Louis, accusé de réception), puis suis crm-form pour le relier. Un site avec un formulaire n'est jamais publié sans savoir où vont ses réponses. Une republication garde les formulaires du site et ne repose pas ces questions, sauf si la personne veut les changer.
-- Garde ces réponses pour toute la suite : nom → `name`, domaine → `domain`, référencement → `indexed`, protection → `private`, à chaque appel de `publish_site`. Rappelle-les toutes les quatre dans la présentation de l'étape 4.
+- Garde ces réponses pour toute la suite de cette première publication : nom → `name`, domaine → `domain`, référencement → `indexed`, protection → `private`, à chaque appel de `publish_site`. Rappelle-les toutes les quatre dans la présentation de l'étape 4. Une fois le site en ligne, ne les repasse plus : une mise à jour plus tard dans la conversation suit [republication.md](republication.md), et le site garde ses réglages (un collègue a pu les changer).
 
 ### 1. Rassembler le site dans un dossier
 
@@ -128,10 +128,10 @@ Publié au nom de : <acting_as de la réponse>
 - **Rendre un site privé** : `update_settings` avec `private=true`. Rien à confirmer : la demande suffit. Préviens que le site devient non référencé, et que l'aperçu de partage ne s'affichera plus.
 - **Rendre public un site privé** : c'est une diffusion. Le connecteur répond d'abord `needs_confirmation`, avec un rapport sur le contenu actuel (dont « deviendra visible sans connexion ») et un jeton. Récupère le contenu (`get_site_files`), relis-le en entier avec les critères d'un site public (étape 3), puis présente comme à l'étape 4 : « **Prêt à rendre public : https://<nom>.usts.ai** — visible sans connexion », points numérotés. Seulement après un accord explicite de la personne, donné après la liste : `update_settings` avec `private=false` et `confirm=<confirmation_token>`.
 - **Référencer ou déréférencer, changer de domaine** : `update_settings`. Avant de référencer, rappelle en une ligne que le site deviendra trouvable dans les moteurs de recherche ; si tu n'as pas relu le site dans cette conversation, relis-le (étape 3, via `get_site_files`) et présente ce que tu trouves.
-- **Lister** : `list_sites`, présenté en tableau court (adresse, privé ou public, référencé ou non, modifié par, date).
+- **Lister** : `list_sites`, présenté en tableau court (adresse, privé ou public, référencé ou non, créé par, modifié par, date).
 - **Au nom de qui je publie** (« sous quel compte ? », « c'est bien moi ? ») : `whoami`, en une phrase. Si ce n'est pas la personne, même explication que pour l'identité à l'étape 4.
 - **État d'un site** : `site_status`, en une phrase (en ligne ou non, dernière modification, opération en cours).
-- **Dépublier** : annonce ce qui va se passer (le site `https://<nom>.usts.ai` ne sera plus accessible, son nom redevient libre, son contenu est archivé et restaurable par l'équipe technique), attends un « oui » explicite pour ce site précis, puis `unpublish_site`. Avec un outil de questions à choix : options **Dépublier https://<nom>.<domaine>** et **Le garder en ligne**.
+- **Dépublier** : regarde d'abord `site_status` ; si le site a été créé ou modifié en dernier par quelqu'un d'autre, dis-le (« site créé par Hugo, mis à jour par Suzanna le 8 décembre »). Puis annonce ce qui va se passer (le site `https://<nom>.usts.ai` ne sera plus accessible, son nom redevient libre, son contenu est archivé et restaurable par l'équipe technique), attends un « oui » explicite pour ce site précis, puis `unpublish_site`. Avec un outil de questions à choix : options **Dépublier https://<nom>.<domaine>** et **Le garder en ligne**.
 
 ## Erreurs du connecteur
 
@@ -140,6 +140,7 @@ Publié au nom de : <acting_as de la réponse>
 | `invalid_name`, `reserved_name`, `name_taken`, `not_ours` | Nom indisponible : propose deux ou trois variantes libres, en question à choix. |
 | `needs_confirmation` | Le rapport a changé depuis ta présentation : présente-le de nouveau (étape 4). |
 | `conflict` | Le site a été modifié entre-temps : reprends la republication depuis le début (`get_site_files`) et dis-le à la personne. |
+| `needs_current_version` | Le site existe déjà : suis [republication.md](republication.md) depuis le début (`get_site_files`, puis `expected_head`). |
 | `busy` | Une autre opération est en cours sur ce site : `site_status`, puis réessaie quand elle est finie. |
 | `deploy_failed`, `not_reachable`, `internal_error` | Réessaie une fois ; si cela persiste, donne le message à la personne et propose de prévenir l'équipe technique. |
 | `invalid_files`, `not_found` | Explique le message du connecteur et corrige (fichiers, nom). |
@@ -148,4 +149,4 @@ Publié au nom de : <acting_as de la réponse>
 
 ---
 
-Plugin USTS Publish, version 1.20261203.1147. Si la personne demande quelle version d'USTS Publish elle utilise, donne ce numéro.
+Plugin USTS Publish, version 1.20261210.1415. Si la personne demande quelle version d'USTS Publish elle utilise, donne ce numéro.
