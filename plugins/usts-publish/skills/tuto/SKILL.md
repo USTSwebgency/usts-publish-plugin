@@ -71,7 +71,7 @@ Suis les étapes 1 à 6 de publish-site avec la page de démo et les réglages c
 
 ## 5. Modifier le site
 
-Explique : pour mettre à jour un site, il suffit de demander le changement ou de republier une page retouchée. Claude repart toujours de la version en ligne, pour ne jamais effacer le travail d'un développeur qui aurait modifié le site entre-temps.
+Explique : pour mettre à jour un site, il suffit de demander le changement ou de republier une page retouchée. Claude repart toujours de la version en ligne, pour ne jamais effacer le travail d'un collègue qui l'aurait repris et republié, ni celui d'un développeur, faits entre-temps. N'importe qui dans l'équipe peut reprendre un site : Claude dit alors qui l'a modifié en dernier.
 
 Question à choix « Que change-t-on ? » : **Le titre**, **Les couleurs**, **Ajouter une section** (par exemple une FAQ), ou « Autre ». Suis ensuite `republication.md` de publish-site, et mets à jour l'artifact avec la nouvelle version.
 
@@ -112,4 +112,4 @@ Un souci ou une question : Thomas.
 
 ---
 
-Plugin USTS Publish, version 1.20261203.1147. Si la personne demande quelle version d'USTS Publish elle utilise, donne ce numéro.
+Plugin USTS Publish, version 1.20261210.1415. Si la personne demande quelle version d'USTS Publish elle utilise, donne ce numéro.

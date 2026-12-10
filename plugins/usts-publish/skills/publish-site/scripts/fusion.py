@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Fusion à trois voies d'un site : garde à la fois le travail du développeur et les
-changements de la personne.
+"""Fusion à trois voies d'un site : garde à la fois le travail fait entre-temps par d'autres
+(un collègue qui a republié le site, un développeur dans son dépôt) et les changements de
+la personne.
 
 Usage : fusion.py BASE DEPOT VERSION SORTIE
-  BASE    : le site à sa dernière publication (get_site_files → how_to_fetch_base)
-  DEPOT   : le site tel qu'il est enregistré aujourd'hui (travail du développeur compris)
+  BASE    : la version dont la personne est partie (get_site_files → how_to_fetch_base)
+  DEPOT   : le site tel qu'il est enregistré aujourd'hui (travail des autres compris)
   VERSION : la version modifiée par la personne, partie de BASE (artifact retouché)
   SORTIE  : dossier à créer avec le résultat (vidé s'il existe)
 
@@ -48,11 +49,11 @@ def merge_text(base, depot, version):
                 f.write(c or b"")
             paths.append(p)
         if shutil.which("git"):
-            cmd = ["git", "merge-file", "-p", "-L", "version de la personne", "-L", "dernière publication",
-                   "-L", "version du développeur", *paths]
+            cmd = ["git", "merge-file", "-p", "-L", "version de la personne", "-L", "version de départ",
+                   "-L", "version enregistrée", *paths]
         elif shutil.which("diff3"):
-            cmd = ["diff3", "-m", "-L", "version de la personne", "-L", "dernière publication",
-                   "-L", "version du développeur", *paths]
+            cmd = ["diff3", "-m", "-L", "version de la personne", "-L", "version de départ",
+                   "-L", "version enregistrée", *paths]
         else:
             sys.exit("Ni git ni diff3 ne sont disponibles : fusion impossible.")
         r = subprocess.run(cmd, capture_output=True)
@@ -83,7 +84,7 @@ def main():
         elif b == v:  # la personne n'y a pas touché : version du dépôt (suppression comprise)
             result = d
             report["développeur"].append(path)
-        elif b == d:  # le développeur n'y a pas touché : version de la personne
+        elif b == d:  # personne d'autre n'y a touché : version de la personne
             result = v
             report["personne"].append(path)
         elif d is not None and v is not None and is_text(b, d, v):
@@ -93,7 +94,7 @@ def main():
             # Modifié des deux côtés et non fusionnable (binaire, ou supprimé d'un côté) :
             # on garde la version du dépôt, la personne tranche.
             result = d
-            report["conflits"].append(f"{path} (modifié des deux côtés : version du développeur gardée, à trancher)")
+            report["conflits"].append(f"{path} (modifié des deux côtés : version enregistrée gardée, à trancher)")
         if result is not None:
             target = os.path.join(out_dir, path)
             os.makedirs(os.path.dirname(target), exist_ok=True)
@@ -101,7 +102,7 @@ def main():
                 f.write(result)
 
     labels = {
-        "développeur": "Repris du dépôt (travail du développeur)",
+        "développeur": "Repris de la version enregistrée (travail d'un collègue ou d'un développeur)",
         "personne": "Changements de la personne",
         "fusionnés": "Fusionnés (changements des deux côtés)",
         "conflits": "CONFLITS à résoudre",
