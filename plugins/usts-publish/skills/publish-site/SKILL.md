@@ -15,6 +15,7 @@ La personne n'est pas technicienne. Parle-lui en français simple, de son site e
 - **Nouveau site** : étapes 0 à 6. L'étape 0 (adresse, domaine, référencement, protection) passe toujours en premier.
 - **Mettre sa copie (artifact) à jour avec la version en ligne, sans publier** (« mets mon artifact à jour », « récupère la dernière version du site ») : section « Mettre l'artifact à jour » de [republication.md](republication.md).
 - **Accès (privé ou public), référencement ou domaine seuls** : `update_settings`, sans republier (section « Autres demandes »).
+- **Classer un site, ou changer son type, ses tags ou sa description** : `update_settings`, sans republier (section « Autres demandes »).
 - **Lister, état, dépublier** : section « Autres demandes ».
 - **Ajouter ou modifier un formulaire** (contact, devis, inscription), ou relier un formulaire à Jean-Louis ou à l'e-mail : suis la skill **crm-form**, qui s'appuie sur ce déroulé. Une republication sans paramètre `forms` garde les formulaires du site ; un avertissement `form` (formulaire relié à rien) se règle avec crm-form.
 
@@ -56,11 +57,21 @@ Nouveau site seulement : une republication garde l'adresse et les réglages du s
 
 **Site privé** : quand la personne veut un site « privé », « interne », « réservé à l'équipe » ou « pour les collègues », publie avec `private=true`. Seules les personnes connectées avec leur compte USTS le voient ; les autres sont renvoyées vers la page de connexion USTS et ne voient ni texte ni image. Un site privé est toujours non référencé, et seulement sur `usts.ai`. Une republication garde le réglage du site.
 
+### 1 bis. Proposer un classement
+
+Chaque site porte un **type**, des **tags** et une **description**, qui servent à le retrouver dans l'intranet des sites (`https://intranet.usts.ai`) et dans `list_sites`. Tu les choisis toi-même d'après les fichiers du dossier (titre, textes principaux), avant la simulation : **ce n'est pas une question de plus**, c'est une proposition annoncée dans la présentation (étape 4), que la personne corrige si elle veut.
+
+- **Type** : un seul, parmi ceux que donne la description du paramètre `type` de `publish_site` (par exemple `lp-commerciale` pour une page qui vend une offre, `presentation-client` pour un support destiné à un client nommé, `process-interne` pour une procédure de l'équipe, `saia` pour ce qui concerne SAIA, `demo-test` pour un essai). `autre` seulement si rien ne convient.
+- **Tags** : un à quatre mots-clés courts en minuscules, utiles pour retrouver le site : client, offre, événement, thème (« acme », « salon ia 2026 », « recrutement »). Pas de tag qui répète le type.
+- **Description** : une phrase, moins de 200 caractères, qui dit à quoi sert le site et pour qui (« Page de l'offre de Noël 2026, avec formulaire de demande de devis »).
+- Passe `type`, `tags` et `description` à chaque appel de `publish_site` pour ce nouveau site, dès la première simulation et jusqu'à la publication. Si la relecture (étape 3) change ton idée, ou si la personne corrige (« mets-le en démo », « ajoute le tag acme »), resimule avec le classement corrigé : ce n'est pas un nouvel accord à demander.
+- **Republication** : ne passe pas le classement, le site garde le sien (un collègue a pu le corriger). Exception : si la simulation renvoie `classification.type` vide (« Non classé »), propose un classement de la même façon et resimule avec lui avant de présenter.
+
 ### 2. Envoyer et simuler
 
 1. `create_upload_url`, puis exécute la commande `curl` fournie (zip du dossier) dans l'environnement d'exécution.
    - `403` sur `curl` : le domaine du connecteur n'est pas autorisé. Dis à la personne d'ajouter `publish.usts.ai` dans Paramètres → Capacités → *Allowed websites*, puis réessaie.
-2. `publish_site` avec `dry_run=true` (et le nom, plus `private=true` pour un site privé). Garde la réponse : `report` (bloquants, avertissements, infos), `changes`, `confirmation_token` s'il y en a un, `warnings` (DNS).
+2. `publish_site` avec `dry_run=true` (et le nom, plus `private=true` pour un site privé, plus le classement de l'étape 1 bis). Garde la réponse : `report` (bloquants, avertissements, infos), `changes`, `confirmation_token` s'il y en a un, `warnings` (DNS), `classification`.
 
 ### 3. Relire le site (audit sémantique)
 
@@ -91,6 +102,7 @@ Un seul message, dans cet ordre :
 **Prêt à publier : https://<nom>.<domaine>**
 Référencé dans Google : <oui / non> · Protégé par une connexion : <non / oui, réservé à l'équipe USTS>
 <ou, pour une republication : ce qui change, en une à trois lignes>
+Classement : <libellé du type> · tags : <tag, tag> · « <description> » (modifiable)
 Publié au nom de : <acting_as de la réponse>
 
 🛑 **À corriger d'abord** (la publication est impossible en l'état)
@@ -108,7 +120,8 @@ Publié au nom de : <acting_as de la réponse>
 - Numérote tous les points à vérifier, ceux du connecteur comme ceux de ta relecture, en commençant par les données sensibles. Regroupe les occurrences d'un même problème en un point.
 - Reformule les avertissements du connecteur en langage courant ; les points corrigés automatiquement (`relative_share_meta`, fichiers système retirés) tiennent en une ligne, sans demande d'accord.
 - `warnings` DNS : signale que l'adresse ne répondra qu'une fois le domaine réglé par l'équipe technique.
-- Aucun bloquant, aucun avertissement, rien relevé à la relecture, nom donné ou choisi par la personne, et **aucun formulaire ajouté, modifié ou retiré** : sa demande vaut accord. Annonce « Relecture faite, rien à signaler — publication au nom de <acting_as> » et passe à l'étape 5.
+- La ligne **Classement** reprend `classification` de la dernière simulation (`type_label`, `tags`, `description`), jamais ta proposition telle que tu l'as écrite : c'est ce que le connecteur a vérifié et enregistrera. Pour une republication qui garde le classement du site, elle peut tenir en « Classement inchangé : <libellé du type> ». Elle n'appelle pas de réponse : la personne la corrige si elle veut, sinon elle vaut accord avec le reste.
+- Aucun bloquant, aucun avertissement, rien relevé à la relecture, nom donné ou choisi par la personne, et **aucun formulaire ajouté, modifié ou retiré** : sa demande vaut accord. Annonce « Relecture faite, rien à signaler — classé <libellé du type> (<tags>) — publication au nom de <acting_as> » et passe à l'étape 5. Le classement ne justifie pas à lui seul d'attendre : la personne le corrige ensuite à tout moment, sans republier ni changer la date du site (`update_settings`, section « Autres demandes »).
 - Même cas pour une mise à jour demandée dans cette conversation, quand il ne reste que des points que la personne a déjà acceptés ici pour ce site : même `confirmation_token` qu'à sa dernière publication, et rien de nouveau à la relecture. Annonce en une ligne ces points déjà acceptés et ce qui change, puis passe à l'étape 5. Tout point nouveau ramène à la présentation complète.
 - **Identité** : `acting_as` est la personne qui signera la publication (commits, journal, Jean-Louis). Montre-la toujours. Si la personne dit que ce n'est pas elle (compte Claude partagé avec un collègue), ne publie pas : explique-lui de reconnecter le connecteur avec son propre compte USTS (page du plugin USTS Publish, ligne `usts-publish` : déconnecter puis *Connect*), puis reprends à l'étape 2.
 - **Formulaire ajouté, modifié ou retiré** (paramètre `forms`) : présente toujours, même sans aucun avertissement, avec le bloc Formulaire de la skill crm-form, et attends l'accord explicite de la personne. Où vont les réponses, qui en est responsable et ce que reçoit le visiteur sont des choix qu'elle valide en les lisant.
@@ -129,7 +142,8 @@ Publié au nom de : <acting_as de la réponse>
 - **Rendre un site privé** : `update_settings` avec `private=true`. Rien à confirmer : la demande suffit. Préviens que le site devient non référencé, et que l'aperçu de partage ne s'affichera plus.
 - **Rendre public un site privé** : c'est une diffusion. Le connecteur répond d'abord `needs_confirmation`, avec un rapport sur le contenu actuel (dont « deviendra visible sans connexion ») et un jeton. Récupère le contenu (`get_site_files`), relis-le en entier avec les critères d'un site public (étape 3), puis présente comme à l'étape 4 : « **Prêt à rendre public : https://<nom>.usts.ai** — visible sans connexion », points numérotés. Seulement après un accord explicite de la personne, donné après la liste : `update_settings` avec `private=false` et `confirm=<confirmation_token>`.
 - **Référencer ou déréférencer, changer de domaine** : `update_settings`. Avant de référencer, rappelle en une ligne que le site deviendra trouvable dans les moteurs de recherche ; si tu n'as pas relu le site dans cette conversation, relis-le (étape 3, via `get_site_files`) et présente ce que tu trouves.
-- **Lister** : `list_sites`, présenté en tableau court (adresse, privé ou public, référencé ou non, créé par, modifié par, date).
+- **Classer un site, ou changer son type, ses tags ou sa description** : `update_settings` avec seulement `type`, `tags` ou `description` (les champs absents sont gardés ; `tags=[]` ou `description=""` les retirent). Rien à confirmer quand la personne dit ce qu'elle veut (« classe offre-noel en LP commerciale ») : applique, puis dis en une ligne le nouveau classement, et que le site en ligne, son accès et sa date de mise à jour ne changent pas. Si elle te demande de **proposer** un classement (consigne copiée depuis l'intranet), récupère le site (`get_site_files`), lis-le, propose type, tags et description en trois lignes, et n'appelle `update_settings` qu'après son accord ou ses corrections.
+- **Lister** : `list_sites`, présenté en tableau court (adresse, type, privé ou public, référencé ou non, créé par, modifié par, date). Pour une question sur un type ou un tag (« quelles LP SAIA sont en ligne ? »), filtre sur `type`, `tags` et `description`. Rappelle que la liste complète, filtrable, est sur `https://intranet.usts.ai`.
 - **Au nom de qui je publie** (« sous quel compte ? », « c'est bien moi ? ») : `whoami`, en une phrase. Si ce n'est pas la personne, même explication que pour l'identité à l'étape 4.
 - **État d'un site** : `site_status`, en une phrase (en ligne ou non, dernière modification, opération en cours).
 - **Dépublier** : regarde d'abord `site_status` ; si le site a été créé ou modifié en dernier par quelqu'un d'autre, dis-le (« site créé par Hugo, mis à jour par Suzanna le 8 décembre »). Puis annonce ce qui va se passer (le site `https://<nom>.usts.ai` ne sera plus accessible, son nom redevient libre, son contenu est archivé et restaurable par l'équipe technique), attends un « oui » explicite pour ce site précis, puis `unpublish_site`. Avec un outil de questions à choix : options **Dépublier https://<nom>.<domaine>** et **Le garder en ligne**.
@@ -145,9 +159,10 @@ Publié au nom de : <acting_as de la réponse>
 | `busy` | Une autre opération est en cours sur ce site : `site_status`, puis réessaie quand elle est finie. |
 | `deploy_failed`, `not_reachable`, `internal_error` | Réessaie une fois ; si cela persiste, donne le message à la personne et propose de prévenir l'équipe technique. |
 | `invalid_files`, `not_found` | Explique le message du connecteur et corrige (fichiers, nom). |
+| `invalid_classification` | Type hors liste, trop de tags ou texte trop long : le message donne les types possibles. Choisis-en un, ou raccourcis, et rappelle l'outil, sans rien demander à la personne. |
 | `invalid_settings` | Réglages incompatibles (un site privé ne peut pas être référencé, ni hors de `usts.ai`) : explique et demande lequel garder. |
 | `not_protected` | Grave : le site privé s'affiche sans connexion. Dis-le tout de suite à la personne, conseille de ne pas diffuser l'adresse et de prévenir l'équipe technique ; propose de dépublier le site en attendant. |
 
 ---
 
-Plugin USTS Publish, version 1.20261210.1423. Si la personne demande quelle version d'USTS Publish elle utilise, donne ce numéro.
+Plugin USTS Publish, version 1.20261210.1557. Si la personne demande quelle version d'USTS Publish elle utilise, donne ce numéro.
