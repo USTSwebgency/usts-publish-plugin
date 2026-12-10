@@ -44,7 +44,7 @@ Selon ce que la personne apporte. Une version qui vient d'un artifact (une seule
 
 Reprends les étapes 2 à 6 de SKILL.md avec le dossier `nouveau/`, en passant **`expected_head=<head>`** à chaque appel de `publish_site` (simulation et publication ; sans lui, le connecteur refuse avec `needs_current_version`).
 
-Ne passe ni `domain`, ni `indexed`, ni `private` : le site garde ses réglages, qui ont pu être changés par un collègue depuis le début de la conversation. Ne les passe que si la personne demande ce changement dans ce message-ci. De même pour `forms` : ne le passe que si la personne change un formulaire, en partant des définitions actuelles (`site_status`, `form_definitions`), jamais d'une définition gardée de plus tôt dans la conversation.
+Ne passe ni `domain`, ni `indexed`, ni `private` : le site garde ses réglages, qui ont pu être changés par un collègue depuis le début de la conversation. Ne les passe que si la personne demande ce changement dans ce message-ci. Ne passe pas non plus `type`, `tags` ni `description` : le site garde son classement (étape 1 bis de SKILL.md), sauf s'il est « Non classé » ou si la personne demande à le changer. De même pour `forms` : ne le passe que si la personne change un formulaire, en partant des définitions actuelles (`site_status`, `form_definitions`), jamais d'une définition gardée de plus tôt dans la conversation.
 
 - Les `changes` de la simulation doivent correspondre à ton résumé.
 - Avertissement `developer_overwrite` : la nouvelle version retire, dans les fichiers cités, quelque chose qu'un collègue ou un développeur a fait depuis la version de départ de la personne. Ce que tu fais dépend de l'origine de `nouveau/` :
