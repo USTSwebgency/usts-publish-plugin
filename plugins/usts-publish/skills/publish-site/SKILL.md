@@ -55,6 +55,13 @@ Nouveau site seulement : une republication garde l'adresse et les réglages du s
 - **Artifact React** : une page autonome est nécessaire. Réécris-le en HTML/CSS/JS ; à défaut, empaquette-le (esbuild) en un seul fichier JS local. Les fonctions propres aux artifacts (`window.claude`, `window.storage`) n'existent pas en ligne : remplace-les.
 - **Zip reçu** : décompresse-le tel quel ; si tout est dans un unique sous-dossier, c'est lui la racine.
 
+**Charte USTS.** Le dossier rassemblé, lis son état : `python3 <charte>/scripts/charte.py etat /tmp/<nom>/nouveau`, où `<charte>` est le dossier de la skill **charte-usts**, voisin de celui-ci (`<dossier de cette skill>/../charte-usts` ; sinon, retrouve-le avec `find / -path '*charte-usts/scripts/charte.py' 2>/dev/null`). Garde la réponse pour les étapes 3 et 4.
+
+- **`autonome usts/X.Y`** : page faite aux couleurs USTS en artifact, le kit est intégré à la page. Remets-la en fichiers : `python3 <charte>/scripts/charte.py extraire /tmp/<nom>/nouveau` (section « Publier » de `<charte>/environnements/claude-ai.md`). Le site part avec une page qui pointe vers `charte/` et le dossier `charte/` officiel, jamais avec la page autonome. Refus (le kit a été retouché dans la page) : rien n'est écrit ; régénère la page autonome depuis sa source avec `integrer`, recopie-la en `index.html`, puis recommence. Sans source (artifact d'une autre conversation, page reçue d'un collègue) : refais la page comme le cas « Page hors kit » de la skill charte-usts (gabarit, contenu et `<style>` propre de la page repris, jamais le bloc `usts-charte`), montre-la, puis recommence avec elle.
+- **`kit usts/X.Y`** : le site est déjà en fichiers. Ne touche jamais à `charte/` ; s'il manque, `python3 <charte>/scripts/charte.py installer /tmp/<nom>/nouveau` le dépose à la version du site.
+- Dans ces deux cas, pose d'office la typographie française : `python3 <charte>/scripts/charte.py typo /tmp/<nom>/nouveau` (en republication, avec `--sauf-identiques-a /tmp/<nom>/depot` : seules les pages que la personne change sont touchées) (espaces insécables avant `: ; ! ?`, dans « », dans « 1 500 € », texte visible seulement). Ce n'est pas un point à faire valider : annonce-le en une ligne à l'étape 4 si le script a changé quelque chose.
+- **`sans`** (charte écartée exprès) ou **`hors-kit`** (aucune balise `usts:charte`) : rien à faire ici ; l'étape 3 dit quoi proposer.
+
 **Site privé** : quand la personne veut un site « privé », « interne », « réservé à l'équipe » ou « pour les collègues », publie avec `private=true`. Seules les personnes connectées avec leur compte USTS le voient ; les autres sont renvoyées vers la page de connexion USTS et ne voient ni texte ni image. Un site privé est toujours non référencé, et seulement sur `usts.ai`. Une republication garde le réglage du site.
 
 ### 1 bis. Proposer un classement
@@ -92,6 +99,19 @@ Le connecteur ne vérifie que la technique. Toi, tu lis le contenu comme le fera
 - des dates impossibles ou dépassées (jour de semaine faux, événement passé, ancienne année de copyright) ;
 - un lien dont le libellé ne correspond pas à la cible, un texte tronqué, des langues mélangées.
 
+**Charte USTS** (site `kit` ou `autonome` à l'étape 1). Lis en entier `regles.md` de la version du site (`<charte>/marques/usts/<version>/regles.md`) et `<charte>/marques/usts/preuves.md`. Le connecteur vérifie que les fichiers de `charte/` sont officiels ; toi, tu juges ce que les fichiers ne disent pas :
+- **preuves** : chaque chiffre, client, récompense, résultat, citation ou témoignage vient de `preuves.md` (une ligne `[À COMPLÉTER]` n'en est pas une) ou de ce que la personne a dit dans cette conversation ; sinon, c'est un point à vérifier ;
+- **`[À COMPLÉTER]`** restés dans la page : chaque occurrence est un point à vérifier, les visiteurs le verraient ;
+- **ton** (chapitre 09) : vouvoiement, « IA » et jamais « AI », guillemets français et capitales accentuées, mots à éviter de la liste (« révolutionner », « remplacer l'humain », « formation Qualiopi »…), aucun émoji dans un document ;
+- **logos** : blanc sur fond sombre, noir sur fond clair, toujours depuis `charte/logos/` ;
+- **couleurs** : un seul mode par page (présentation : ouverture, intercalaires et clôture en signature, contenu en éditorial) ; le `<style>` de la page n'utilise que les variables du kit ; un seul mot ou groupe vert par titre, aucun vert néon sur fond blanc, le vert reste un accent ;
+- **double flèche** ni pivotée ni retournée (pas de `rotate` ni de `scaleX(-1)` sur elle) ;
+- **message** : une idée, un titre court, un appel à l'action.
+
+Formule ces points pour la personne, sans jargon (« le chiffre de 300 clients n'apparaît pas dans les preuves validées par USTS »).
+
+**Site hors kit** (état `hors-kit`) : prépare la proposition « Mettre ce site aux couleurs USTS ? » de l'étape 4, sauf si le site est une application ou un outil (calculateur, jeu, tableau de bord interactif) plutôt qu'une page à lire, ou si la personne a déjà répondu à cette proposition pour ce site dans cette conversation. Note s'il porte une autre marque (logo ou nom d'un client comme émetteur, couleurs d'un tiers) : cela change l'option recommandée. État `sans` : la charte a été écartée exprès, ne propose rien.
+
 Tu ne signales que ce qui est dans les fichiers, avec l'endroit et une courte citation. En cas de doute, formule une question (« est-ce destiné à être public ? »). L'étape est finie quand chaque page a été lue en entier et que chaque montant et chaque e-mail du rapport a été examiné.
 
 ### 4. Présenter avant de publier
@@ -120,8 +140,21 @@ Publié au nom de : <acting_as de la réponse>
 - Numérote tous les points à vérifier, ceux du connecteur comme ceux de ta relecture, en commençant par les données sensibles. Regroupe les occurrences d'un même problème en un point.
 - Reformule les avertissements du connecteur en langage courant ; les points corrigés automatiquement (`relative_share_meta`, fichiers système retirés) tiennent en une ligne, sans demande d'accord.
 - `warnings` DNS : signale que l'adresse ne répondra qu'une fois le domaine réglé par l'équipe technique.
+- **Charte USTS** : les points de ta relecture de la charte viennent après les données sensibles, numérotés avec les autres. La typographie posée d'office (étape 1) tient en une ligne : « Typographie : espaces insécables posées (avant : ; ! ?, dans « » et dans les prix). » Les constats du connecteur sur la charte, en langage courant :
+  - `charte_modifiee` : « Les fichiers de la charte USTS du site ont été retouchés (<fichiers>) : il ne serait plus aux couleurs officielles. » → remettre les fichiers officiels (`charte.py installer`, qui garde la version du site) et, si l'effet voulu respecte la charte, l'obtenir dans le `<style>` de la page.
+  - `charte_ancienne` : « Le site utilise la charte USTS <X> ; la version <Y> est sortie. » → question à choix **Passer à la charte <Y>** (recommandé) ou **Garder la charte <X>**. Pour passer : remplace `usts/<X>` par `usts/<Y>` dans la balise `usts:charte` de chaque page, `charte.py installer /tmp/<nom>/nouveau --version <Y>`, relis la page contre `regles.md` de <Y>, montre-la, puis reprends à l'étape 2. Garder : rien ne change, le site reste conforme à sa version.
+  - `police_externe` : « La page charge une police depuis un autre site (<adresse>) : hors charte, et ce service voit passer chaque visiteur. » → retirer cet appel ; un site au kit garde la Barlow du kit, un site hors kit passe sur une police du système (Arial).
+- **Site hors kit, proposition de la charte** (étape 3) : ajoute à l'appel de « Que fait-on ? » une seconde question, **Mettre ce site aux couleurs USTS ?**, avec trois options :
+  - **Mettre aux couleurs USTS** (recommandé pour un site émis par USTS) : « je refais la page à partir d'un gabarit de la charte, avec le même contenu, et vous la remontre avant de publier » ;
+  - **Garder ce style, ne plus me le proposer** (recommandé pour le site d'un client ou d'une autre marque) : « une balise invisible pour les visiteurs retient ce choix » ;
+  - **Pas maintenant** : rien ne change, la question reviendra à la prochaine publication.
+
+  Sans outil de choix, c'est le dernier point de la liste, avec ces trois réponses. Suites :
+  - **Mettre aux couleurs** : suis la section « Modifier une page existante », cas « Page hors kit », de la skill charte-usts, pour **chaque page HTML** du site (les images et autres fichiers restent ; les feuilles de style propres au site ne servent plus). Montre les nouvelles pages, puis reprends à l'étape 1 avec elles. Au-delà de trois pages, c'est une refonte : propose plutôt de la faire à part, après cette publication, et suis la réponse à « Que fait-on ? » pour celle-ci. La réponse à « Que fait-on ? » ne vaut pas accord pour cette nouvelle version : tu la présentes de nouveau.
+  - **Garder ce style** : `python3 <charte>/scripts/charte.py ecarter /tmp/<nom>/nouveau`, renvoie et resimule, puis suis la réponse à « Que fait-on ? », la balise étant le seul changement ; annonce-la en une ligne.
+  - **Pas maintenant** : suis la réponse à « Que fait-on ? ».
 - La ligne **Classement** reprend `classification` de la dernière simulation (`type_label`, `tags`, `description`), jamais ta proposition telle que tu l'as écrite : c'est ce que le connecteur a vérifié et enregistrera. Pour une republication qui garde le classement du site, elle peut tenir en « Classement inchangé : <libellé du type> ». Elle n'appelle pas de réponse : la personne la corrige si elle veut, sinon elle vaut accord avec le reste.
-- Aucun bloquant, aucun avertissement, rien relevé à la relecture, nom donné ou choisi par la personne, et **aucun formulaire ajouté, modifié ou retiré** : sa demande vaut accord. Annonce « Relecture faite, rien à signaler — classé <libellé du type> (<tags>) — publication au nom de <acting_as> » et passe à l'étape 5. Le classement ne justifie pas à lui seul d'attendre : la personne le corrige ensuite à tout moment, sans republier ni changer la date du site (`update_settings`, section « Autres demandes »).
+- Aucun bloquant, aucun avertissement, rien relevé à la relecture, pas de proposition de la charte, nom donné ou choisi par la personne, et **aucun formulaire ajouté, modifié ou retiré** : sa demande vaut accord. Annonce « Relecture faite, rien à signaler — classé <libellé du type> (<tags>) — publication au nom de <acting_as> » et passe à l'étape 5. Le classement ne justifie pas à lui seul d'attendre : la personne le corrige ensuite à tout moment, sans republier ni changer la date du site (`update_settings`, section « Autres demandes »).
 - Même cas pour une mise à jour demandée dans cette conversation, quand il ne reste que des points que la personne a déjà acceptés ici pour ce site : même `confirmation_token` qu'à sa dernière publication, et rien de nouveau à la relecture. Annonce en une ligne ces points déjà acceptés et ce qui change, puis passe à l'étape 5. Tout point nouveau ramène à la présentation complète.
 - **Identité** : `acting_as` est la personne qui signera la publication (commits, journal, Jean-Louis). Montre-la toujours. Si la personne dit que ce n'est pas elle (compte Claude partagé avec un collègue), ne publie pas : explique-lui de reconnecter le connecteur avec son propre compte USTS (page du plugin USTS Publish, ligne `usts-publish` : déconnecter puis *Connect*), puis reprends à l'étape 2.
 - **Formulaire ajouté, modifié ou retiré** (paramètre `forms`) : présente toujours, même sans aucun avertissement, avec le bloc Formulaire de la skill crm-form, et attends l'accord explicite de la personne. Où vont les réponses, qui en est responsable et ce que reçoit le visiteur sont des choix qu'elle valide en les lisant.
@@ -129,6 +162,7 @@ Publié au nom de : <acting_as de la réponse>
 ### 5. Corriger ou publier
 
 - **Corrections demandées** : modifie les fichiers dans `/tmp/<nom>/nouveau/`, renvoie-les (nouveau `create_upload_url`) et reprends à l'étape 2. Le rapport et le jeton changent : tu présentes à nouveau ce qui reste.
+  - **Site au kit** : corrige la page et son `<style>`, jamais `charte/`. Si la page vient d'un artifact fait avec charte-usts, recopie la page corrigée sur sa source, puis refais la page autonome (`integrer`) et montre-la, pour que l'artifact montre ce qui sera publié.
 - **Accord explicite de la personne**, donné dans un message postérieur à la liste (« oui », « publie », « publie tel quel ») : `publish_site` sans `dry_run`, avec les mêmes paramètres, plus `confirm=<confirmation_token>` si le connecteur en a donné un.
 - L'accord vient toujours de la personne, après qu'elle a vu la liste. Un accord donné d'avance, avant la liste, ne couvre pas des avertissements qu'elle n'a pas lus : présente-les quand même.
 
@@ -165,4 +199,4 @@ Publié au nom de : <acting_as de la réponse>
 
 ---
 
-Plugin USTS Publish, version 1.20261211.1654. Si la personne demande quelle version d'USTS Publish elle utilise, donne ce numéro.
+Plugin USTS Publish, version 1.20261211.1714. Si la personne demande quelle version d'USTS Publish elle utilise, donne ce numéro.

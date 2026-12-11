@@ -24,6 +24,8 @@ Si la personne a déjà donné sa demande (« change le titre »), la question n
 
 Selon ce que la personne apporte. Une version qui vient d'un artifact (une seule page) se reconstitue comme indiqué à la fin de « Mettre l'artifact à jour » : `index.html` remplacé, les autres fichiers du site gardés.
 
+**Artifact aux couleurs USTS** (la page contient `<style id="usts-charte"`) : c'est une page autonome, le kit y est intégré. Avant toute fusion ou comparaison, remets-la en fichiers dans le dossier où tu as écrit la version de la personne (`version/`, ou `nouveau/` sans fusion) : `python3 <charte>/scripts/charte.py extraire <dossier>` (`<charte>` : voir l'étape 1 de SKILL.md). Sinon la fusion et le résumé verraient tout le kit comme une modification.
+
 - **Une demande de modification** (« change la date », « ajoute le logo ») : copie `depot/` dans `nouveau/` et fais les changements dans `nouveau/`.
 - **Une version modifiée du site** (artifact retouché, nouveau zip), sans `developer_changes` : cette version devient `nouveau/`. C'est le cas quand la personne a été la dernière à publier ce site.
 - **Une version modifiée, et des `developer_changes`** : écris la version de la personne dans `/tmp/<nom>/version/`, puis fusionne :
@@ -38,7 +40,9 @@ Selon ce que la personne apporte. Une version qui vient d'un artifact (une seule
 
 ## 3. Mesurer ce qui change
 
-`diff -ru /tmp/<nom>/depot /tmp/<nom>/nouveau` : décris les différences en langage courant, fichier par fichier (texte changé, image remplacée, page ajoutée). C'est le résumé « ce qui change » du message de présentation. Chaque différence doit correspondre à une demande de la personne ; une différence qu'elle n'a pas demandée est une erreur à corriger avant d'aller plus loin.
+Fais d'abord sur `nouveau/` ce que dit le paragraphe « Charte USTS » de l'étape 1 de SKILL.md : état, `extraire` s'il reste une page autonome, et pour un site au kit la typographie d'office, limitée aux pages changées : `charte.py typo /tmp/<nom>/nouveau --sauf-identiques-a /tmp/<nom>/depot`. Le travail des autres, dans les pages que la personne ne touche pas, reste tel quel.
+
+`diff -ru /tmp/<nom>/depot /tmp/<nom>/nouveau` : décris les différences en langage courant, fichier par fichier (texte changé, image remplacée, page ajoutée). C'est le résumé « ce qui change » du message de présentation. Chaque différence doit correspondre à une demande de la personne ; une différence qu'elle n'a pas demandée est une erreur à corriger avant d'aller plus loin. Seule exception : les espaces insécables posées par `typo`, annoncées en une ligne. Si la personne choisit plus tard « Garder ce style » (étape 4 de SKILL.md), la balise posée par `ecarter` s'ajoute à ce résumé, en une ligne elle aussi. Un site au kit ne doit montrer aucune différence dans `charte/`, sauf passage demandé à une nouvelle version de la charte.
 
 ## 4. Simuler, relire, présenter, publier
 
@@ -54,6 +58,10 @@ Ne passe ni `domain`, ni `indexed`, ni `private` : le site garde ses réglages, 
 - Avertissement `settings_change` : la mise à jour change l'adresse ou le référencement. Si la personne ne l'a pas demandé dans ce message, retire le paramètre et resimule. Sinon, présente-le (« le site deviendra visible dans Google ») et attends son accord.
 - Avertissement `forms_overwrite` : un formulaire modifié depuis par quelqu'un d'autre serait remplacé ou retiré. Repars des définitions actuelles (`site_status`) et resimule ; ne le présente pour accord que si la personne veut expressément revenir sur ce changement.
 - La relecture (étape 3) porte sur tout le site, travail des autres compris.
+- **Charte USTS**, d'après l'état de `nouveau/` :
+  - `kit usts/X.Y` : relecture de la charte comme à l'étape 3 de SKILL.md. Constat `charte_ancienne` : propose la mise à jour du dossier `charte/` (étape 4 de SKILL.md), sans jamais changer de version d'office ;
+  - `hors-kit` (aucune balise `usts:charte`, souvent un site antérieur au kit) : propose de le mettre aux couleurs USTS (étapes 3 et 4 de SKILL.md) ;
+  - `sans` : la charte a été écartée exprès ; ne propose rien, et garde la balise.
 
 ## 5. Après la publication
 
@@ -66,8 +74,9 @@ Sert après une publication (étape 5), à la reprise d'un artifact dépassé (�
 - **Source** : `nouveau/` après une publication, `depot/` sinon.
 - **Artifact existant dans cette conversation** : mets-le à jour (même artifact), plutôt que d'en créer un second. Sinon, crée-en un, titré du nom du site.
 - **Contenu** : l'artifact reprend `index.html` tel quel. Un artifact est une seule page : les autres fichiers ne peuvent pas y entrer.
+  - **Site au kit de la charte USTS** (`index.html` porte `<meta name="usts:charte" content="usts/…">`) : l'artifact est la page autonome produite par `python3 <charte>/scripts/charte.py integrer <source>/index.html <page autonome>`, présentée comme le dit `<charte>/environnements/claude-ai.md` ; `index.html` (`nouveau/` ou `depot/`) devient la source de charte-usts pour les retouches suivantes. Ne recopie jamais le kit à la main.
   - Feuilles de style et scripts locaux (`css/…`, `js/…`) : intègre-les dans la page (`<style>`, `<script>`) pour l'aperçu.
   - Images locales : elles ne s'affichent pas dans un artifact. Garde leurs chemins tels quels et dis-le en une ligne (« les images s'affichent sur le site en ligne »).
   - Autres pages (`contact.html`, `sous-page/…`) : cite-les en une ligne ; l'artifact ne montre que l'accueil.
 - **Annonce** en une phrase ce qui a changé dans l'artifact par rapport à sa version précédente, et qui l'avait fait (« l'artifact reprend le prix à 120 € et la FAQ ajoutés par Suzanna »).
-- **Republier ensuite depuis cet artifact** : la version de la personne est `depot/` (ou `nouveau/` publié) avec `index.html` remplacé par l'artifact, styles et scripts intégrés remis dans leurs fichiers, et rien d'autre de changé. Sans cette précaution, la publication retirerait les fichiers séparés ou dupliquerait les styles.
+- **Republier ensuite depuis cet artifact** : la version de la personne est `depot/` (ou `nouveau/` publié) avec `index.html` remplacé par l'artifact, styles et scripts intégrés remis dans leurs fichiers, et rien d'autre de changé. Sans cette précaution, la publication retirerait les fichiers séparés ou dupliquerait les styles. Pour un site au kit, c'est `extraire` qui remet la page autonome en fichiers (étape 2).

@@ -1,6 +1,6 @@
 ---
 name: tuto
-description: Tuto d'USTS Publish : visite guidée pour un collègue qui découvre l'outil. Claude vérifie l'installation et le compte, fait créer une petite page de démo, la fait publier en expliquant chaque choix (adresse, domaine usts.ai ou innov.cool, public ou privé, référencement), la relecture et l'accord, puis une mise à jour, un formulaire en option, et la dépublication à la fin. À utiliser quand la personne veut découvrir, apprendre, essayer ou prendre en main USTS Publish, demande un tuto, une formation, une démo ou les premiers pas, ou demande comment ça marche.
+description: Tuto d'USTS Publish : visite guidée pour un collègue qui découvre l'outil. Claude vérifie l'installation et le compte, fait créer une petite page de démo aux couleurs USTS, la fait publier en expliquant chaque choix (adresse, domaine usts.ai ou innov.cool, public ou privé, référencement), la relecture et l'accord, puis une mise à jour, un formulaire en option, et la dépublication à la fin. À utiliser quand la personne veut découvrir, apprendre, essayer ou prendre en main USTS Publish, demande un tuto, une formation, une démo ou les premiers pas, ou demande comment ça marche.
 ---
 
 # Tuto USTS Publish
@@ -37,12 +37,14 @@ Question à choix « Par quoi on commence ? » :
 
 ## 2. Créer la page de démo
 
+L'intitulé de la question présente la charte en une phrase, par exemple : « Étape 2 sur 7 : la page de démo. Ce que vous demandez à Claude (page, présentation, document) naît aux couleurs USTS : logo, police Barlow, couleurs et ton de la charte officielle ; pour un client, il suffit de le dire. Quelle page de démo ? »
+
 Question à choix « Quelle page de démo ? » :
 - **Une invitation à un événement d'équipe** (recommandé) : un afterwork fictif, avec la date, le lieu et le programme ;
 - **Une page de présentation d'une offre USTS** ;
 - **Une page « Qui suis-je »** : la personne, son rôle, ses projets.
 
-Écris une page d'une seule page, soignée et légère : `index.html` avec le style intégré, sans image externe, aux couleurs sobres. Montre-la à la personne (artifact) avant de continuer.
+Crée-la avec la skill **charte-usts** (gabarit `page`), exactement comme une vraie page : source aux couleurs USTS, page autonome montrée en artifact. Ne répète pas l'annonce « Je l'habille aux couleurs USTS » : l'intitulé l'a dit. Le contenu est une démo, fictive et présentée comme telle : date, lieu et programme peuvent être inventés ; chiffres, clients et résultats ne viennent que de `preuves.md`, comme toujours. Montre-la à la personne avant de continuer.
 
 **Glisse volontairement un oubli** que la relecture devra trouver, sans le dire tout de suite : un « [À compléter] » à la place d'une information, ou une mention « TODO : valider le prix ». Note pour toi où il se trouve.
 
@@ -63,17 +65,17 @@ Explique ensuite en une ligne qu'un site protégé est toujours sur usts.ai et j
 Suis les étapes 1 à 6 de publish-site avec la page de démo et les réglages choisis. Avant chacune de ces étapes, ajoute une phrase d'explication :
 
 - **Envoi et vérification** : « J'envoie la page et je fais une répétition à blanc : rien n'est encore en ligne. »
-- **Relecture** : « Je relis tout le texte comme le ferait un relecteur prudent : données sensibles, oublis, incohérences. » Quand tu présentes les points, révèle l'oubli glissé à l'étape 2 : « Celui-là, je l'avais mis exprès pour vous montrer la relecture. » Si la relecture ne l'a pas relevé, signale-le quand même et dis-le franchement.
+- **Relecture** : « Je relis tout le texte comme le ferait un relecteur prudent : données sensibles, oublis, incohérences, et le respect de la charte USTS (preuves, ton, logo, couleurs). Je pose aussi les espaces insécables de la typographie française. » Quand tu présentes les points, révèle l'oubli glissé à l'étape 2 : « Celui-là, je l'avais mis exprès pour vous montrer la relecture. » Si la relecture ne l'a pas relevé, signale-le quand même et dis-le franchement.
 - **Présentation** : montre que rien ne part sans son accord, et que le nom affiché est celui qui signera la publication.
 - **Accord** : propose **Tout corriger puis me remontrer le site** en premier. Le cycle complet (correction, nouvelle relecture, publication) est la meilleure démonstration.
-- **Après chaque correction**, mets à jour la page affichée dans la conversation (l'artifact) avec la version corrigée, pour que la personne voie exactement ce qui sera publié, et dis en une ligne ce que tu as corrigé.
+- **Après chaque correction**, mets à jour la page affichée dans la conversation (l'artifact) avec la version corrigée (retouche de la source, puis nouvelle page autonome, comme le dit charte-usts), pour que la personne voie exactement ce qui sera publié, et dis en une ligne ce que tu as corrigé.
 - **Adresse** : invite la personne à ouvrir le lien. Pour un site privé, elle se connecte avec son compte USTS (une seule fois pour tous les sites privés). Question à choix « Le site s'affiche bien ? » : **Oui**, **Non**. Pour **Non** : `site_status`, et si le premier certificat HTTPS est en cours, explique qu'il faut quelques minutes.
 
 ## 5. Modifier le site
 
 Explique : pour mettre à jour un site, il suffit de demander le changement ou de republier une page retouchée. Claude repart toujours de la version en ligne, pour ne jamais effacer le travail d'un collègue qui l'aurait repris et republié, ni celui d'un développeur, faits entre-temps. N'importe qui dans l'équipe peut reprendre un site : Claude dit alors qui l'a modifié en dernier.
 
-Question à choix « Que change-t-on ? » : **Le titre**, **Les couleurs**, **Ajouter une section** (par exemple une FAQ), ou « Autre ». Suis ensuite `republication.md` de publish-site, et mets à jour l'artifact avec la nouvelle version.
+Question à choix « Que change-t-on ? » : **Le titre**, **La date ou le lieu**, **Ajouter une section** (par exemple une FAQ), ou « Autre ». Les couleurs ne se changent pas à la main : elles viennent de la charte. Suis ensuite `republication.md` de publish-site, et mets à jour l'artifact avec la nouvelle version.
 
 Dans le tuto, **présente toujours la republication et attends l'accord**, même pour une petite modification que publish-site permettrait de publier directement : c'est le moment de montrer le résumé « ce qui change ». Écris en texte visible ce qui change (avant → après, en une ou deux lignes), explique que c'est ce résumé qu'on vérifie avant chaque mise à jour, puis pose la question à choix **Publier la mise à jour sur https://<nom>.<domaine>** (recommandé) ou **Pas encore**.
 
@@ -108,6 +110,7 @@ Termine par ce mémo, en adaptant l'adresse :
 • Mettre à jour : « Change la date et republie offre-noel »
 • Formulaire : « Ajoute un formulaire de contact, réponses dans Jean-Louis »
 • Mes sites : « Liste mes sites publiés »   • Retirer : « Dépublie offre-noel »
+• Aux couleurs USTS d'office ; pour un client, Claude vous demande quelle charte
 • Tous les sites de l'équipe : https://intranet.usts.ai
 Claude relit toujours le site et ne publie rien sans votre accord.
 Un souci ou une question : Thomas.
@@ -115,4 +118,4 @@ Un souci ou une question : Thomas.
 
 ---
 
-Plugin USTS Publish, version 1.20261211.1654. Si la personne demande quelle version d'USTS Publish elle utilise, donne ce numéro.
+Plugin USTS Publish, version 1.20261211.1714. Si la personne demande quelle version d'USTS Publish elle utilise, donne ce numéro.

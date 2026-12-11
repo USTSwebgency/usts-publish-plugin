@@ -21,7 +21,7 @@ Les étapes ci-dessous valent partout ; l'annexe dit où écrire les fichiers et
   - question : « Quelle charte pour cette page ? »
   - **Charte USTS** : la page est émise par USTS, logo et couleurs USTS ;
   - **Charte du client / sans charte USTS** : ni logo ni couleurs USTS, la page suit les éléments fournis.
-- **Sans charte USTS** : n'utilise pas le kit. Pas de balise `usts:charte`, pas de dossier `charte/`, pas de logo USTS. C'est ainsi que la republication saura plus tard que la charte a été écartée et ne la reproposera pas.
+- **Sans charte USTS** : n'utilise pas le kit (pas de dossier `charte/`, pas de logo USTS), mais pose dans le `<head>` de chaque page `<meta name="usts:charte" content="sans">`. C'est ainsi que la publication et la republication sauront que la charte a été écartée exprès et ne la reproposeront pas ; sans cette balise, la relecture proposerait de mettre la page aux couleurs USTS. Sur un dossier de site, `python3 <skill>/scripts/charte.py ecarter <dossier>` la pose dans chaque page.
 - La demande dit déjà « aux couleurs USTS » ou « charte USTS » : ni question ni annonce.
 - La demande écarte la charte (« sans la charte USTS », « style neutre », « pas aux couleurs USTS ») : ni question ni kit, comme pour « Sans charte USTS ».
 
@@ -74,7 +74,7 @@ Montre ensuite la page comme l'indique l'annexe. Si elle est destinée à être 
 
 - **Page au kit** (balise `usts:charte` présente) : garde sa version de la charte, retouche la source (l'annexe dit comment la retrouver) et seulement le `<style>` de la page et le contenu. Ne change pas de version de charte sans que la personne le demande.
 - **Page hors kit**, quand la personne demande de la mettre aux couleurs USTS : repars du gabarit qui convient et reprends-y le contenu, réécrit selon le ton USTS.
-- **Page sans charte USTS par choix** (pas de balise) : ne propose pas la charte.
+- **Page sans charte USTS par choix** (balise `usts:charte` à `sans`) : ne propose pas la charte, et garde la balise.
 
 ## Publier
 
@@ -82,4 +82,4 @@ La publication passe par la skill **publish-site**. Le site publié contient la 
 
 ---
 
-Plugin USTS Publish, version 1.20261211.1654. Si la personne demande quelle version d'USTS Publish elle utilise, donne ce numéro.
+Plugin USTS Publish, version 1.20261211.1714. Si la personne demande quelle version d'USTS Publish elle utilise, donne ce numéro.

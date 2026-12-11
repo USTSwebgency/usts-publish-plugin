@@ -17,6 +17,21 @@ Usage :
       Inverse d'integrer, sur place, pour chaque page .html du dossier qui contient
       le bloc usts-charte ; dépose ensuite les fichiers officiels dans DOSSIER/charte/.
       Refuse (rien n'est écrit) si le bloc, un logo ou la houle ont été retouchés.
+  charte.py etat DOSSIER
+      Une ligne : « kit usts/X.Y », « autonome usts/X.Y » (à extraire avant publication),
+      « sans » (charte écartée exprès) ou « hors-kit » (aucune balise usts:charte).
+  charte.py ecarter DOSSIER
+      Pose <meta name="usts:charte" content="sans"> dans chaque page qui n'a pas de balise
+      usts:charte : la charte a été écartée, elle ne sera plus proposée. Refuse un site au kit.
+  charte.py typo DOSSIER [--sauf-identiques-a REFERENCE]
+      Typographie française dans le texte visible des pages au kit (jamais dans les balises,
+      attributs, scripts, styles, code) : les espaces ordinaires avant : ; ! ? », après «,
+      entre groupes de chiffres et avant € ou % deviennent insécables. N'ajoute aucune espace.
+      Avec --sauf-identiques-a, les pages identiques à celles de REFERENCE (la version en ligne)
+      ne sont pas touchées : seules les pages modifiées ou ajoutées le sont.
+
+Lecture de la balise usts:charte : attributs dans n'importe quel ordre, « /> » admis, commentaires
+ignorés. ecarter et typo préparent toutes les pages avant d'écrire : un refus n'écrit rien.
 
 Codes de sortie : 0 fait ; 1 erreur d'utilisation ; 2 refus (kit retouché, version inconnue).
 """
@@ -36,7 +51,12 @@ MARQUES = next(
 GABARITS = ("page", "page-lecture", "presentation", "document")
 FICHIERS_KIT = ("usts.css", "logos", "polices", "motifs")
 
-RE_META = re.compile(r'<meta name="usts:charte" content="usts/(\d+\.\d+)">')
+# Balises HTML : un « > » entre guillemets ne ferme pas la balise
+BALISE = r"""(?:[^>"']|"[^"]*"|'[^']*')*>"""
+RE_COMMENTAIRE = re.compile(r"<!--.*?-->", re.S)
+RE_META_BALISE = re.compile(r"<meta\b" + BALISE, re.I)
+RE_ATTRIBUT = re.compile(r"""([\w:-]+)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'>]+))""")
+RE_VERSION = re.compile(r"usts/(\d+\.\d+)")
 RE_LINK = re.compile(r'<link\b[^>]*\bhref="((?:\.\./)*)charte/usts\.css"[^>]*>')
 RE_REF = re.compile(r'(src|href)="((?:\.\./)*)charte/(logos/[a-z0-9-]+\.svg)"')
 RE_USE = re.compile(r'<use href="((?:\.\./)*)charte/motifs/houle\.svg#houle"')
@@ -97,8 +117,23 @@ def houle(version):
     return lire(os.path.join(kit(version), "motifs", "houle.svg"))
 
 
+def sans_commentaires(html):
+    """Le HTML avec chaque commentaire remplacé par des espaces : mêmes positions, rien de trouvé dedans."""
+    return RE_COMMENTAIRE.sub(lambda m: " " * len(m.group(0)), html)
+
+
+def charte_declaree(html):
+    """Valeur de <meta name="usts:charte" content="…"> (« usts/1.1 », « sans »…), en minuscules ; None sans balise.
+    Attributs dans n'importe quel ordre, guillemets simples ou doubles, « /> » admis ; commentaires ignorés."""
+    for balise in RE_META_BALISE.findall(sans_commentaires(html)):
+        attributs = {m.group(1).lower(): next(v for v in m.groups()[1:] if v is not None) for m in RE_ATTRIBUT.finditer(balise)}
+        if attributs.get("name", "").strip().lower() == "usts:charte":
+            return attributs.get("content", "").strip().lower()
+    return None
+
+
 def version_de(html, chemin):
-    m = RE_META.search(html)
+    m = RE_VERSION.fullmatch(charte_declaree(html) or "")
     if not m:
         raise Refus(f'{chemin} : balise <meta name="usts:charte" content="usts/…"> absente.')
     return m.group(1)
@@ -225,12 +260,97 @@ def version_du_site(dossier):
     """Version déclarée par les pages du site ; None si aucune ne déclare la charte."""
     vues = set()
     for p in pages(dossier):
-        m = RE_META.search(lire(p, True).decode("utf-8", "replace"))
+        m = RE_VERSION.fullmatch(charte_declaree(lire(p, True).decode("utf-8", "replace")) or "")
         if m:
             vues.add(m.group(1))
     if len(vues) > 1:
         raise Refus(f"Les pages déclarent plusieurs versions de la charte : {', '.join(sorted(vues))}.")
     return vues.pop() if vues else None
+
+
+# ──────────────────────── etat, ecarter, typo ────────────────────────
+
+META_SANS = '<meta name="usts:charte" content="sans">'
+RE_HEAD = re.compile(r"<head\b" + BALISE, re.I)
+# Segments jamais touchés par typo : commentaires, blocs de code ou de style, balises (et leurs attributs)
+RE_INTOUCHABLE = re.compile(
+    r"<!--.*?-->|<(script|style|pre|code|textarea|svg)\b.*?</\1\s*>|<[A-Za-z!/?]" + BALISE, re.S | re.I)
+NBSP = "\u00a0"
+TYPO = (
+    (re.compile(r"(?<=\S) (?=[:;!?»])"), NBSP),
+    (re.compile(r"(?<=«) (?=\S)"), NBSP),
+    (re.compile(r"(?<![\d.,])(\d{1,3}) (?=\d{3}(?!\d))"), r"\1" + NBSP),
+    (re.compile(r"(?<=\d) (?=[€%])"), NBSP),
+)
+
+
+def lire_page(p, dossier):
+    try:
+        return lire(p)
+    except UnicodeDecodeError:
+        raise Refus(f"{os.path.relpath(p, dossier)} : la page n'est pas en UTF-8.")
+
+
+def ecrire_tout(dossier, modifiees):
+    """N'écrit qu'une fois toutes les pages préparées : un refus en cours de route ne laisse rien à moitié fait."""
+    for p, html in modifiees:
+        ecrire(p, html)
+    return [os.path.relpath(p, dossier) for p, _ in modifiees]
+
+
+def etat(dossier):
+    declarees, autonome = set(), False
+    for p in pages(dossier):
+        html = lire(p, True).decode("utf-8", "replace")
+        autonome = autonome or '<style id="usts-charte"' in html
+        declarees.add(charte_declaree(html))
+    version = version_du_site(dossier)
+    if version:
+        return f"{'autonome' if autonome else 'kit'} usts/{version}"
+    return "sans" if "sans" in declarees else "hors-kit"
+
+
+def ecarter(dossier):
+    if version_du_site(dossier):
+        raise Refus("le site est au kit de la charte USTS : retirez d'abord la charte de ses pages.")
+    modifiees = []
+    for p in pages(dossier):
+        html = lire_page(p, dossier)
+        if charte_declaree(html) is not None:
+            continue
+        tete = RE_HEAD.search(sans_commentaires(html))
+        if not tete:
+            raise Refus(f"{os.path.relpath(p, dossier)} : balise <head> absente.")
+        modifiees.append((p, html[: tete.end()] + "\n" + META_SANS + html[tete.end():]))
+    return ecrire_tout(dossier, modifiees)
+
+
+def typo_texte(texte):
+    for motif, remplacement in TYPO:
+        texte = motif.sub(remplacement, texte)
+    return texte
+
+
+def typo(dossier, reference=None):
+    """reference : dossier de la version en ligne ; les pages identiques à celle-ci ne sont pas touchées."""
+    if not version_du_site(dossier):
+        raise Refus("le site n'est pas au kit de la charte USTS : typo ne s'applique qu'à un site au kit.")
+    modifiees = []
+    for p in pages(dossier):
+        if reference:
+            ancienne = os.path.join(reference, os.path.relpath(p, dossier))
+            if os.path.isfile(ancienne) and lire(ancienne, True) == lire(p, True):
+                continue
+        html = lire_page(p, dossier)
+        morceaux, debut = [], 0
+        for m in RE_INTOUCHABLE.finditer(html):
+            morceaux += [typo_texte(html[debut: m.start()]), m.group(0)]
+            debut = m.end()
+        morceaux.append(typo_texte(html[debut:]))
+        nouveau = "".join(morceaux)
+        if nouveau != html:
+            modifiees.append((p, nouveau))
+    return ecrire_tout(dossier, modifiees)
 
 
 # ───────────────────────────── ligne de commande ─────────────────────────────
@@ -253,6 +373,17 @@ def main(argv):
     cmd, args = args[0], args[1:]
     try:
         version = option_version(args) if cmd in ("gabarit", "installer") else None
+        reference = None
+        if cmd == "typo" and "--sauf-identiques-a" in args:
+            i = args.index("--sauf-identiques-a")
+            reference = args[i + 1] if i + 1 < len(args) else ""
+            del args[i: i + 2]
+        if cmd in ("extraire", "etat", "ecarter", "typo") and len(args) == 1 and not os.path.isdir(args[0]):
+            print(f"Dossier introuvable : {args[0]}", file=sys.stderr)
+            return 1
+        if reference is not None and not os.path.isdir(reference):
+            print(f"Dossier introuvable : {reference}", file=sys.stderr)
+            return 1
         if cmd == "gabarit" and len(args) == 2:
             version = version or versions()[-1]
             nom, sortie = args
@@ -273,14 +404,19 @@ def main(argv):
             ecrire(sortie, integrer(lire(entree), entree))
             print(f"Page autonome écrite dans {sortie} ({os.path.getsize(sortie) // 1024} Ko).")
         elif cmd == "extraire" and len(args) == 1:
-            if not os.path.isdir(args[0]):
-                print(f"Dossier introuvable : {args[0]}", file=sys.stderr)
-                return 1
             faites = extraire(args[0])
             if faites:
                 print(f"Pages remises en fichiers : {', '.join(faites)} ; kit officiel déposé dans charte/.")
             else:
                 print("Aucune page avec le bloc usts-charte : rien à extraire.")
+        elif cmd == "etat" and len(args) == 1:
+            print(etat(args[0]))
+        elif cmd == "ecarter" and len(args) == 1:
+            faites = ecarter(args[0])
+            print(f"Charte écartée (balise « sans ») : {', '.join(faites)}." if faites else "Rien à faire : chaque page a déjà sa balise usts:charte.")
+        elif cmd == "typo" and len(args) == 1:
+            faites = typo(args[0], reference)
+            print(f"Espaces insécables posées dans : {', '.join(faites)}." if faites else "Typographie déjà correcte : rien changé.")
         else:
             print(__doc__, file=sys.stderr)
             return 1
