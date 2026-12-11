@@ -1,0 +1,85 @@
+---
+name: charte-usts
+description: Créer une page, un site, une présentation ou un document aux couleurs USTS à partir du kit officiel de la charte (logos, police Barlow, usts.css, gabarits), dans un artifact claude.ai comme en fichiers dans un projet. À utiliser dès qu'un collègue demande une page web, une landing page, un site, une présentation ou un diaporama, un rapport, un compte rendu, une note, une fiche ou tout document à partager ou à imprimer, même sans parler de charte ; et quand il demande « aux couleurs USTS », « charte USTS » ou de mettre une page existante aux couleurs USTS. Pas pour du code applicatif, un graphique seul ou un visuel pour les réseaux sociaux.
+---
+
+# Créer aux couleurs USTS
+
+Ce qu'un collègue demande (page, présentation, document) naît aux couleurs USTS, à partir du kit officiel. Le kit est dans `marques/usts/<version>/` à côté de cette skill (dans le dépôt source : `marques/usts/` à la racine) : `usts.css`, `logos/`, `polices/`, `motifs/`, `gabarits/`, `regles.md`, et `marques/usts/preuves.md`. Le script `<skill>/scripts/charte.py` (`<skill>` : le dossier de cette skill) fait toutes les manipulations du kit : tu ne recopies jamais à la main le contenu d'un fichier du kit.
+
+## Environnement
+
+- **claude.ai** (bac à sable avec `/mnt/user-data/`, la page se montre en artifact) : lis [environnements/claude-ai.md](environnements/claude-ai.md).
+- **Projet en fichiers** (Claude Code, Cursor, Codex) : lis [environnements/local.md](environnements/local.md).
+
+Les étapes ci-dessous valent partout ; l'annexe dit où écrire les fichiers et comment montrer le résultat.
+
+## 1. Choisir la charte
+
+- **Aucun indice d'une autre marque** : applique la charte USTS sans poser de question, et annonce-le en une ligne au début de ta réponse : « Je l'habille aux couleurs USTS (charte 1.1) ; dites-moi si c'est pour un client. » (avec le numéro de la version utilisée).
+- **Indice d'une autre marque** : la page est au nom d'un client ou d'une autre entreprise (« une page pour le client Dupont », « la landing de la mairie »), la personne fournit un logo, impose des couleurs ou une police, ou joint la charte d'un tiers. Avant d'écrire quoi que ce soit, pose une question à choix (l'outil de questions à choix de ton interface s'il en a un, sinon une liste numérotée) :
+  - question : « Quelle charte pour cette page ? »
+  - **Charte USTS** : la page est émise par USTS, logo et couleurs USTS ;
+  - **Charte du client / sans charte USTS** : ni logo ni couleurs USTS, la page suit les éléments fournis.
+- **Sans charte USTS** : n'utilise pas le kit. Pas de balise `usts:charte`, pas de dossier `charte/`, pas de logo USTS. C'est ainsi que la republication saura plus tard que la charte a été écartée et ne la reproposera pas.
+- La demande dit déjà « aux couleurs USTS » ou « charte USTS » : ni question ni annonce.
+- La demande écarte la charte (« sans la charte USTS », « style neutre », « pas aux couleurs USTS ») : ni question ni kit, comme pour « Sans charte USTS ».
+
+## 2. Choisir le gabarit
+
+| Demande | Gabarit | Mode |
+|---|---|---|
+| Page, landing page, site, événement, offre | `page` | signature (noir, blanc, vert néon) |
+| Guide, article, procédure ou FAQ à lire en ligne | `page-lecture` | éditorial |
+| Présentation, diaporama, support de réunion | `presentation` (16:9, au clavier) | ouverture, intercalaires et clôture en signature ; contenu en éditorial |
+| Rapport, compte rendu, note, proposition, fiche à imprimer ou en PDF | `document` (A4) | éditorial |
+
+Un format de fichier nommé (Word, PowerPoint) sort de ce kit HTML : suis la skill de ce format, en appliquant les couleurs, la typographie et le ton de `regles.md`.
+
+## 3. Écrire la page
+
+1. Copie le gabarit avec `python3 <skill>/scripts/charte.py gabarit <gabarit> <fichier.html>` (chemin du fichier : voir l'annexe). La commande donne aussi le chemin de `regles.md` et de `preuves.md` : **lis-les en entier** avant d'écrire.
+2. Garde l'en-tête du gabarit : `<meta name="usts:charte" content="usts/…">`, `<link rel="stylesheet" href="charte/usts.css">`, le favicon, la classe de mode sur `<body>` ou sur chaque diapositive.
+3. Écris la mise en page **uniquement dans le `<style>` de la page**, avec les variables (`--usts-*`, `--fond`, `--texte`, `--accent`, `--surface`…) et les composants du kit : `.bouton`, `.puces`, `.titre-fleche`, `.encadre`, `.encadre--garde`, `.tableau`, `.chiffre-cle`, `.surtitre`, `.accent`, `.fond-houle`, `.pied`. Ils sont décrits dans les commentaires de `usts.css` et montrés dans les gabarits.
+4. Interdits :
+   - modifier `charte/usts.css`, un logo, une police ou la houle, ou en recopier le contenu dans la page ;
+   - une couleur hors de la palette, une autre police, un appel à Google Fonts ;
+   - un logo autrement que par `<img src="charte/logos/…">` : blanc sur fond noir (`usts-blanc*.svg`), noir sur fond blanc (`usts-noir*.svg`) ;
+   - faire pivoter, retourner ou recolorer la double flèche.
+5. Remplace tout le contenu d'exemple du gabarit (textes, dates, lieux, tarifs, liens, ligne « Contenu d'exemple ») : il est fictif, même quand il ressemble à la demande (le gabarit `page` parle d'une formation IA du 12 mars à Paris 13e). Retire les sections inutiles plutôt que de laisser du texte de remplissage. Garde le pied de page avec les mentions légales (page, document).
+
+## 4. Ton et preuves
+
+- Ton : chapitre 09 de `regles.md` (vouvoiement, phrases courtes, verbes d'action, « IA », typographie française, lexique).
+- Chiffres, clients, récompenses, résultats : **uniquement** ceux de `preuves.md` et ceux que la personne donne dans sa demande. Une ligne `[À COMPLÉTER]` de `preuves.md` n'est pas une preuve.
+- Il manque une preuve ou une information pratique dont la page a besoin (tarif, horaires, adresse, lien d'inscription, nom d'un intervenant) : écris `[À COMPLÉTER]` à sa place et liste ces manques en une ligne à la fin de ta réponse. N'invente ni chiffre, ni client, ni citation, ni témoignage, ni information pratique.
+- Rédiger le texte descriptif (programme, bénéfices, étapes) à partir de la demande et des offres de `preuves.md` est attendu ; ce qui se vérifie (chiffre, date, prix, nom, résultat) vient de la demande ou de `preuves.md`.
+
+## 5. Vérifier, puis montrer
+
+Avant de montrer la page, relis-la contre la checklist « Avant de publier » (chapitre 10 de `regles.md`) et corrige ce qui ne va pas :
+
+1. Logos : fichiers de `charte/logos/` seulement, blanc sur fond sombre, noir sur fond clair.
+2. Un seul mode par support (présentation : l'exception prévue).
+3. Le vert reste un accent (10 % de la surface au plus) ; aucun vert néon sur du blanc ; un seul mot ou groupe vert par titre.
+4. Barlow du kit, rien d'externe ; lisible sur un téléphone.
+5. Double flèche vers la droite (composants du kit).
+6. Une idée, un titre court, un appel à l'action.
+7. Chaque chiffre a une source de `preuves.md` ou de la demande.
+8. Vouvoiement, orthographe et typographie (espaces insécables avant `: ; ! ?` et dans « », « 1 500 € »).
+
+Montre ensuite la page comme l'indique l'annexe. Si elle est destinée à être diffusée, rappelle en une ligne le point 10 : une seconde personne la relit avant diffusion.
+
+## Modifier une page existante
+
+- **Page au kit** (balise `usts:charte` présente) : garde sa version de la charte, retouche la source (l'annexe dit comment la retrouver) et seulement le `<style>` de la page et le contenu. Ne change pas de version de charte sans que la personne le demande.
+- **Page hors kit**, quand la personne demande de la mettre aux couleurs USTS : repars du gabarit qui convient et reprends-y le contenu, réécrit selon le ton USTS.
+- **Page sans charte USTS par choix** (pas de balise) : ne propose pas la charte.
+
+## Publier
+
+La publication passe par la skill **publish-site**. Le site publié contient la page qui pointe vers `charte/` et le dossier `charte/` officiel, jamais la page autonome de l'artifact : l'annexe dit comment l'obtenir (`charte.py extraire`).
+
+---
+
+Plugin USTS Publish, version 1.20261211.1654. Si la personne demande quelle version d'USTS Publish elle utilise, donne ce numéro.

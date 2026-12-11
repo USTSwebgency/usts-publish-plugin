@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Formation IA · USTS</title>
+<!-- Charte USTS : ne pas retirer, le contrôle de publication s'appuie dessus. -->
+<meta name="usts:charte" content="usts/1.1">
+<link rel="stylesheet" href="charte/usts.css">
+<link rel="icon" href="charte/logos/usts-pictogramme-carre-noir.svg" type="image/svg+xml">
+<style>
+  /* Gabarit « page » — mode signature (site, écrans).
+     La mise en page s'écrit ici ; charte/usts.css ne se modifie jamais. */
+  body { margin: 0; }
+  .hero { min-height: min(92vh, 60rem); box-sizing: border-box; display: flex; flex-direction: column; }
+  .hero .accroche { flex: 1; display: flex; flex-direction: column; justify-content: center; padding-block: var(--usts-e5) var(--usts-e4); }
+  .hero h1 { max-width: 14ch; }
+  .hero .sous-titre { max-width: 34rem; margin-bottom: var(--usts-e5); }
+  .actions { display: flex; flex-wrap: wrap; gap: var(--usts-e3); }
+  section { padding-block: var(--usts-e6); }
+  .grille { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: var(--usts-e5); align-items: start; }
+  .appel { background: var(--surface); }
+  .exemple { margin: 0; font-size: 0.8125rem; color: var(--texte-2); }
+</style>
+</head>
+<body class="mode-signature">
+
+<header class="hero fond-houle">
+  <div class="conteneur entete">
+    <a href="#" aria-label="USTS, accueil"><img class="usts-logo" src="charte/logos/usts-blanc.svg" alt="USTS"></a>
+    <nav aria-label="Navigation principale">
+      <a href="#programme">Programme</a>
+      <a href="#preuves">Preuves</a>
+      <a href="#inscription">Inscription</a>
+    </nav>
+  </div>
+  <div class="conteneur accroche">
+    <span class="surtitre">Formation IA · 12 mars</span>
+    <h1>Passez à <span class="accent">l’action</span> avec l’IA</h1>
+    <p class="sous-titre">Une journée pour maîtriser les agents IA et les déployer dans vos métiers, avec vos équipes.</p>
+    <div class="actions">
+      <a class="bouton" href="#inscription">S’inscrire</a>
+      <a class="bouton bouton--contour" href="#programme">Voir le programme</a>
+    </div>
+  </div>
+  <!-- La houle : SVG en ligne (charte/motifs/houle.svg) pour suivre les couleurs du mode. -->
+  <svg class="houle" viewBox="0 0 1600 400" preserveAspectRatio="none" aria-hidden="true" focusable="false"><use href="charte/motifs/houle.svg#houle"/></svg>
+</header>
+
+<main>
+  <section id="programme">
+    <div class="conteneur grille">
+      <div>
+        <span class="surtitre">Programme</span>
+        <h2>Trois temps, une journée</h2>
+        <p class="texte-2">Ateliers pratiques sur vos cas d’usage, en petit groupe.</p>
+      </div>
+      <ul class="puces">
+        <li><strong>Comprendre</strong> ce que les agents IA savent faire, et ce qu’ils ne font pas.</li>
+        <li><strong>Choisir</strong> un cas d’usage utile à votre équipe.</li>
+        <li><strong>Déployer</strong> un premier agent, mesurer, ajuster.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="preuves">
+    <div class="conteneur grille">
+      <div class="chiffre-cle">
+        <span class="chiffre">N°1</span>
+        <span class="legende">sur Codeur.com</span>
+        <span class="source">Meilleure agence aux Codeur Awards 2024</span>
+      </div>
+      <div>
+        <h3>Un organisme de formation certifié Qualiopi</h3>
+        <p class="texte-2">La certification est délivrée au titre des actions de formation. Elle ouvre droit aux financements de la formation professionnelle.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="inscription" class="appel">
+    <div class="conteneur">
+      <span class="surtitre">Inscription</span>
+      <h2>Réservez votre place</h2>
+      <table class="tableau">
+        <thead><tr><th scope="col">Session</th><th scope="col">Lieu</th><th scope="col" class="nombre">Tarif HT</th></tr></thead>
+        <tbody>
+          <tr><td>12 mars</td><td>Paris 13e</td><td class="nombre">1 500 €</td></tr>
+          <tr><td>9 avril</td><td>À distance</td><td class="nombre">1 200 €</td></tr>
+        </tbody>
+      </table>
+      <p><a class="bouton" href="https://formation.usts.ai">Demander le programme détaillé</a></p>
+      <p class="exemple">Contenu d’exemple : dates et tarifs fictifs.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="pied">
+  <div class="conteneur">
+    <img class="usts-logo usts-logo--signature" src="charte/logos/usts-blanc-signature.svg" alt="USTS Futur Digital">
+    <p class="mentions">USTS · SASU au capital de 833 € · RCS Paris 801 899 154 · 1 rue Fulton, 75013 Paris · <a href="mailto:contact@usts.ai">contact@usts.ai</a> · <a href="https://usts.ai">usts.ai</a></p>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,348 @@
+/*
+ * Charte USTS 1.1 — kit CSS
+ * ------------------------------------------------------------------
+ * Fichier officiel : se copie tel quel dans le dossier charte/ d'un site,
+ * avec logos/ et polices/. Ne jamais le modifier : la mise en page de la
+ * page s'écrit dans son propre CSS, à partir des variables ci-dessous.
+ *
+ * Deux modes, un seul par support (sauf présentation : ouverture, intercalaires
+ * et clôture en signature, contenu en éditorial) :
+ *   .mode-signature  fond noir, texte blanc, accent vert néon  (site, écrans)
+ *   .mode-editorial  fond blanc, texte encre, accent vert matrix (documents)
+ *
+ * Source : Charte graphique USTS v1.1, novembre 2026.
+ */
+
+/* ---------- Police : Barlow, servie par le site (licence OFL, polices/OFL.txt) ---------- */
+
+@font-face { font-family: "Barlow"; font-style: normal; font-weight: 400; font-display: swap; src: url("polices/barlow-400.woff2") format("woff2"); }
+@font-face { font-family: "Barlow"; font-style: normal; font-weight: 500; font-display: swap; src: url("polices/barlow-500.woff2") format("woff2"); }
+@font-face { font-family: "Barlow"; font-style: normal; font-weight: 600; font-display: swap; src: url("polices/barlow-600.woff2") format("woff2"); }
+@font-face { font-family: "Barlow"; font-style: normal; font-weight: 800; font-display: swap; src: url("polices/barlow-800.woff2") format("woff2"); }
+
+/* ---------- Jetons ---------- */
+
+:root {
+  /* Palette de la charte (chapitre 03) */
+  --usts-noir: #000000;
+  --usts-blanc: #FFFFFF;
+  --usts-vert-neon: #1DFF22;     /* accent sur noir, double flèche ; jamais de texte sur blanc */
+  --usts-vert-matrix: #008F11;   /* accent sur blanc : titres ≥ 18,7 px gras, filets, puces */
+  --usts-vert-profond: #006B0D;  /* petit texte vert, liens sur blanc */
+  --usts-vert-pale: #E8F5EA;     /* fond d'encadré « À retenir » */
+  --usts-encre: #0A0A0A;         /* texte courant sur blanc */
+  --usts-anthracite: #1A1A1A;    /* surface sombre secondaire */
+  --usts-nuit: #0A0E1A;          /* fond sombre du site de formation */
+  --usts-gris-700: #4D4D4D;      /* texte secondaire sur blanc */
+  --usts-gris-500: #767676;      /* légendes sur blanc */
+  --usts-gris-400: #9A9A9A;      /* texte secondaire sur noir */
+  --usts-gris-200: #D9D9D9;      /* filets, bordures */
+  --usts-gris-100: #F2F2F2;      /* fonds de planche */
+  --usts-ambre: #B45309;         /* mise en garde, jamais en décor */
+  --usts-ambre-clair: #FCF5EF;   /* fond d'encadré de mise en garde (valeur du kit : ambre à 4,65:1 dessus) */
+  --usts-rouge: #C62828;         /* erreur, interdit, jamais en décor */
+
+  /* Typographie (chapitre 04) */
+  --usts-police: "Barlow", Arial, sans-serif;
+  --usts-police-code: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --usts-interligne-titre: 1;
+  --usts-interligne-texte: 1.35;
+  --usts-espacement-capitales: 0.2em;
+
+  /* Espacements */
+  --usts-e1: 0.25rem;
+  --usts-e2: 0.5rem;
+  --usts-e3: 1rem;
+  --usts-e4: 1.5rem;
+  --usts-e5: 2.5rem;
+  --usts-e6: 4rem;
+  --usts-e7: 6rem;
+  --usts-largeur: 72rem;         /* largeur maximale du contenu */
+  --usts-mesure: 40rem;          /* longueur de ligne du texte courant */
+
+  /* Double flèche extraite du logo officiel (deux triangles qui se chevauchent) */
+  --usts-fleche: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32.083 21.216'%3E%3Cpath d='M0 0 17.075 10.608 0 21.216Z'/%3E%3Cpath d='M15.008 0 32.083 10.608 15.008 21.216Z'/%3E%3C/svg%3E");
+  --usts-fleche-ratio: 1.5122;
+}
+
+/* Rôles : chaque mode les remplit ; les composants n'utilisent que ces rôles. */
+.mode-signature {
+  --fond: var(--usts-noir);
+  --surface: var(--usts-anthracite);
+  --texte: var(--usts-blanc);
+  --texte-2: var(--usts-gris-400);
+  --accent: var(--usts-vert-neon);
+  --accent-texte: var(--usts-vert-neon);
+  --filet: var(--usts-gris-700);
+  --lien: var(--usts-blanc);
+  --bouton-fond: var(--usts-vert-neon);
+  --bouton-texte: var(--usts-encre);
+  --entete-tableau: var(--usts-gris-700);  /* visible sur noir comme sur anthracite */
+  --serie: var(--usts-gris-700);
+  --houle-ligne: var(--usts-blanc);
+  --houle-accent: var(--usts-vert-neon);
+  background: var(--fond);
+  color: var(--texte);
+}
+
+.mode-editorial {
+  --fond: var(--usts-blanc);
+  --surface: var(--usts-gris-100);
+  --texte: var(--usts-encre);
+  --texte-2: var(--usts-gris-700);
+  --accent: var(--usts-vert-matrix);
+  --accent-texte: var(--usts-vert-profond);
+  --filet: var(--usts-gris-200);
+  --lien: var(--usts-vert-profond);
+  --bouton-fond: var(--usts-vert-profond);
+  --bouton-texte: var(--usts-blanc);
+  --entete-tableau: var(--usts-encre);
+  --serie: var(--usts-gris-200);
+  --houle-ligne: var(--usts-gris-500);
+  --houle-accent: var(--usts-vert-matrix);
+  background: var(--fond);
+  color: var(--texte);
+}
+
+/* ---------- Base ---------- */
+
+.mode-signature, .mode-editorial {
+  font-family: var(--usts-police);
+  font-weight: 400;
+  font-size: 1.0625rem;
+  line-height: var(--usts-interligne-texte);
+  text-align: left;
+  font-kerning: normal;
+  -webkit-font-smoothing: antialiased;
+}
+
+:where(.mode-signature, .mode-editorial) :where(h1, h2, h3, h4) {
+  margin: 0 0 var(--usts-e3);
+  line-height: var(--usts-interligne-titre);
+  text-wrap: balance;
+  color: var(--texte);
+}
+:where(.mode-signature, .mode-editorial) :where(h1) { font-weight: 800; font-size: clamp(2.5rem, 2rem + 3vw, 5rem); letter-spacing: -0.01em; }
+:where(.mode-signature, .mode-editorial) :where(h2) { font-weight: 800; font-size: clamp(1.75rem, 1.5rem + 1.5vw, 2.75rem); }
+:where(.mode-signature, .mode-editorial) :where(h3) { font-weight: 600; font-size: 1.375rem; line-height: 1.15; }
+:where(.mode-signature, .mode-editorial) :where(h4) { font-weight: 600; font-size: 1.125rem; line-height: 1.2; }
+:where(.mode-signature, .mode-editorial) :where(p, ul, ol, dl, blockquote, figure, table) { margin: 0 0 var(--usts-e3); }
+:where(.mode-signature, .mode-editorial) :where(p, li) { max-width: var(--usts-mesure); }
+:where(.mode-signature, .mode-editorial) :where(strong, b) { font-weight: 600; }
+:where(.mode-signature, .mode-editorial) :where(em, i) { font-style: italic; } /* citations et titres d'œuvres seulement */
+:where(.mode-signature, .mode-editorial) :where(code, kbd, samp, pre) { font-family: var(--usts-police-code); font-size: 0.9em; }
+:where(.mode-signature, .mode-editorial) :where(a) {
+  color: var(--lien);
+  text-decoration-line: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.18em;
+}
+:where(.mode-signature, .mode-editorial) :where(a:hover) { text-decoration-thickness: 0.15em; }
+:where(.mode-signature, .mode-editorial) :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+:where(.mode-signature, .mode-editorial) ::selection { background: var(--accent); color: var(--usts-encre); }
+
+/* Éditorial : titre 2 en vert matrix (≥ 18,7 px gras, seuil AA des grands titres). */
+.mode-editorial :where(h2) { color: var(--usts-vert-matrix); }
+
+/* ---------- Styles de texte ---------- */
+
+.surtitre {
+  display: block;
+  margin: 0 0 var(--usts-e2);
+  font-weight: 500;
+  font-size: 0.8125rem;
+  line-height: 1.3;
+  text-transform: uppercase;
+  letter-spacing: var(--usts-espacement-capitales);
+  color: var(--accent-texte);
+}
+.sous-titre { font-weight: 500; font-size: 1.25rem; line-height: 1.3; color: var(--texte); }
+.legende, .mention { font-weight: 400; font-size: 0.875rem; line-height: 1.35; color: var(--texte-2); }
+.texte-2 { color: var(--texte-2); }
+/* Un seul mot ou groupe de mots en vert dans un titre. Sur fond clair : réservé aux titres. */
+.accent { color: var(--accent); }
+
+/* ---------- Logo ---------- */
+/* Fichiers officiels : logos/usts-blanc-signature.svg (fond noir), logos/usts-noir-signature.svg
+ * (fond blanc), versions sans signature sous 160 px de large. La zone de protection est déjà
+ * intégrée aux fichiers « Rectangle » : ne rien coller contre le cadre. */
+
+.usts-logo { display: block; width: 10rem; height: auto; flex: none; }
+.usts-logo > svg, .usts-logo > img { display: block; width: 100%; height: auto; }
+.usts-logo--signature { width: max(10rem, 160px); }  /* jamais sous 160 px avec la signature */
+
+/* ---------- Double flèche ---------- */
+
+.fleche {
+  display: inline-block;
+  flex: none;
+  width: calc(0.7em * var(--usts-fleche-ratio));
+  height: 0.7em;                      /* hauteur des capitales */
+  background: var(--accent);
+  -webkit-mask: var(--usts-fleche) center / contain no-repeat;
+  mask: var(--usts-fleche) center / contain no-repeat;
+  vertical-align: baseline;
+}
+.titre-fleche::after {
+  content: "";
+  display: inline-block;
+  width: calc(0.7em * var(--usts-fleche-ratio));
+  height: 0.7em;
+  margin-left: 0.3em;
+  background: var(--accent);
+  -webkit-mask: var(--usts-fleche) center / contain no-repeat;
+  mask: var(--usts-fleche) center / contain no-repeat;
+}
+
+/* Puce de liste */
+.puces { list-style: none; padding: 0; }
+.puces > li { position: relative; padding-left: 1.6em; margin-bottom: var(--usts-e2); }
+.puces > li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.38em;
+  width: calc(0.62em * var(--usts-fleche-ratio));
+  height: 0.62em;
+  background: var(--accent);
+  -webkit-mask: var(--usts-fleche) center / contain no-repeat;
+  mask: var(--usts-fleche) center / contain no-repeat;
+}
+
+/* Rythme : cinq flèches en dégradé d'opacité, la seule répétition permise */
+.rythme { display: inline-flex; gap: 0.25em; font-size: 2rem; }
+.rythme > i {
+  display: block;
+  width: calc(0.7em * var(--usts-fleche-ratio));
+  height: 0.7em;
+  background: var(--accent);
+  -webkit-mask: var(--usts-fleche) center / contain no-repeat;
+  mask: var(--usts-fleche) center / contain no-repeat;
+}
+.rythme > i:nth-child(1) { opacity: 0.2; }
+.rythme > i:nth-child(2) { opacity: 0.4; }
+.rythme > i:nth-child(3) { opacity: 0.6; }
+.rythme > i:nth-child(4) { opacity: 0.8; }
+
+/* ---------- Boutons : pilules ---------- */
+
+.bouton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  min-height: 2.75rem;
+  padding: 0.6em 1.35em;
+  border: 2px solid var(--bouton-fond);
+  border-radius: 999px;
+  background: var(--bouton-fond);
+  color: var(--bouton-texte);
+  font: 600 1rem/1.1 var(--usts-police);
+  text-decoration: none;
+  cursor: pointer;
+}
+.bouton::after {
+  content: "";
+  width: calc(0.62em * var(--usts-fleche-ratio));
+  height: 0.62em;
+  background: currentColor;
+  -webkit-mask: var(--usts-fleche) center / contain no-repeat;
+  mask: var(--usts-fleche) center / contain no-repeat;
+}
+.bouton:hover { filter: brightness(1.08); }
+.bouton--contour { background: transparent; border-color: var(--texte); color: var(--texte); }
+.bouton--contour:hover { background: var(--texte); color: var(--fond); filter: none; }
+.bouton--sans-fleche::after { content: none; }
+
+/* ---------- Encadrés : fond clair, texte encre, ni ombre ni bordure épaisse ---------- */
+
+.encadre {
+  margin: 0 0 var(--usts-e4);
+  padding: var(--usts-e4);
+  background: var(--usts-vert-pale);
+  color: var(--usts-encre);
+}
+.encadre > :last-child { margin-bottom: 0; }
+.encadre .surtitre { color: var(--usts-vert-profond); }
+.encadre a { color: var(--usts-vert-profond); text-decoration-color: currentColor; }
+.encadre--garde { background: var(--usts-ambre-clair); }
+.encadre--garde .surtitre { color: var(--usts-ambre); }
+
+/* ---------- Tableaux : en-tête encre, filets horizontaux gris, pas de quadrillage vertical ---------- */
+
+.tableau { width: 100%; border-collapse: collapse; font-size: 0.9375rem; }
+.tableau th, .tableau td { padding: 0.65em 0.9em; text-align: left; vertical-align: top; }
+.tableau thead th { background: var(--entete-tableau); color: var(--usts-blanc); font-weight: 600; }
+.tableau tbody td, .tableau tbody th { border-bottom: 1px solid var(--filet); }
+.tableau tbody th { font-weight: 600; }
+.tableau .nombre { text-align: right; font-variant-numeric: tabular-nums; }
+.tableau-defile { overflow-x: auto; }
+
+/* ---------- Chiffre clé : le chiffre en vert, sa légende, sa source ---------- */
+
+.chiffre-cle { margin: 0 0 var(--usts-e4); }
+.chiffre-cle .chiffre {
+  display: block;
+  font-weight: 800;
+  font-size: clamp(3rem, 2.5rem + 3vw, 5.5rem);
+  line-height: 0.95;
+  color: var(--accent);
+  font-variant-numeric: lining-nums;
+}
+.chiffre-cle .legende { display: block; margin-top: var(--usts-e2); font-size: 1.0625rem; color: var(--texte); }
+.chiffre-cle .source { display: block; margin-top: var(--usts-e1); font-size: 0.875rem; color: var(--texte-2); }
+
+/* ---------- Graphique en barres : la donnée clé en vert, les autres en gris ---------- */
+
+.barres { display: grid; gap: var(--usts-e2); margin: 0 0 var(--usts-e4); padding: 0; list-style: none; }
+.barres > li { display: grid; grid-template-columns: minmax(0, 9rem) minmax(0, 1fr) auto; align-items: center; gap: var(--usts-e3); max-width: none; }
+.barres .libelle { font-size: 0.9375rem; color: var(--texte); }
+.barres .barre { height: 0.9rem; background: var(--serie); width: var(--valeur, 50%); }
+.barres .valeur { font-weight: 600; font-variant-numeric: tabular-nums; }
+.barres .cle .barre { background: var(--accent); }
+.barres .cle .libelle, .barres .cle .valeur { font-weight: 600; }
+
+/* ---------- Houle : à placer dans un conteneur positionné ---------- */
+
+/* La houle habille le bas d'un bloc sans passer sous le texte : le contenu du bloc
+   réserve --houle-hauteur en bas (padding-bottom: var(--houle-hauteur)). */
+.houle { display: block; width: 100%; height: 100%; pointer-events: none; }
+.fond-houle { --houle-hauteur: clamp(9rem, 24vw, 18rem); position: relative; isolation: isolate; overflow: hidden; padding-bottom: var(--houle-hauteur); }
+.fond-houle > .houle { position: absolute; inset: auto 0 0 0; height: var(--houle-hauteur); z-index: -1; }
+
+/* ---------- Mise en page commune ---------- */
+
+.conteneur { width: min(100% - 2 * var(--usts-e4), var(--usts-largeur)); margin-inline: auto; }
+
+.entete { display: flex; align-items: center; justify-content: space-between; gap: var(--usts-e4); padding-block: var(--usts-e4); }
+.entete nav { display: flex; flex-wrap: wrap; gap: var(--usts-e2) var(--usts-e4); }
+.entete nav a { color: var(--texte); text-decoration: none; font-weight: 500; }
+.entete nav a:hover, .entete nav a[aria-current] { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 0.3em; }
+
+/* Pied de page : logo à gauche, mentions légales */
+.pied { padding-block: var(--usts-e5); border-top: 1px solid var(--filet); font-size: 0.875rem; color: var(--texte-2); }
+.pied .conteneur { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--usts-e4); }
+.pied a { color: var(--texte-2); }
+.mentions { margin: 0; max-width: none; }
+
+/* Filet sous le titre 1 des documents : 1,5 pt vert matrix */
+.filet-titre { padding-bottom: var(--usts-e2); border-bottom: 1.5pt solid var(--usts-vert-matrix); }
+
+/* ---------- Impression : documents A4 en mode éditorial ---------- */
+
+@media print {
+  @page { size: A4; margin: 18mm 18mm 20mm; }
+  .mode-editorial { font-size: 11pt; }
+  .mode-editorial :where(h1) { font-size: 24pt; }
+  .mode-editorial :where(h2) { font-size: 15pt; }
+  .mode-editorial :where(h3) { font-size: 12pt; }
+  .mode-editorial .sous-titre { font-size: 13pt; }
+  .mode-editorial .surtitre, .mode-editorial .legende, .mode-editorial .mention { font-size: 9pt; }
+  .mode-editorial :where(h1, h2, h3) { break-after: avoid; }
+  .mode-editorial :where(table, figure, .encadre, .chiffre-cle) { break-inside: avoid; }
+  .mode-editorial { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mode-signature *, .mode-editorial * { transition: none !important; animation: none !important; }
+}
