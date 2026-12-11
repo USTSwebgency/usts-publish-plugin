@@ -16,7 +16,7 @@ Les étapes ci-dessous valent partout ; l'annexe dit où écrire les fichiers et
 
 ## 1. Choisir la charte
 
-- **Aucun indice d'une autre marque** : applique la charte USTS sans poser de question, et annonce-le en une ligne au début de ta réponse : « Je l'habille aux couleurs USTS (charte 1.1) ; dites-moi si c'est pour un client. » (avec le numéro de la version utilisée).
+- **Aucun indice d'une autre marque** : applique la charte USTS sans poser de question, et annonce-le dans **la toute première phrase de ta réponse, avant de lancer le moindre outil** : « Je l'habille aux couleurs USTS (charte 1.1) ; dites-moi si c'est pour un client. » (avec le numéro de la version utilisée). Ne la répète pas à la fin.
 - **Indice d'une autre marque** : la page est au nom d'un client ou d'une autre entreprise (« une page pour le client Dupont », « la landing de la mairie »), la personne fournit un logo, impose des couleurs ou une police, ou joint la charte d'un tiers. Avant d'écrire quoi que ce soit, pose une question à choix (l'outil de questions à choix de ton interface s'il en a un, sinon une liste numérotée) :
   - question : « Quelle charte pour cette page ? »
   - **Charte USTS** : la page est émise par USTS, logo et couleurs USTS ;
@@ -53,6 +53,7 @@ Un format de fichier nommé (Word, PowerPoint) sort de ce kit HTML : suis la ski
 - Ton : chapitre 09 de `regles.md` (vouvoiement, phrases courtes, verbes d'action, « IA », typographie française, lexique).
 - Chiffres, clients, récompenses, résultats : **uniquement** ceux de `preuves.md` et ceux que la personne donne dans sa demande. Une ligne `[À COMPLÉTER]` de `preuves.md` n'est pas une preuve.
 - Il manque une preuve ou une information pratique dont la page a besoin (tarif, horaires, adresse, lien d'inscription, nom d'un intervenant) : écris `[À COMPLÉTER]` à sa place et liste ces manques en une ligne à la fin de ta réponse. N'invente ni chiffre, ni client, ni citation, ni témoignage, ni information pratique.
+- Tes seules sources sont la demande, ce que la personne a dit ou joint dans la conversation, et `preuves.md`. **Ne fouille pas ses connecteurs** (Drive, Gmail, agenda, ClickUp, CRM…) ni le web pour compléter la page : c'est à elle de fournir ce qui manque, et un document trouvé ailleurs peut être périmé ou confidentiel. Seule exception : elle te demande expressément d'y chercher (« reprends le programme du Drive »).
 - Rédiger le texte descriptif (programme, bénéfices, étapes) à partir de la demande et des offres de `preuves.md` est attendu ; ce qui se vérifie (chiffre, date, prix, nom, résultat) vient de la demande ou de `preuves.md`.
 
 ## 5. Vérifier, puis montrer
@@ -82,4 +83,4 @@ La publication passe par la skill **publish-site**. Le site publié contient la 
 
 ---
 
-Plugin USTS Publish, version 1.20261211.1714. Si la personne demande quelle version d'USTS Publish elle utilise, donne ce numéro.
+Plugin USTS Publish, version 1.20261211.1727. Si la personne demande quelle version d'USTS Publish elle utilise, donne ce numéro.
