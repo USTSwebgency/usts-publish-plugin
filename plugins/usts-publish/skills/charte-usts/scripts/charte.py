@@ -26,7 +26,8 @@ Usage :
   charte.py typo DOSSIER [--sauf-identiques-a REFERENCE]
       Typographie française dans le texte visible des pages au kit (jamais dans les balises,
       attributs, scripts, styles, code) : les espaces ordinaires avant : ; ! ? », après «,
-      entre groupes de chiffres et avant € ou % deviennent insécables. N'ajoute aucune espace.
+      entre groupes de chiffres, avant € ou % et dans « [À COMPLÉTER] » deviennent insécables.
+      N'ajoute aucune espace.
       Avec --sauf-identiques-a, les pages identiques à celles de REFERENCE (la version en ligne)
       ne sont pas touchées : seules les pages modifiées ou ajoutées le sont.
 
@@ -281,6 +282,7 @@ TYPO = (
     (re.compile(r"(?<=«) (?=\S)"), NBSP),
     (re.compile(r"(?<![\d.,])(\d{1,3}) (?=\d{3}(?!\d))"), r"\1" + NBSP),
     (re.compile(r"(?<=\d) (?=[€%])"), NBSP),
+    (re.compile(r"(?<=\[À) (?=COMPLÉTER)"), NBSP),  # ne se coupe pas en fin de ligne
 )
 
 
