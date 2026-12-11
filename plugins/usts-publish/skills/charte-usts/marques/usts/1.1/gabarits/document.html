@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rapport d’activité 2026 · USTS</title>
+<!-- Charte USTS : ne pas retirer, le contrôle de publication s'appuie dessus. -->
+<meta name="usts:charte" content="usts/1.1">
+<link rel="stylesheet" href="charte/usts.css">
+<link rel="icon" href="charte/logos/usts-pictogramme-carre-noir.svg" type="image/svg+xml">
+<style>
+  /* Gabarit « document » — mode éditorial, écran et impression A4.
+     En-tête : logo noir à gauche, filet vert matrix. Pied : mentions légales et pagination.
+     Titres de niveau 2 en vert matrix. */
+  body { margin: 0; background: var(--usts-gris-100); }
+  .feuille { max-width: 210mm; margin: 2rem auto; padding: 18mm; background: var(--fond); box-sizing: border-box; }
+  .tete { display: flex; align-items: center; justify-content: space-between; padding-bottom: 0.75rem; margin-bottom: 2.5rem; border-bottom: 1.5pt solid var(--usts-vert-matrix); }
+  .tete .usts-logo { width: 7rem; }
+  .tete .mention { text-transform: uppercase; letter-spacing: var(--usts-espacement-capitales); font-size: 0.75rem; }
+  h1 { font-size: 2.2rem; }
+  h2 { font-size: 1.375rem; margin-top: 2.25rem; }
+  h3 { font-size: 1.1rem; margin-top: 1.5rem; }
+  .pied-doc { display: flex; justify-content: space-between; gap: 1rem; margin-top: 3rem; padding-top: 0.75rem; border-top: 1px solid var(--filet); }
+  .exemple { font-size: 0.8125rem; color: var(--texte-2); }
+  @media (max-width: 600px) { .feuille { margin: 0; padding: 1.25rem; } }
+  @media print {
+    body { background: none; }
+    .feuille { max-width: none; margin: 0; padding: 0; }
+    .pied-doc { display: none; }               /* remplacé par les marges de page ci-dessous */
+    @page {
+      @bottom-left { content: "USTS · SASU au capital de 833 € · RCS Paris 801 899 154 · 1 rue Fulton, 75013 Paris · usts.ai"; font: 8pt "Barlow", Arial, sans-serif; color: #767676; }
+      @bottom-right { content: counter(page) " / " counter(pages); font: 8pt "Barlow", Arial, sans-serif; color: #767676; }
+    }
+  }
+</style>
+</head>
+<body>
+<article class="feuille mode-editorial">
+
+  <header class="tete">
+    <img class="usts-logo" src="charte/logos/usts-noir.svg" alt="USTS">
+    <span class="mention">Rapport · 2026</span>
+  </header>
+
+  <span class="surtitre">Rapport d’activité</span>
+  <h1 class="filet-titre">L’année 2026 en un coup d’œil</h1>
+  <p class="sous-titre">Formation, audit et agents IA : ce que nous avons livré, et ce qui vient.</p>
+  <p class="exemple">Contenu d’exemple : les faits et la répartition des projets sont fictifs, sauf les preuves.</p>
+
+  <div class="encadre">
+    <span class="surtitre">À retenir</span>
+    <ul class="puces">
+      <li>La formation IA est devenue notre première activité.</li>
+      <li>Deux nouvelles offres : l’audit IA et les agents sur mesure.</li>
+      <li>Priorité 2027 : la souveraineté des données de nos clients.</li>
+    </ul>
+  </div>
+
+  <h2>Nos activités</h2>
+  <p>USTS accompagne les entreprises et les administrations, dans l’Hexagone et en outre-mer, de la formation des équipes au déploiement d’agents IA. Le texte courant se compose en Barlow Regular, aligné à gauche, jamais justifié. L’emphase passe par le <strong>SemiBold</strong>.</p>
+
+  <h3>Répartition des projets</h3>
+  <ul class="barres" aria-label="Part des projets par activité">
+    <li class="cle"><span class="libelle">Formation IA</span><span class="barre" style="--valeur: 46%"></span><span class="valeur">46 %</span></li>
+    <li><span class="libelle">Agents IA</span><span class="barre" style="--valeur: 28%"></span><span class="valeur">28 %</span></li>
+    <li><span class="libelle">Audit IA</span><span class="barre" style="--valeur: 16%"></span><span class="valeur">16 %</span></li>
+    <li><span class="libelle">Cybersécurité</span><span class="barre" style="--valeur: 10%"></span><span class="valeur">10 %</span></li>
+  </ul>
+  <p class="legende">Source : données d’exemple, à remplacer par les chiffres réels.</p>
+
+  <h2>Les preuves</h2>
+  <table class="tableau">
+    <thead><tr><th scope="col">Preuve</th><th scope="col">Détail</th></tr></thead>
+    <tbody>
+      <tr><td>Codeur.com</td><td>N°1 sur Codeur.com ; meilleure agence aux Codeur Awards 2024</td></tr>
+      <tr><td>Qualiopi</td><td>Organisme de formation certifié Qualiopi au titre des actions de formation</td></tr>
+      <tr><td>Expérience</td><td>Agence digitale fondée en 2012</td></tr>
+    </tbody>
+  </table>
+
+  <div class="encadre encadre--garde">
+    <span class="surtitre">Mise en garde</span>
+    <p>Chaque chiffre publié cite sa source ; chaque client cité a donné son accord.</p>
+  </div>
+
+  <footer class="pied-doc legende">
+    <span>USTS · SASU au capital de 833 € · RCS Paris 801 899 154 · 1 rue Fulton, 75013 Paris · usts.ai</span>
+    <span>1 / 1</span>
+  </footer>
+</article>
+</body>
+</html>

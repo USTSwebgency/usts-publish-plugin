@@ -115,4 +115,4 @@ Un souci ou une question : Thomas.
 
 ---
 
-Plugin USTS Publish, version 1.20261211.1408. Si la personne demande quelle version d'USTS Publish elle utilise, donne ce numéro.
+Plugin USTS Publish, version 1.20261211.1654. Si la personne demande quelle version d'USTS Publish elle utilise, donne ce numéro.
