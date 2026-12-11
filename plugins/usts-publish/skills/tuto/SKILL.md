@@ -96,6 +96,8 @@ Question à choix :
 
 ## 8. Mémo de fin
 
+Avant le mémo, présente l'intranet des sites en quelques mots : https://intranet.usts.ai montre tous les sites de l'équipe (ceux publiés avec USTS Publish, et ceux servis ailleurs), avec leur type, leurs tags et leur description, pour retrouver un site ou voir ce qui existe avant d'en créer un. On s'y connecte avec son compte USTS, comme pour un site privé ; chacun peut y corriger le classement d'un site, sans rien changer au site en ligne.
+
 Termine par ce mémo, en adaptant l'adresse :
 
 ```
@@ -106,10 +108,11 @@ Termine par ce mémo, en adaptant l'adresse :
 • Mettre à jour : « Change la date et republie offre-noel »
 • Formulaire : « Ajoute un formulaire de contact, réponses dans Jean-Louis »
 • Mes sites : « Liste mes sites publiés »   • Retirer : « Dépublie offre-noel »
+• Tous les sites de l'équipe : https://intranet.usts.ai
 Claude relit toujours le site et ne publie rien sans votre accord.
 Un souci ou une question : Thomas.
 ```
 
 ---
 
-Plugin USTS Publish, version 1.20261210.1557. Si la personne demande quelle version d'USTS Publish elle utilise, donne ce numéro.
+Plugin USTS Publish, version 1.20261211.1408. Si la personne demande quelle version d'USTS Publish elle utilise, donne ce numéro.
