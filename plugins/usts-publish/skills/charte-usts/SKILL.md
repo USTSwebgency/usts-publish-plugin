@@ -83,4 +83,4 @@ La publication passe par la skill **publish-site**. Le site publié contient la 
 
 ---
 
-Plugin USTS Publish, version 1.20261214.1047. Si la personne demande quelle version d'USTS Publish elle utilise, donne ce numéro.
+Plugin USTS Publish, version 1.20261214.1244. Si la personne demande quelle version d'USTS Publish elle utilise, donne ce numéro.
