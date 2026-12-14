@@ -199,4 +199,4 @@ Publié au nom de : <acting_as de la réponse>
 
 ---
 
-Plugin USTS Publish, version 1.20261214.1040. Si la personne demande quelle version d'USTS Publish elle utilise, donne ce numéro.
+Plugin USTS Publish, version 1.20261214.1047. Si la personne demande quelle version d'USTS Publish elle utilise, donne ce numéro.
