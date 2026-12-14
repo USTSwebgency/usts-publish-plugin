@@ -2,6 +2,7 @@
 
 Publier des sites sur `usts.ai` depuis Claude (claude.ai ou Claude Desktop) : relecture avant
 chaque mise en ligne, sites privés réservés à l'équipe, formulaires reliés à Jean-Louis.
+Pages, présentations et documents naissent aux couleurs USTS (kit officiel de la charte).
 
 **Réservé à l'équipe USTS** : le connecteur demande une connexion avec le compte USTS, et seuls
 les membres autorisés peuvent publier.
@@ -20,4 +21,4 @@ Dans Claude Code : `/plugin install usts-publish --marketplace USTSwebgency/usts
 
 ---
 
-Version 1.20261214.1040. Ce dépôt est une copie publiée depuis le GitLab d'USTS : ne pas le modifier ici.
+Version 1.20261214.1047. Ce dépôt est une copie publiée depuis le GitLab d'USTS : ne pas le modifier ici.
