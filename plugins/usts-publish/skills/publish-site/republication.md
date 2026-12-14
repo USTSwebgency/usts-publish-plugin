@@ -40,9 +40,9 @@ Selon ce que la personne apporte. Une version qui vient d'un artifact (une seule
 
 ## 3. Mesurer ce qui change
 
-Fais d'abord sur `nouveau/` ce que dit le paragraphe « Charte USTS » de l'étape 1 de SKILL.md : état, `extraire` s'il reste une page autonome, et pour un site au kit la typographie d'office, limitée aux pages changées : `charte.py typo /tmp/<nom>/nouveau --sauf-identiques-a /tmp/<nom>/depot`. Le travail des autres, dans les pages que la personne ne touche pas, reste tel quel.
+Fais d'abord sur `nouveau/` ce que disent le paragraphe « Charte USTS » de l'étape 1 de SKILL.md et la section « Étape 1 » de [charte.md](charte.md) : état, `extraire` s'il reste une page autonome, et pour un site au kit la typographie d'office, limitée aux pages changées : `charte.py typo /tmp/<nom>/nouveau --sauf-identiques-a /tmp/<nom>/depot`. Le travail des autres, dans les pages que la personne ne touche pas, reste tel quel.
 
-`diff -ru /tmp/<nom>/depot /tmp/<nom>/nouveau` : décris les différences en langage courant, fichier par fichier (texte changé, image remplacée, page ajoutée). C'est le résumé « ce qui change » du message de présentation. Chaque différence doit correspondre à une demande de la personne ; une différence qu'elle n'a pas demandée est une erreur à corriger avant d'aller plus loin. Seule exception : les espaces insécables posées par `typo`, annoncées en une ligne. Si la personne choisit plus tard « Garder ce style » (étape 4 de SKILL.md), la balise posée par `ecarter` s'ajoute à ce résumé, en une ligne elle aussi. Un site au kit ne doit montrer aucune différence dans `charte/`, sauf passage demandé à une nouvelle version de la charte.
+`diff -ru /tmp/<nom>/depot /tmp/<nom>/nouveau` : décris les différences en langage courant, fichier par fichier (texte changé, image remplacée, page ajoutée). C'est le résumé « ce qui change » du message de présentation. Chaque différence doit correspondre à une demande de la personne ; une différence qu'elle n'a pas demandée est une erreur à corriger avant d'aller plus loin. Seule exception : les espaces insécables posées par `typo`, annoncées en une ligne. Si la personne choisit plus tard « Garder ce style » (section « Étape 4 » de [charte.md](charte.md)), la balise posée par `ecarter` s'ajoute à ce résumé, en une ligne elle aussi. Un site au kit ne doit montrer aucune différence dans `charte/`, sauf passage demandé à une nouvelle version de la charte.
 
 ## 4. Simuler, relire, présenter, publier
 
@@ -59,8 +59,8 @@ Ne passe ni `domain`, ni `indexed`, ni `private` : le site garde ses réglages, 
 - Avertissement `forms_overwrite` : un formulaire modifié depuis par quelqu'un d'autre serait remplacé ou retiré. Repars des définitions actuelles (`site_status`) et resimule ; ne le présente pour accord que si la personne veut expressément revenir sur ce changement.
 - La relecture (étape 3) porte sur tout le site, travail des autres compris.
 - **Charte USTS**, d'après l'état de `nouveau/` :
-  - `kit usts/X.Y` : relecture de la charte comme à l'étape 3 de SKILL.md. Constat `charte_ancienne` : propose la mise à jour du dossier `charte/` (étape 4 de SKILL.md), sans jamais changer de version d'office ;
-  - `hors-kit` (aucune balise `usts:charte`, souvent un site antérieur au kit) : propose de le mettre aux couleurs USTS (étapes 3 et 4 de SKILL.md) ;
+  - `kit usts/X.Y` : relecture de la charte comme à la section « Étape 3 » de [charte.md](charte.md). Constat `charte_ancienne` : propose la mise à jour du dossier `charte/` (section « Étape 4 » de charte.md), sans jamais changer de version d'office ;
+  - `hors-kit` (aucune balise `usts:charte`, souvent un site antérieur au kit) : propose de le mettre aux couleurs USTS (sections « Étape 3 » et « Étape 4 » de [charte.md](charte.md)) ;
   - `sans` : la charte a été écartée exprès ; ne propose rien, et garde la balise.
 
 ## 5. Après la publication
