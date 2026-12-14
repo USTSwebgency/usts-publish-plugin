@@ -3,6 +3,8 @@ name: publish-site
 description: Publier un site statique (artifact Claude, page HTML, zip reçu) sur un sous-domaine de usts.ai avec le connecteur USTS Publish, en relisant le contenu et en présentant les avertissements avant chaque mise en ligne. À utiliser pour publier ou mettre en ligne, republier ou mettre à jour un site existant, publier un site privé réservé à l'équipe USTS, rendre un site privé ou public, changer son référencement, lister les sites, ou dépublier.
 ---
 
+Plugin USTS Publish, version 1.20261214.1303. Si la personne demande quelle version d'USTS Publish elle utilise, donne ce numéro.
+
 # Publier un site avec USTS Publish
 
 Le connecteur **USTS Publish** fait les actions (outils `create_upload_url`, `publish_site`, `get_site_files`, `site_status`, `list_sites`, `update_settings`, `unpublish_site`, `whoami`). Cette skill porte le déroulé : la personne dit une phrase (« publie ça sur offre-noel »), et toi tu prépares, relis, présentes les avertissements, obtiens son accord, publies et rends l'adresse.
@@ -35,6 +37,7 @@ Quand la personne doit choisir entre quelques options (domaine, accès, suite à
 - Regroupe dans un seul appel toutes les questions du moment (quatre au plus), chacune avec deux à quatre options.
 - Mets la réponse conseillée en premier, avec « (recommandé) », et une description d'une ligne par option qui dit ce que la personne verra ou ce qui se passera pour ses visiteurs.
 - Ne demande pas ce que la personne a déjà dit, ni ce qui ne se pose pas (pas de choix de domaine pour un site privé).
+- **Ce que la personne doit lire avant de répondre va dans l'intitulé de la question** : dans claude.ai, un texte écrit juste avant une question peut ne pas s'afficher, alors que l'intitulé s'affiche toujours en entier.
 - Une réponse donnée en cliquant vaut une réponse écrite : c'est un accord explicite si l'option le dit clairement (« Publier tel quel sur https://offre-noel.usts.ai »).
 
 ## Publier
@@ -53,7 +56,7 @@ Nouveau site seulement : une republication garde l'adresse et les réglages du s
 - Chaque question reste séparée : ne fusionne pas deux questions en une, ne remplace pas une question par une mention dans la description d'une option, et ne saute pas une question parce que la réponse par défaut te paraît évidente.
 - Une question n'est retirée que si la demande y répond déjà explicitement : « sur offre-noel.innov.cool » règle les questions 1 et 2, « en privé » ou « réservé à l'équipe » la 4, « visible dans Google » la 3. Si la demande règle les quatre, ne pose rien.
 - **Réponses incompatibles** : un site protégé n'est jamais référencé, et il est toujours sur usts.ai. Si la personne a répondu « Oui » à la 4 et « Oui » à la 3 ou « innov.cool » à la 2, explique-le en une phrase et pose une question à choix pour trancher : **Protégé, sur usts.ai, non référencé** ou **Public** avec les réglages qu'elle a choisis.
-- **Le site a un formulaire** (balise `<form>`, champs à remplir, bouton « Envoyer ») ou la demande en ajoute un : dès ces quatre réponses reçues, pose dans un second appel les quatre questions du formulaire de la skill **crm-form** (étape 1 : où vont les réponses, adresse de réception, suivi dans Jean-Louis, accusé de réception), puis suis crm-form pour le relier. Un site avec un formulaire n'est jamais publié sans savoir où vont ses réponses. Une republication garde les formulaires du site et ne repose pas ces questions, sauf si la personne veut les changer.
+- **Le site a un formulaire** (balise `<form>`, champs à remplir, bouton « Envoyer ») ou la demande en ajoute un : dès ces quatre réponses reçues, pose dans un second appel les quatre questions du formulaire de la skill **crm-form** (section « Comprendre la demande » : où vont les réponses, adresse de réception, suivi dans Jean-Louis, accusé de réception), puis suis crm-form pour le relier. Un site avec un formulaire n'est jamais publié sans savoir où vont ses réponses. Une republication garde les formulaires du site et ne repose pas ces questions, sauf si la personne veut les changer.
 - Garde ces réponses pour toute la suite de cette première publication : nom → `name`, domaine → `domain`, référencement → `indexed`, protection → `private`, à chaque appel de `publish_site`. Rappelle-les toutes les quatre dans la présentation de l'étape 4. Une fois le site en ligne, ne les repasse plus : une mise à jour plus tard dans la conversation suit [republication.md](republication.md), et le site garde ses réglages (un collègue a pu les changer).
 
 ### 1. Rassembler le site dans un dossier
@@ -69,7 +72,7 @@ Nouveau site seulement : une republication garde l'adresse et les réglages du s
 - **`sans`** (charte écartée exprès) : rien à faire, à cette étape comme aux suivantes.
 - **`autonome usts/X.Y`**, **`kit usts/X.Y`** ou **`hors-kit`** : lis [charte.md](charte.md) et suis sa section « Étape 1 ». Il dit aussi ce que la charte ajoute aux étapes 3, 4 et 5.
 
-**Site privé** : quand la personne veut un site « privé », « interne », « réservé à l'équipe » ou « pour les collègues », publie avec `private=true`. Seules les personnes connectées avec leur compte USTS le voient ; les autres sont renvoyées vers la page de connexion USTS et ne voient ni texte ni image. Un site privé est toujours non référencé, et seulement sur `usts.ai`. Une republication garde le réglage du site.
+**Site privé** : quand la personne veut un site « privé », « interne », « réservé à l'équipe » ou « pour les collègues », publie avec `private=true`. Seules les personnes connectées avec leur compte USTS le voient ; les autres sont renvoyées vers la page de connexion USTS et ne voient ni texte ni image. Une republication garde le réglage du site.
 
 ### 1 bis. Proposer un classement
 
@@ -125,7 +128,7 @@ Publié au nom de : <acting_as de la réponse>
 👉 Dites-moi « corrige 1 et 3 », « publie tel quel », ou ce que vous préférez changer (nom, privé ou public, référencement…).
 ```
 
-- Avec un outil de questions à choix, remplace la dernière ligne par une question « Que fait-on ? ». **Mets le récapitulatif dans l'intitulé de la question** : dans claude.ai, un texte écrit juste avant une question peut ne pas s'afficher, alors que l'intitulé s'affiche toujours en entier. L'intitulé reprend, en phrases courtes : l'adresse et ses réglages (référencé, protégé), le classement, « publié au nom de <acting_as> », ce qui change (republication), la typographie posée d'office, puis les points numérotés en une ligne chacun, et enfin « Que fait-on ? ». Écris aussi le message complet en texte, pour la suite de la conversation. Ses options sont **Tout corriger puis me remontrer le site** (recommandé dès qu'un point touche des données sensibles), **Publier tel quel sur https://<nom>.<domaine>** et **Choisir les points à corriger**. Pour cette dernière option, la personne répond ensuite par écrit, par exemple « 1 et 3 ». S'il n'y a qu'un bloquant, ne propose pas de publier.
+- Avec un outil de questions à choix, remplace la dernière ligne par une question « Que fait-on ? ». **Mets le récapitulatif dans l'intitulé de la question** (section « Poser une question à choix »). L'intitulé reprend, en phrases courtes : l'adresse et ses réglages (référencé, protégé), le classement, « publié au nom de <acting_as> », ce qui change (republication), la typographie posée d'office, puis les points numérotés en une ligne chacun, et enfin « Que fait-on ? ». Écris aussi le message complet en texte, pour la suite de la conversation. Ses options sont **Tout corriger puis me remontrer le site** (recommandé dès qu'un point touche des données sensibles), **Publier tel quel sur https://<nom>.<domaine>** et **Choisir les points à corriger**. Pour cette dernière option, la personne répond ensuite par écrit, par exemple « 1 et 3 ». S'il n'y a qu'un bloquant, ne propose pas de publier.
 
 - Numérote tous les points à vérifier, ceux du connecteur comme ceux de ta relecture, en commençant par les données sensibles. Regroupe les occurrences d'un même problème en un point.
 - Reformule les avertissements du connecteur en langage courant ; les points corrigés automatiquement (`relative_share_meta`, fichiers système retirés) tiennent en une ligne, sans demande d'accord.
@@ -153,7 +156,3 @@ Publié au nom de : <acting_as de la réponse>
 ## Erreurs du connecteur
 
 Un outil répond par un code d'erreur (`name_taken`, `needs_confirmation`, `conflict`, `needs_current_version`, `busy`, `deploy_failed`, `invalid_settings`…) : lis [erreurs.md](erreurs.md), qui dit quoi faire pour chacun. `not_protected` est grave (un site privé s'affiche sans connexion) : dis-le tout de suite à la personne.
-
----
-
-Plugin USTS Publish, version 1.20261214.1244. Si la personne demande quelle version d'USTS Publish elle utilise, donne ce numéro.

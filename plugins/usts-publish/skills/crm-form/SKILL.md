@@ -3,6 +3,8 @@ name: crm-form
 description: Ajouter ou modifier un formulaire (contact, demande de devis, inscription) sur un site publié avec USTS Publish, et choisir où vont les réponses des visiteurs, par e-mail à l'équipe, en fiche prospect dans Jean-Louis (le CRM USTS), ou les deux, avec antispam et consentement RGPD. À utiliser dès qu'il est question de formulaire, de prise de contact, de leads ou de prospects sur un site USTS, ou de relier un formulaire au CRM.
 ---
 
+Plugin USTS Publish, version 1.20261214.1303. Si la personne demande quelle version d'USTS Publish elle utilise, donne ce numéro.
+
 # Formulaires reliés à Jean-Louis ou à l'e-mail
 
 Un formulaire de site USTS envoie ses réponses au **service des formulaires USTS** (`https://formulaires.usts.ai`), qui vérifie l'envoi (anti-robot, origine, débit), puis :
@@ -93,9 +95,9 @@ Types : `text`, `email`, `tel`, `url`, `textarea`, `select` (avec `options`), `c
 
 Suis la skill **publish-site** (envoi, simulation, relecture, présentation, accord, publication), en passant `forms` à **chaque** appel de `publish_site` (simulation comme publication). Une republication sans `forms` garde les formulaires du site ; `forms: {}` les retire tous.
 
-**Toujours présenter et attendre l'accord.** Ajouter, modifier ou retirer un formulaire n'est jamais publié sur la seule demande, même quand la simulation ne donne aucun avertissement et que la relecture ne trouve rien : présente le message de l'étape 4 de publish-site avec le bloc Formulaire ci-dessous, puis publie seulement après un « oui » explicite de la personne, donné après ce message. La personne valide ce qu'elle lit (où vont les réponses, responsable, campagne, accusé de réception), pas ce qu'elle a demandé.
+**Toujours présenter et attendre l'accord.** Ajouter, modifier ou retirer un formulaire n'est jamais publié sur la seule demande, même quand la simulation ne donne aucun avertissement et que la relecture ne trouve rien : présente le message de l'étape « Présenter avant de publier » de publish-site avec le bloc Formulaire ci-dessous, puis publie seulement après un « oui » explicite de la personne, donné après ce message. La personne valide ce qu'elle lit (où vont les réponses, responsable, campagne, accusé de réception), pas ce qu'elle a demandé.
 
-Dans la présentation (étape 4 de publish-site), ajoute un bloc **Formulaire**, repris de `forms` dans la réponse du connecteur :
+Dans la présentation (étape « Présenter avant de publier » de publish-site), ajoute un bloc **Formulaire**, repris de `forms` dans la réponse du connecteur :
 
 ```
 📝 **Formulaire « Demande de contact »** : prénom, e-mail (obligatoire), budget, message
@@ -114,7 +116,3 @@ Constats propres aux formulaires dans le rapport :
 Donne l'adresse, rappelle où vont les réponses et où les retrouver dans Jean-Louis (**Clients → Prospects B2B**, étiquette « Formulaire · nom du site », filtres *Origine*, *Site du formulaire* et *Campagne* ; « Sans responsable » pour les leads à attribuer), et propose à la personne de **faire elle-même un essai** avec sa propre adresse e-mail : il créera une vraie fiche dans Jean-Louis (à supprimer ensuite si besoin) et enverra les e-mails prévus. N'envoie pas de réponse d'essai toi-même sans qu'elle le demande.
 
 Si la personne signale qu'une réponse n'est pas arrivée : vérifie avec `site_status` que le formulaire est bien défini (`forms`), puis oriente vers l'équipe technique avec le nom du site, du formulaire, et l'heure de l'envoi.
-
----
-
-Plugin USTS Publish, version 1.20261214.1244. Si la personne demande quelle version d'USTS Publish elle utilise, donne ce numéro.
