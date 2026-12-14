@@ -3,7 +3,7 @@ name: crm-form
 description: Ajouter ou modifier un formulaire (contact, demande de devis, inscription) sur un site publié avec USTS Publish, et choisir où vont les réponses des visiteurs, par e-mail à l'équipe, en fiche prospect dans Jean-Louis (le CRM USTS), ou les deux, avec antispam et consentement RGPD. À utiliser dès qu'il est question de formulaire, de prise de contact, de leads ou de prospects sur un site USTS, ou de relier un formulaire au CRM.
 ---
 
-Plugin USTS Publish, version 1.20261214.1410. Si la personne demande quelle version d'USTS Publish elle utilise, donne ce numéro.
+Plugin USTS Publish, version 1.20261214.1429. Si la personne demande quelle version d'USTS Publish elle utilise, donne ce numéro.
 
 # Formulaires reliés à Jean-Louis ou à l'e-mail
 

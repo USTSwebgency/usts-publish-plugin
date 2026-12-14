@@ -3,7 +3,7 @@ name: publish-site
 description: Publier un site statique (artifact Claude, page HTML, zip reçu) sur un sous-domaine de usts.ai avec le connecteur USTS Publish, en relisant le contenu et en présentant les avertissements avant chaque mise en ligne. À utiliser pour publier ou mettre en ligne, republier ou mettre à jour un site existant, publier un site privé réservé à l'équipe USTS, rendre un site privé ou public, changer son référencement, lister les sites, ou dépublier.
 ---
 
-Plugin USTS Publish, version 1.20261214.1410. Si la personne demande quelle version d'USTS Publish elle utilise, donne ce numéro.
+Plugin USTS Publish, version 1.20261214.1429. Si la personne demande quelle version d'USTS Publish elle utilise, donne ce numéro.
 
 # Publier un site avec USTS Publish
 
@@ -146,7 +146,7 @@ Publié au nom de : <acting_as de la réponse>
 
 ### 6. Rendre l'adresse
 
-- `status: "published"` : donne l'adresse, cliquable, ses réglages (`access` de la réponse) et au nom de qui elle a été publiée (`acting_as`). Pour un site privé, ajoute que chaque visiteur devra se connecter avec son compte USTS (une seule fois pour tous les sites privés), et que l'aperçu de partage (vignette LinkedIn, WhatsApp) ne s'affiche pas. Rien d'autre à faire.
+- `status: "published"` : donne l'adresse, cliquable, ses réglages (`access` de la réponse), au nom de qui elle a été publiée (`acting_as`) et, pour un nouveau site, son classement (type et tags), modifiable à tout moment. Pour un site privé, ajoute que chaque visiteur devra se connecter avec son compte USTS (une seule fois pour tous les sites privés), et que l'aperçu de partage (vignette LinkedIn, WhatsApp) ne s'affiche pas. Rien d'autre à faire.
 - `status: "in_progress"` : le déploiement continue (premier certificat HTTPS : quelques minutes). Attends 30 s (`sleep 30` dans l'environnement d'exécution), puis `site_status(nom)` ; recommence jusqu'à `online: true` (pour un site privé : il renvoie bien vers la connexion USTS) ou une erreur, 6 fois au plus, puis dis à la personne de revenir vers toi un peu plus tard.
 
 ## Erreurs du connecteur
