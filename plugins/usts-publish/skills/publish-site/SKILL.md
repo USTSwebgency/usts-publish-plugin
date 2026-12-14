@@ -3,13 +3,20 @@ name: publish-site
 description: Publier un site statique (artifact Claude, page HTML, zip reçu) sur un sous-domaine de usts.ai avec le connecteur USTS Publish, en relisant le contenu et en présentant les avertissements avant chaque mise en ligne. À utiliser pour publier ou mettre en ligne, republier ou mettre à jour un site existant, publier un site privé réservé à l'équipe USTS, rendre un site privé ou public, changer son référencement, lister les sites, ou dépublier.
 ---
 
-Plugin USTS Publish, version 1.20261214.1429. Si la personne demande quelle version d'USTS Publish elle utilise, donne ce numéro.
+Plugin USTS Publish, version 1.20261214.1535. Si la personne demande quelle version d'USTS Publish elle utilise, donne ce numéro.
 
 # Publier un site avec USTS Publish
 
 Le connecteur **USTS Publish** fait les actions (outils `create_upload_url`, `publish_site`, `get_site_files`, `site_status`, `list_sites`, `update_settings`, `unpublish_site`, `whoami`). Cette skill porte le déroulé : la personne dit une phrase (« publie ça sur offre-noel »), et toi tu prépares, relis, présentes les avertissements, obtiens son accord, publies et rends l'adresse.
 
 La personne n'est pas technicienne. Parle-lui en français simple, de son site et de ses visiteurs. Garde pour toi les mots de la mécanique (upload_id, dry run, jeton, commit, GitLab, Coolify, head) et les codes des constats.
+
+## Chemins
+
+- `<publish-site>`, le dossier de cette skill : `${CLAUDE_SKILL_DIR}`.
+- `<charte>`, le dossier de la skill **charte-usts** : `${CLAUDE_PLUGIN_ROOT}/skills/charte-usts`.
+
+Claude Code remplace ces variables par les vrais chemins. S'il reste `${` dans les lignes ci-dessus (claude.ai), `<publish-site>` est le dossier d'où tu as lu ce SKILL.md, et `<charte>` est `<publish-site>/../charte-usts`. En dernier recours seulement, cherche le script : `find /mnt /tmp "$HOME" -path '*/charte-usts/scripts/charte.py' 2>/dev/null | head -1`. Ne cherche jamais dans tout le disque (`find /`) : c'est très lent.
 
 ## Règles permanentes
 
@@ -66,7 +73,7 @@ Nouveau site seulement : une republication garde l'adresse et les réglages du s
 - **Artifact React** : une page autonome est nécessaire. Réécris-le en HTML/CSS/JS ; à défaut, empaquette-le (esbuild) en un seul fichier JS local. Les fonctions propres aux artifacts (`window.claude`, `window.storage`) n'existent pas en ligne : remplace-les.
 - **Zip reçu** : décompresse-le tel quel ; si tout est dans un unique sous-dossier, c'est lui la racine.
 
-**Charte USTS.** Le dossier rassemblé, lis son état : `python3 <charte>/scripts/charte.py etat /tmp/<nom>/nouveau`, où `<charte>` est le dossier de la skill **charte-usts**, voisin de celui-ci (`<dossier de cette skill>/../charte-usts` ; sinon, retrouve-le avec `find / -path '*charte-usts/scripts/charte.py' 2>/dev/null`). Garde la réponse pour les étapes 3 à 5.
+**Charte USTS.** Le dossier rassemblé, lis son état : `python3 <charte>/scripts/charte.py etat /tmp/<nom>/nouveau`, (`<charte>` : section « Chemins »). Garde la réponse pour les étapes 3 à 5.
 
 - **`sans`** (charte écartée exprès) : rien à faire, à cette étape comme aux suivantes.
 - **`autonome usts/X.Y`**, **`kit usts/X.Y`** ou **`hors-kit`** : lis [charte.md](charte.md) et suis sa section « Étape 1 ». Il dit aussi ce que la charte ajoute aux étapes 3, 4 et 5.
