@@ -143,7 +143,7 @@ Publié au nom de : <acting_as de la réponse>
 - **Charte USTS** : les points de ta relecture de la charte viennent après les données sensibles, numérotés avec les autres. La typographie posée d'office (étape 1) tient en une ligne : « Typographie : espaces insécables posées (avant : ; ! ?, dans « » et dans les prix). » Les constats du connecteur sur la charte, en langage courant :
   - `charte_modifiee` : « Les fichiers de la charte USTS du site ont été retouchés (<fichiers>) : il ne serait plus aux couleurs officielles. » → remettre les fichiers officiels (`charte.py installer`, qui garde la version du site) et, si l'effet voulu respecte la charte, l'obtenir dans le `<style>` de la page.
   - `charte_ancienne` : « Le site utilise la charte USTS <X> ; la version <Y> est sortie. » → question à choix **Passer à la charte <Y>** (recommandé) ou **Garder la charte <X>**. Pour passer : remplace `usts/<X>` par `usts/<Y>` dans la balise `usts:charte` de chaque page, `charte.py installer /tmp/<nom>/nouveau --version <Y>`, relis la page contre `regles.md` de <Y>, montre-la, puis reprends à l'étape 2. Garder : rien ne change, le site reste conforme à sa version.
-  - `police_externe` : « La page charge une police depuis un autre site (<adresse>) : hors charte, et ce service voit passer chaque visiteur. » → retirer cet appel ; un site au kit garde la Barlow du kit, un site hors kit passe sur une police du système (Arial).
+  - `police_externe` : « La page charge une police depuis un autre site (<adresse>) : ce service voit passer chaque visiteur. » (site au kit : ajoute « et c'est hors charte »). Le constat vaut pour tout site, au kit ou non. → retirer cet appel ; un site au kit garde la Barlow du kit, un site hors kit passe sur une police du système (Arial).
 - **Site hors kit, proposition de la charte** (étape 3) : ajoute à l'appel de « Que fait-on ? » une seconde question, **Mettre ce site aux couleurs USTS ?**, avec trois options :
   - **Mettre aux couleurs USTS** (recommandé pour un site émis par USTS) : « je refais la page à partir d'un gabarit de la charte, avec le même contenu, et vous la remontre avant de publier » ;
   - **Garder ce style, ne plus me le proposer** (recommandé pour le site d'un client ou d'une autre marque) : « une balise invisible pour les visiteurs retient ce choix » ;
@@ -199,4 +199,4 @@ Publié au nom de : <acting_as de la réponse>
 
 ---
 
-Plugin USTS Publish, version 1.20261211.1734. Si la personne demande quelle version d'USTS Publish elle utilise, donne ce numéro.
+Plugin USTS Publish, version 1.20261214.850. Si la personne demande quelle version d'USTS Publish elle utilise, donne ce numéro.
