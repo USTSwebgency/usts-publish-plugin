@@ -1,6 +1,6 @@
 # Charte USTS dans une publication
 
-Ce que la charte USTS ajoute aux étapes de [SKILL.md](SKILL.md), selon l'état du site lu à l'étape 1 (`charte.py etat`). `<charte>` est le dossier de la skill **charte-usts** (étape 1 de SKILL.md). État `sans` : la charte a été écartée exprès, rien de ce fichier ne s'applique et tu ne proposes rien.
+Ce que la charte USTS ajoute aux étapes de [SKILL.md](SKILL.md), selon l'état du site lu à l'étape 1 (`charte.py etat`). `<charte>` est le dossier de la skill **charte-usts** (section « Chemins » de SKILL.md). État `sans` : la charte a été écartée exprès, rien de ce fichier ne s'applique et tu ne proposes rien.
 
 Sommaire : Étape 1, préparer le dossier · Étape 3, relire · Étape 4, présenter · Étape 5, corriger.
 

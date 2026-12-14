@@ -24,14 +24,14 @@ Si la personne a déjà donné sa demande (« change le titre »), la question n
 
 Selon ce que la personne apporte. Une version qui vient d'un artifact (une seule page) se reconstitue comme indiqué à la fin de « Mettre l'artifact à jour » : `index.html` remplacé, les autres fichiers du site gardés.
 
-**Artifact aux couleurs USTS** (la page contient `<style id="usts-charte"`) : c'est une page autonome, le kit y est intégré. Avant toute fusion ou comparaison, remets-la en fichiers dans le dossier où tu as écrit la version de la personne (`version/`, ou `nouveau/` sans fusion) : `python3 <charte>/scripts/charte.py extraire <dossier>` (`<charte>` : voir l'étape 1 de SKILL.md). Sinon la fusion et le résumé verraient tout le kit comme une modification.
+**Artifact aux couleurs USTS** (la page contient `<style id="usts-charte"`) : c'est une page autonome, le kit y est intégré. Avant toute fusion ou comparaison, remets-la en fichiers dans le dossier où tu as écrit la version de la personne (`version/`, ou `nouveau/` sans fusion) : `python3 <charte>/scripts/charte.py extraire <dossier>` (`<charte>` : section « Chemins » de SKILL.md). Sinon la fusion et le résumé verraient tout le kit comme une modification.
 
 - **Une demande de modification** (« change la date », « ajoute le logo ») : copie `depot/` dans `nouveau/` et fais les changements dans `nouveau/`.
 - **Une version modifiée du site** (artifact retouché, nouveau zip), sans `developer_changes` : cette version devient `nouveau/`. C'est le cas quand la personne a été la dernière à publier ce site.
 - **Une version modifiée, et des `developer_changes`** : écris la version de la personne dans `/tmp/<nom>/version/`, puis fusionne :
 
   ```
-  python3 <dossier de cette skill>/scripts/fusion.py /tmp/<nom>/base /tmp/<nom>/depot /tmp/<nom>/version /tmp/<nom>/nouveau
+  python3 <publish-site>/scripts/fusion.py /tmp/<nom>/base /tmp/<nom>/depot /tmp/<nom>/version /tmp/<nom>/nouveau
   ```
 
   Le script garde les changements des deux côtés et liste ce qu'il a fait. Code de sortie 2 : des **conflits**, c'est-à-dire des passages modifiés des deux côtés, marqués dans les fichiers de `nouveau/` entre `<<<<<<<` et `>>>>>>>`. Montre chaque conflit à la personne (sa version, celle enregistrée), demande laquelle garder (question à choix, une par conflit, quatre au plus par appel : **Ma version** / **Celle de <nom de l'auteur dans `developer_changes`>**, chacune citée en une ligne), puis retire tous les marqueurs. `grep -rn '^<<<<<<<\|^>>>>>>>' /tmp/<nom>/nouveau` ne doit plus rien trouver.
