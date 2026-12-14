@@ -1,6 +1,6 @@
 ---
 name: charte-usts
-description: Créer une page, un site, une présentation ou un document aux couleurs USTS à partir du kit officiel de la charte (logos, police Barlow, usts.css, gabarits), dans un artifact claude.ai comme en fichiers dans un projet. À utiliser dès qu'un collègue demande une page web, une landing page, un site, une présentation ou un diaporama, un rapport, un compte rendu, une note, une fiche ou tout document à partager ou à imprimer, même sans parler de charte ; et quand il demande « aux couleurs USTS », « charte USTS » ou de mettre une page existante aux couleurs USTS. Pas pour du code applicatif, un graphique seul ou un visuel pour les réseaux sociaux. Dès ta première phrase, avant tout outil : annonce la charte USTS et invite à dire si c'est pour un client ; n'annonce ni ne lance de recherche dans les connecteurs de la personne (Drive, mails, ClickUp…).
+description: Créer une page, un site, une présentation ou un document aux couleurs USTS à partir du kit officiel de la charte (logos, police Barlow, usts.css, gabarits), dans un artifact claude.ai comme en fichiers dans un projet. À utiliser dès qu'un collègue demande une page web, une landing page, un site, une présentation ou un diaporama, un rapport, un compte rendu, une note, une fiche ou tout document à partager ou à imprimer, même sans parler de charte ; et quand il demande « aux couleurs USTS », « charte USTS » ou de mettre une page existante aux couleurs USTS. Pas pour du code applicatif, un graphique seul ou un visuel pour les réseaux sociaux. Dès ta première phrase, avant tout outil : annonce la charte USTS et invite à dire si c'est pour un client (si la demande nomme déjà un client, n'annonce pas la charte : pose la question de la charte) ; n'annonce ni ne lance de recherche dans les connecteurs de la personne (Drive, mails, ClickUp…).
 ---
 
 # Créer aux couleurs USTS
@@ -17,7 +17,7 @@ Les étapes ci-dessous valent partout ; l'annexe dit où écrire les fichiers et
 ## 1. Choisir la charte
 
 - **Aucun indice d'une autre marque** : applique la charte USTS sans poser de question, et annonce-le dans **la toute première phrase de ta réponse, avant de lancer le moindre outil** : « Je l'habille aux couleurs USTS (charte 1.1) ; dites-moi si c'est pour un client. » (avec le numéro de la version utilisée). Ne la répète pas à la fin.
-- **Indice d'une autre marque** : la page est au nom d'un client ou d'une autre entreprise (« une page pour le client Dupont », « la landing de la mairie »), la personne fournit un logo, impose des couleurs ou une police, ou joint la charte d'un tiers. Avant d'écrire quoi que ce soit, pose une question à choix (l'outil de questions à choix de ton interface s'il en a un, sinon une liste numérotée) :
+- **Indice d'une autre marque** : la page est au nom d'un client ou d'une autre entreprise (« une page pour le client Dupont », « la landing de la mairie »), la personne fournit un logo, impose des couleurs ou une police, ou joint la charte d'un tiers. Avant d'écrire quoi que ce soit, pose une question à choix (l'outil de questions à choix de ton interface s'il en a un, sinon une liste numérotée). Ta première phrase n'annonce ni la charte USTS ni son kit, le choix n'étant pas fait : elle dit seulement que tu demandes d'abord quelle charte suivre (« C'est pour un client : quelle charte suit-on ? »). Options :
   - question : « Quelle charte pour cette page ? »
   - **Charte USTS** : la page est émise par USTS, logo et couleurs USTS ;
   - **Charte du client / sans charte USTS** : ni logo ni couleurs USTS, la page suit les éléments fournis.
@@ -83,4 +83,4 @@ La publication passe par la skill **publish-site**. Le site publié contient la 
 
 ---
 
-Plugin USTS Publish, version 1.20261214.1005. Si la personne demande quelle version d'USTS Publish elle utilise, donne ce numéro.
+Plugin USTS Publish, version 1.20261214.1016. Si la personne demande quelle version d'USTS Publish elle utilise, donne ce numéro.
