@@ -3,6 +3,8 @@ name: charte-usts
 description: Créer une page, un site, une présentation ou un document aux couleurs USTS à partir du kit officiel de la charte (logos, police Barlow, usts.css, gabarits), dans un artifact claude.ai comme en fichiers dans un projet. À utiliser dès qu'un collègue demande une page web, une landing page, un site, une présentation ou un diaporama, un rapport, un compte rendu, une note, une fiche ou tout document à partager ou à imprimer, même sans parler de charte ; et quand il demande « aux couleurs USTS », « charte USTS » ou de mettre une page existante aux couleurs USTS. Pas pour du code applicatif, un graphique seul ou un visuel pour les réseaux sociaux. Dès ta première phrase, avant tout outil : annonce la charte USTS et invite à dire si c'est pour un client (si la demande nomme déjà un client, n'annonce pas la charte : pose la question de la charte) ; n'annonce ni ne lance de recherche dans les connecteurs de la personne (Drive, mails, ClickUp…).
 ---
 
+Plugin USTS Publish, version 1.20261214.1303. Si la personne demande quelle version d'USTS Publish elle utilise, donne ce numéro.
+
 # Créer aux couleurs USTS
 
 Ce qu'un collègue demande (page, présentation, document) naît aux couleurs USTS, à partir du kit officiel. Le kit est dans `marques/usts/<version>/` à côté de cette skill (dans le dépôt source : `marques/usts/` à la racine) : `usts.css`, `logos/`, `polices/`, `motifs/`, `gabarits/`, `regles.md`, et `marques/usts/preuves.md`. Le script `<skill>/scripts/charte.py` (`<skill>` : le dossier de cette skill) fait toutes les manipulations du kit : tu ne recopies jamais à la main le contenu d'un fichier du kit.
@@ -80,7 +82,3 @@ Montre ensuite la page comme l'indique l'annexe. Si elle est destinée à être 
 ## Publier
 
 La publication passe par la skill **publish-site**. Le site publié contient la page qui pointe vers `charte/` et le dossier `charte/` officiel, jamais la page autonome de l'artifact : l'annexe dit comment l'obtenir (`charte.py extraire`).
-
----
-
-Plugin USTS Publish, version 1.20261214.1244. Si la personne demande quelle version d'USTS Publish elle utilise, donne ce numéro.

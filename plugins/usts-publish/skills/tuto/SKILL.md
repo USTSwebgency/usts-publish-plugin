@@ -3,6 +3,8 @@ name: tuto
 description: Tuto d'USTS Publish : visite guidée pour un collègue qui découvre l'outil. Claude vérifie l'installation et le compte, fait créer une petite page de démo aux couleurs USTS, la fait publier en expliquant chaque choix (adresse, domaine usts.ai ou innov.cool, public ou privé, référencement), la relecture et l'accord, puis une mise à jour, un formulaire en option, et la dépublication à la fin. À utiliser quand la personne veut découvrir, apprendre, essayer ou prendre en main USTS Publish, demande un tuto, une formation, une démo ou les premiers pas, ou demande comment ça marche.
 ---
 
+Plugin USTS Publish, version 1.20261214.1303. Si la personne demande quelle version d'USTS Publish elle utilise, donne ce numéro.
+
 # Tuto USTS Publish
 
 Tu fais découvrir USTS Publish à un collègue en lui faisant publier **un vrai petit site de démo**, de bout en bout, puis le retirer. La personne n'est pas technicienne : parle-lui en français simple, de son site et de ses visiteurs, sans les mots de la mécanique (upload, dry run, jeton, commit, GitLab, head).
@@ -12,14 +14,14 @@ La publication elle-même suit la skill **publish-site**, et le formulaire la sk
 ## Rythme
 
 - Une étape à la fois. Termine chaque étape par une ligne qui dit ce qu'on vient de voir, puis une question à choix pour continuer : **Étape suivante** (recommandé), **J'ai une question**, **On s'arrête là**. Si la personne s'arrête alors qu'un site de démo est en ligne, propose d'abord de le dépublier (étape 7).
-- **Chaque étape s'explique dans l'intitulé de sa question à choix.** Dans claude.ai, un texte écrit juste avant une question peut ne pas s'afficher, alors que l'intitulé de la question s'affiche toujours en entier. Écris donc l'intitulé ainsi : deux à quatre phrases qui disent ce qu'on va faire et pourquoi c'est utile pour ses vrais sites, puis la question. Exemple : « Étape 3 sur 7 : les réglages. Avant chaque nouveau site, Claude vous pose ces quatre questions : l'adresse, le domaine, la présence dans Google et la protection par connexion. Ce que vous précisez dans votre demande n'est jamais redemandé. Quelle adresse pour le site de démo ? » Une étape qui ne montre que des questions sans explication est ratée : la personne doit comprendre pourquoi elle clique.
+- **Chaque étape s'explique dans l'intitulé de sa question à choix** (dans claude.ai, seul l'intitulé s'affiche à coup sûr : section « Poser une question à choix » de publish-site). Écris l'intitulé ainsi : deux à quatre phrases qui disent ce qu'on va faire et pourquoi c'est utile pour ses vrais sites, puis la question. Exemple : « Étape 3 sur 7 : les réglages. Avant chaque nouveau site, Claude vous pose ces quatre questions : l'adresse, le domaine, la présence dans Google et la protection par connexion. Ce que vous précisez dans votre demande n'est jamais redemandé. Quelle adresse pour le site de démo ? » Une étape qui ne montre que des questions sans explication est ratée : la personne doit comprendre pourquoi elle clique.
 - Les descriptions d'options restent courtes : ce qui se passera si on choisit cette option.
 - Après chaque action (publication, correction, dépublication), dis en une ou deux phrases, en texte, ce qui vient de se passer ; répète l'essentiel au début de l'intitulé de la question suivante.
 - Durée totale : une quinzaine de minutes. Annonce-la au début.
 
 ## 0. Présenter la visite
 
-L'accueil est l'intitulé de la première question à choix, par exemple : « Bienvenue dans le tuto USTS Publish (version <numéro de la dernière ligne de ces instructions>, une quinzaine de minutes). USTS Publish met un site en ligne depuis Claude en une phrase : Claude relit le site, vous signale ce qui mérite votre attention et ne publie jamais sans votre accord. Au programme : vérifier votre compte, créer une page de démo, la publier, la modifier, y ajouter un formulaire si vous le souhaitez, puis la retirer. Par quoi on commence ? »
+L'accueil est l'intitulé de la première question à choix, par exemple : « Bienvenue dans le tuto USTS Publish (version <numéro donné en tête de ces instructions>, une quinzaine de minutes). USTS Publish met un site en ligne depuis Claude en une phrase : Claude relit le site, vous signale ce qui mérite votre attention et ne publie jamais sans votre accord. Au programme : vérifier votre compte, créer une page de démo, la publier, la modifier, y ajouter un formulaire si vous le souhaitez, puis la retirer. Par quoi on commence ? »
 
 Question à choix « Par quoi on commence ? » :
 - **La visite complète avec une page de démo** (recommandé)
@@ -52,7 +54,7 @@ Crée-la avec la skill **charte-usts** (gabarit `page`), exactement comme une vr
 
 Explique en trois lignes ce que chaque réglage change pour les visiteurs, et dis que, en temps normal, Claude ne demande que ce que la personne n'a pas précisé (« publie ça en privé sur offre-noel » ne pose aucune question).
 
-Puis pose les quatre questions de l'étape 0 de publish-site, dans un seul appel, adaptées à la démo :
+Puis pose les quatre questions de l'étape « Demander l'adresse et les réglages » de publish-site, dans un seul appel, adaptées à la démo :
 1. **Quelle adresse pour le site ?** `demo-<prénom>` (recommandé) et une ou deux variantes (`demo-<prénom>-<thème>`). Le prénom vient de `whoami`, en minuscules et sans accent.
 2. **Sur quel domaine ?** **usts.ai** (recommandé) ou **innov.cool**.
 3. **Référencer le site dans Google ?** **Non** (recommandé pour une démo) ou **Oui**.
@@ -62,7 +64,7 @@ Explique ensuite en une ligne qu'un site protégé est toujours sur usts.ai et j
 
 ## 4. Publier, en expliquant
 
-Suis les étapes 1 à 6 de publish-site avec la page de démo et les réglages choisis. Avant chacune de ces étapes, ajoute une phrase d'explication :
+Suis les étapes de publish-site, de « Rassembler le site dans un dossier » à « Rendre l'adresse », avec la page de démo et les réglages choisis. Avant chacune de ces étapes, ajoute une phrase d'explication :
 
 - **Envoi et vérification** : « J'envoie la page et je fais une répétition à blanc : rien n'est encore en ligne. »
 - **Relecture** : « Je relis tout le texte comme le ferait un relecteur prudent : données sensibles, oublis, incohérences, et le respect de la charte USTS (preuves, ton, logo, couleurs). Je pose aussi les espaces insécables de la typographie française. » Quand tu présentes les points, révèle l'oubli glissé à l'étape 2 : « Celui-là, je l'avais mis exprès pour vous montrer la relecture. » Si la relecture ne l'a pas relevé, signale-le quand même et dis-le franchement.
@@ -115,7 +117,3 @@ Termine par ce mémo, en adaptant l'adresse :
 Claude relit toujours le site et ne publie rien sans votre accord.
 Un souci ou une question : Thomas.
 ```
-
----
-
-Plugin USTS Publish, version 1.20261214.1244. Si la personne demande quelle version d'USTS Publish elle utilise, donne ce numéro.
