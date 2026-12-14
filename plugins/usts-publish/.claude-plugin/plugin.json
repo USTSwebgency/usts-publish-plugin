@@ -1,9 +1,18 @@
 {
   "name": "usts-publish",
   "displayName": "USTS Publish",
-  "version": "1.20261214.1303",
+  "version": "1.20261214.1410",
   "description": "Publier des sites sur usts.ai depuis Claude, avec relecture avant chaque mise en ligne, sites privés réservés à l'équipe et formulaires reliés à Jean-Louis. Réservé à l'équipe USTS (connexion avec le compte USTS).",
   "author": {
     "name": "USTS"
-  }
+  },
+  "homepage": "https://github.com/USTSwebgency/usts-publish-plugin",
+  "repository": "https://github.com/USTSwebgency/usts-publish-plugin",
+  "keywords": [
+    "usts",
+    "publication",
+    "site statique",
+    "charte",
+    "formulaire"
+  ]
 }
