@@ -144,9 +144,9 @@ Publié au nom de : <acting_as de la réponse>
   - `charte_modifiee` : « Les fichiers de la charte USTS du site ont été retouchés (<fichiers>) : il ne serait plus aux couleurs officielles. » → remettre les fichiers officiels (`charte.py installer`, qui garde la version du site) et, si l'effet voulu respecte la charte, l'obtenir dans le `<style>` de la page.
   - `charte_ancienne` : « Le site utilise la charte USTS <X> ; la version <Y> est sortie. » → question à choix **Passer à la charte <Y>** (recommandé) ou **Garder la charte <X>**. Pour passer : remplace `usts/<X>` par `usts/<Y>` dans la balise `usts:charte` de chaque page, `charte.py installer /tmp/<nom>/nouveau --version <Y>`, relis la page contre `regles.md` de <Y>, montre-la, puis reprends à l'étape 2. Garder : rien ne change, le site reste conforme à sa version.
   - `police_externe` : « La page charge une police depuis un autre site (<adresse>) : ce service voit passer chaque visiteur. » (site au kit : ajoute « et c'est hors charte »). Le constat vaut pour tout site, au kit ou non. → retirer cet appel ; un site au kit garde la Barlow du kit, un site hors kit passe sur une police du système (Arial).
-- **Site hors kit, proposition de la charte** (étape 3) : ajoute à l'appel de « Que fait-on ? » une seconde question, **Mettre ce site aux couleurs USTS ?**, avec trois options :
-  - **Mettre aux couleurs USTS** (recommandé pour un site émis par USTS) : « je refais la page à partir d'un gabarit de la charte, avec le même contenu, et vous la remontre avant de publier » ;
-  - **Garder ce style, ne plus me le proposer** (recommandé pour le site d'un client ou d'une autre marque) : « une balise invisible pour les visiteurs retient ce choix » ;
+- **Site hors kit, proposition de la charte** (étape 3) : ajoute à l'appel de « Que fait-on ? » une seconde question, **Mettre ce site aux couleurs USTS ?**, avec trois options. L'intitulé de « Que fait-on ? » ne dit alors pas « rien à signaler » : il annonce « Le site n'est pas aux couleurs USTS : voir la question suivante. » Mets en premier, avec « (recommandé) », l'option qui convient au site :
+  - **Mettre aux couleurs USTS** : « je refais la page à partir d'un gabarit de la charte, avec le même contenu, et vous la remontre avant de publier ». Recommandée, donc en premier, pour un site émis par USTS (USTS s'y présente comme auteur ou émetteur, comme dans « USTS anime… », ou la personne le dit) et dès qu'aucune autre marque n'y apparaît ;
+  - **Garder ce style, ne plus me le proposer** : « une balise invisible pour les visiteurs retient ce choix ». Recommandée, donc en premier, seulement pour le site d'un client ou d'une autre marque (relevé à l'étape 3) ;
   - **Pas maintenant** : rien ne change, la question reviendra à la prochaine publication.
 
   Sans outil de choix, c'est le dernier point de la liste, avec ces trois réponses. Suites :
@@ -199,4 +199,4 @@ Publié au nom de : <acting_as de la réponse>
 
 ---
 
-Plugin USTS Publish, version 1.20261214.850. Si la personne demande quelle version d'USTS Publish elle utilise, donne ce numéro.
+Plugin USTS Publish, version 1.20261214.1005. Si la personne demande quelle version d'USTS Publish elle utilise, donne ce numéro.

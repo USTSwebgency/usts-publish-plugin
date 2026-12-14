@@ -21,7 +21,7 @@ Les étapes ci-dessous valent partout ; l'annexe dit où écrire les fichiers et
   - question : « Quelle charte pour cette page ? »
   - **Charte USTS** : la page est émise par USTS, logo et couleurs USTS ;
   - **Charte du client / sans charte USTS** : ni logo ni couleurs USTS, la page suit les éléments fournis.
-- **Sans charte USTS** : n'utilise pas le kit (pas de dossier `charte/`, pas de logo USTS), mais pose dans le `<head>` de chaque page `<meta name="usts:charte" content="sans">`. C'est ainsi que la publication et la republication sauront que la charte a été écartée exprès et ne la reproposeront pas ; sans cette balise, la relecture proposerait de mettre la page aux couleurs USTS. Sur un dossier de site, `python3 <skill>/scripts/charte.py ecarter <dossier>` la pose dans chaque page.
+- **Sans charte USTS** : n'utilise pas le kit (pas de dossier `charte/`, pas de logo USTS), mais pose dans le `<head>` de chaque page `<meta name="usts:charte" content="sans">`. C'est ainsi que la publication et la republication sauront que la charte a été écartée exprès et ne la reproposeront pas ; sans cette balise, la relecture proposerait de mettre la page aux couleurs USTS. Sur un dossier de site, `python3 <skill>/scripts/charte.py ecarter <dossier>` la pose dans chaque page. Sans police fournie par la personne, utilise une police du système (`system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif`) ; une police fournie se met en fichier dans le site. Jamais d'appel à Google Fonts ni à un autre service de polices : il transmet l'adresse IP de chaque visiteur (RGPD), et la publication le signalerait.
 - La demande dit déjà « aux couleurs USTS » ou « charte USTS » : ni question ni annonce.
 - La demande écarte la charte (« sans la charte USTS », « style neutre », « pas aux couleurs USTS ») : ni question ni kit, comme pour « Sans charte USTS ».
 
@@ -83,4 +83,4 @@ La publication passe par la skill **publish-site**. Le site publié contient la 
 
 ---
 
-Plugin USTS Publish, version 1.20261214.850. Si la personne demande quelle version d'USTS Publish elle utilise, donne ce numéro.
+Plugin USTS Publish, version 1.20261214.1005. Si la personne demande quelle version d'USTS Publish elle utilise, donne ce numéro.
