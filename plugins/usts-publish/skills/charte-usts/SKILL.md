@@ -9,10 +9,10 @@ Ce qu'un collègue demande (page, présentation, document) naît aux couleurs US
 
 ## Environnement
 
-- **claude.ai** (bac à sable avec `/mnt/user-data/`, la page se montre en artifact) : lis [environnements/claude-ai.md](environnements/claude-ai.md).
-- **Projet en fichiers** (Claude Code, Cursor, Codex) : lis [environnements/local.md](environnements/local.md).
+- **claude.ai** (bac à sable avec `/mnt/user-data/`, la page se montre en artifact) : annexe `claude-ai`.
+- **Projet en fichiers** (Claude Code, Cursor, Codex) : annexe `local`.
 
-Les étapes ci-dessous valent partout ; l'annexe dit où écrire les fichiers et comment montrer le résultat.
+Avant d'écrire, lance `python3 <skill>/scripts/charte.py consignes --environnement <claude-ai|local>` et lis toute sa sortie : l'annexe de ton environnement, les règles de la charte (`regles.md`) et les preuves autorisées (`preuves.md`). Passe toujours par cette commande plutôt que d'ouvrir ces fichiers : certains outils (Claude Code) refusent de lire le dossier de la skill, le script y a accès. Les étapes ci-dessous valent partout ; l'annexe dit où écrire les fichiers et comment montrer le résultat.
 
 ## 1. Choisir la charte
 
@@ -38,7 +38,7 @@ Un format de fichier nommé (Word, PowerPoint) sort de ce kit HTML : suis la ski
 
 ## 3. Écrire la page
 
-1. Copie le gabarit avec `python3 <skill>/scripts/charte.py gabarit <gabarit> <fichier.html>` (chemin du fichier : voir l'annexe). La commande donne aussi le chemin de `regles.md` et de `preuves.md` : **lis-les en entier** avant d'écrire.
+1. Copie le gabarit avec `python3 <skill>/scripts/charte.py gabarit <gabarit> <fichier.html>` (chemin du fichier : voir l'annexe). Si tu n'as pas encore lu les consignes (section « Environnement ») pour la version de la charte copiée, lance `charte.py consignes --version <version>` comme l'indique la commande, et **lis tout** avant d'écrire.
 2. Garde l'en-tête du gabarit : `<meta name="usts:charte" content="usts/…">`, `<link rel="stylesheet" href="charte/usts.css">`, le favicon, la classe de mode sur `<body>` ou sur chaque diapositive.
 3. Écris la mise en page **uniquement dans le `<style>` de la page**, avec les variables (`--usts-*`, `--fond`, `--texte`, `--accent`, `--surface`…) et les composants du kit : `.bouton`, `.puces`, `.titre-fleche`, `.encadre`, `.encadre--garde`, `.tableau`, `.chiffre-cle`, `.surtitre`, `.accent`, `.fond-houle`, `.pied`. Ils sont décrits dans les commentaires de `usts.css` et montrés dans les gabarits.
 4. Interdits :
@@ -83,4 +83,4 @@ La publication passe par la skill **publish-site**. Le site publié contient la 
 
 ---
 
-Plugin USTS Publish, version 1.20261214.1016. Si la personne demande quelle version d'USTS Publish elle utilise, donne ce numéro.
+Plugin USTS Publish, version 1.20261214.1040. Si la personne demande quelle version d'USTS Publish elle utilise, donne ce numéro.

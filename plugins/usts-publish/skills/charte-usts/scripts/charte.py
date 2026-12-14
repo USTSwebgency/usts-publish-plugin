@@ -6,6 +6,12 @@ Usage :
   charte.py gabarit NOM SORTIE.html [--version X.Y]
       Copie un gabarit du kit (page, page-lecture, presentation, document) et indique
       où lire les règles et les preuves.
+  charte.py consignes [--version X.Y] [--environnement claude-ai|local]
+      Affiche, à lire en entier avant d'écrire ou de relire une page : l'annexe de
+      l'environnement (si demandée), les règles de la charte (regles.md de la version,
+      sinon la dernière) et les preuves autorisées (preuves.md). Ces fichiers sont dans
+      le dossier de la skill, que certains outils (Claude Code) ne laissent pas lire
+      directement : le script, lui, y a accès.
   charte.py installer DOSSIER [--version X.Y]
       Dépose le kit officiel dans DOSSIER/charte/ (usts.css, logos, polices, motifs),
       à la version que déclarent les pages du site, sinon la dernière.
@@ -50,6 +56,7 @@ MARQUES = next(
     None,
 )
 GABARITS = ("page", "page-lecture", "presentation", "document")
+ENVIRONNEMENTS = ("claude-ai", "local")
 FICHIERS_KIT = ("usts.css", "logos", "polices", "motifs")
 
 # Balises HTML : un « > » entre guillemets ne ferme pas la balise
@@ -357,6 +364,26 @@ def typo(dossier, reference=None):
 
 # ───────────────────────────── ligne de commande ─────────────────────────────
 
+def consignes(version, environnement=None):
+    """Annexe (facultative), règles de la version et preuves, chacune sous un titre."""
+    parties = []
+    if environnement:
+        parties.append((f"environnements/{environnement}.md", os.path.join(ICI, "..", "environnements", f"{environnement}.md")))
+    parties.append((f"regles.md (charte usts/{version})", os.path.join(kit(version), "regles.md")))
+    parties.append(("preuves.md", os.path.join(MARQUES, "preuves.md")))
+    return "\n".join(f"===== {titre} =====\n\n{lire(chemin).rstrip()}\n" for titre, chemin in parties)
+
+
+def option_environnement(args):
+    """Retire --environnement NOM de args et renvoie NOM, ou None."""
+    if "--environnement" in args:
+        i = args.index("--environnement")
+        e = args[i + 1] if i + 1 < len(args) else ""
+        del args[i: i + 2]
+        return e
+    return None
+
+
 def option_version(args):
     """Retire --version X.Y de args et renvoie X.Y, ou None."""
     if "--version" in args:
@@ -374,7 +401,8 @@ def main(argv):
         return 1
     cmd, args = args[0], args[1:]
     try:
-        version = option_version(args) if cmd in ("gabarit", "installer") else None
+        version = option_version(args) if cmd in ("gabarit", "installer", "consignes") else None
+        environnement = option_environnement(args) if cmd == "consignes" else None
         reference = None
         if cmd == "typo" and "--sauf-identiques-a" in args:
             i = args.index("--sauf-identiques-a")
@@ -395,8 +423,13 @@ def main(argv):
             os.makedirs(os.path.dirname(os.path.abspath(sortie)), exist_ok=True)
             shutil.copyfile(os.path.join(kit(version), "gabarits", nom.removesuffix(".html") + ".html"), sortie)
             print(f"Gabarit {nom} (charte usts/{version}) copié dans {sortie}.")
-            print(f"Règles : {os.path.normpath(os.path.join(kit(version), 'regles.md'))}")
-            print(f"Preuves : {os.path.normpath(os.path.join(MARQUES, 'preuves.md'))}")
+            print(f"Avant d'écrire, lis en entier les règles et les preuves : python3 {os.path.abspath(__file__)} consignes --version {version}")
+        elif cmd == "consignes" and not args:
+            if environnement is not None and environnement not in ENVIRONNEMENTS:
+                print(f"Environnement inconnu : {environnement} (environnements : {', '.join(ENVIRONNEMENTS)}).", file=sys.stderr)
+                return 1
+            kit(version or versions()[-1])  # version inconnue : refus
+            print(consignes(version or versions()[-1], environnement))
         elif cmd == "installer" and len(args) == 1:
             # Un site au kit garde sa version : seule une demande explicite (--version) en change
             version = version or (version_du_site(args[0]) if os.path.isdir(args[0]) else None) or versions()[-1]
