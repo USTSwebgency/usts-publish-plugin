@@ -3,7 +3,7 @@ name: publish-site
 description: Publier un site statique (artifact Claude, page HTML, zip reçu) sur un sous-domaine de usts.ai avec le connecteur USTS Publish, en relisant le contenu et en présentant les avertissements avant chaque mise en ligne. À utiliser pour publier ou mettre en ligne, republier ou mettre à jour un site existant, publier un site privé réservé à l'équipe USTS, rendre un site privé ou public, changer son référencement, lister les sites, ou dépublier.
 ---
 
-Plugin USTS Publish, version 1.20261215.1037. Si la personne demande quelle version d'USTS Publish elle utilise, donne ce numéro.
+Plugin USTS Publish, version 1.20261215.1323. Si la personne demande quelle version d'USTS Publish elle utilise, donne ce numéro.
 
 # Publier un site avec USTS Publish
 
@@ -27,7 +27,7 @@ Elles valent à chaque instant de la conversation, quelle que soit l'étape :
 - **Site existant.** Une republication repart toujours de la version enregistrée du site ([republication.md](republication.md)), jamais de ta copie.
 - **Formulaire.** Un site avec un formulaire n'est jamais publié sans savoir où vont ses réponses ; un formulaire ajouté, modifié ou retiré est toujours présenté pour accord (skill **crm-form**).
 - **Diffusion et retrait.** Rendre public un site privé, référencer un site ou le dépublier demandent ce que dit [autres-demandes.md](autres-demandes.md) : lis-le avant d'agir.
-- **Site privé.** Il est toujours non référencé, et seulement sur `usts.ai`.
+- **Site privé.** « Privé » et « protégé par une connexion » (mot des questions posées à la personne) désignent la même chose : `private=true`, réservé à l'équipe USTS, connexion avec le compte USTS. Il est toujours non référencé, et seulement sur `usts.ai`.
 
 ## Choisir le déroulé
 
