@@ -3,7 +3,7 @@ name: tuto
 description: Tuto d'USTS Publish : visite guidée pour un collègue qui découvre l'outil. Claude vérifie l'installation et le compte, fait créer une petite page de démo aux couleurs USTS, la fait publier en expliquant chaque choix (adresse, domaine usts.ai ou innov.cool, public ou privé, référencement), la relecture et l'accord, puis une mise à jour, un formulaire en option, et la dépublication à la fin. À utiliser quand la personne veut découvrir, apprendre, essayer ou prendre en main USTS Publish, demande un tuto, une formation, une démo ou les premiers pas, ou demande comment ça marche.
 ---
 
-Plugin USTS Publish, version 1.20261214.1535. Si la personne demande quelle version d'USTS Publish elle utilise, donne ce numéro.
+Plugin USTS Publish, version 1.20261215.1037. Si la personne demande quelle version d'USTS Publish elle utilise, donne ce numéro.
 
 # Tuto USTS Publish
 
@@ -35,7 +35,7 @@ Question à choix « Par quoi on commence ? » :
    - **Non** (compte Claude partagé, ancien compte) : on s'arrête là. Explique comment reconnecter le connecteur avec son propre compte USTS : page du plugin USTS Publish, ligne `usts-publish`, déconnecter puis **Connect**. Reprends ensuite à cette étape.
 3. Si les outils d'USTS Publish sont absents ou refusent l'accès :
    - **Outils absents** : le plugin ou son connecteur n'est pas activé dans cette conversation (bouton **+**), ou pas installé. Renvoie au guide d'installation (Plugins → Add marketplace `USTSwebgency/usts-publish-plugin`, installer, **Connect**).
-   - **« Accès à USTS Publish non ouvert »** : le compte doit être autorisé par Thomas.
+   - **« Accès à USTS Publish non ouvert »** : le compte doit être ajouté au groupe des personnes qui publient : la page d'erreur dit à qui le demander ; sinon, à l'équipe technique.
 
 ## 2. Créer la page de démo
 
@@ -115,5 +115,5 @@ Termine par ce mémo, en adaptant l'adresse :
 • Aux couleurs USTS d'office ; pour un client, Claude vous demande quelle charte
 • Tous les sites de l'équipe : https://intranet.usts.ai
 Claude relit toujours le site et ne publie rien sans votre accord.
-Un souci ou une question : Thomas.
+Un souci ou une question : l'équipe technique.
 ```
