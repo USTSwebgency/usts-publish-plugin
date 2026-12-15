@@ -15,10 +15,12 @@ les membres autorisés peuvent publier.
 4. *Settings → Capabilities* : exécution de code activée, et `publish.usts.ai` dans *Allowed websites*.
 
 Mettre à jour : *Plugins → Add → Manage marketplaces*, menu « … » de
-`usts-publish-plugin`, *Check for updates*.
+`usts-publish-plugin`, *Check for updates*. Les nouveautés de chaque version : CHANGELOG.md.
+
+Un souci ou une question : l'équipe technique d'USTS.
 
 Dans Claude Code : `/plugin install usts-publish --marketplace USTSwebgency/usts-publish-plugin`.
 
 ---
 
-Version 1.20261215.1037. Ce dépôt est une copie publiée depuis le GitLab d'USTS : ne pas le modifier ici.
+Version 1.20261215.1323. Ce dépôt est une copie publiée depuis le GitLab d'USTS : ne pas le modifier ici.
