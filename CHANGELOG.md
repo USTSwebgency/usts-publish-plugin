@@ -4,6 +4,8 @@ Ce qui change pour vous, version après version. Le numéro de la version instal
 
 ## 16 décembre 2026
 
+- Dans Claude Code, mettre à jour un site fonctionne aussi quand le dossier temporaire du système est verrouillé : Claude récupère la version en ligne au lieu de la recopier à la main.
+- Fusion avec le travail d'un collègue plus sûre : si l'outil de fusion échoue, Claude le voit et ne publie jamais une page vide.
 - Si un site privé reste visible sans connexion, Claude vous conseille aussi de ne pas en diffuser l'adresse en attendant la réparation.
 - Consignes de publication raccourcies : ce que le connecteur dit déjà n'est plus répété.
 

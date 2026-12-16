@@ -3,7 +3,7 @@ name: charte-usts
 description: Créer une page, un site, une présentation ou un document aux couleurs USTS avec le kit officiel de la charte (logos, Barlow, usts.css, gabarits), en artifact claude.ai ou en fichiers. À utiliser dès qu'un collègue demande une page web, une landing page, un site, une présentation, un diaporama, un rapport, un compte rendu, une note, une fiche ou tout document à partager ou imprimer, même sans parler de charte, ou de mettre une page aux couleurs USTS. Pas pour du code applicatif, un graphique seul ou un visuel pour les réseaux sociaux. Ta première phrase, avant tout outil, annonce la charte USTS et invite à dire si c'est pour un client ; si la demande nomme un client, elle demande plutôt quelle charte suivre. N'annonce ni ne lance de recherche dans les connecteurs (Drive, mails…).
 ---
 
-Plugin USTS Publish, version 1.20261216.1206. Si la personne demande quelle version d'USTS Publish elle utilise, donne ce numéro.
+Plugin USTS Publish, version 1.20261216.1445. Si la personne demande quelle version d'USTS Publish elle utilise, donne ce numéro.
 
 # Créer aux couleurs USTS
 
