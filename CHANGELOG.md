@@ -2,8 +2,14 @@
 
 Ce qui change pour vous, version après version. Le numéro de la version installée : demandez à Claude « quelle version d'USTS Publish ? ».
 
+## 16 décembre 2026
+
+- Si un site privé reste visible sans connexion, Claude vous conseille aussi de ne pas en diffuser l'adresse en attendant la réparation.
+- Consignes de publication raccourcies : ce que le connecteur dit déjà n'est plus répété.
+
 ## 15 décembre 2026
 
+- Mettre à jour un site déjà aux couleurs USTS est plus direct : Claude a moins de consignes à lire, et la typographie ne touche que les pages que vous changez.
 - Le résumé de la charte USTS que Claude lit pour savoir quand l'utiliser est plus court, sans rien changer à ce qu'il fait.
 - « Privé » et « protégé par une connexion » sont désormais présentés comme une seule et même chose.
 - Le plugin indique sa licence et contient son mode d'emploi et cette liste des nouveautés.
