@@ -3,7 +3,7 @@ name: publish-site
 description: Publier un site statique (artifact Claude, page HTML, zip reçu) sur un sous-domaine de usts.ai avec le connecteur USTS Publish, en relisant le contenu et en présentant les avertissements avant chaque mise en ligne. À utiliser pour publier ou mettre en ligne, republier ou mettre à jour un site existant, publier un site privé réservé à l'équipe USTS, rendre un site privé ou public, changer son référencement, lister les sites, ou dépublier.
 ---
 
-Plugin USTS Publish, version 1.20261215.1323. Si la personne demande quelle version d'USTS Publish elle utilise, donne ce numéro.
+Plugin USTS Publish, version 1.20261216.1206. Si la personne demande quelle version d'USTS Publish elle utilise, donne ce numéro.
 
 # Publier un site avec USTS Publish
 
@@ -22,16 +22,15 @@ Claude Code remplace ces variables par les vrais chemins. S'il reste `${` dans l
 
 Elles valent à chaque instant de la conversation, quelle que soit l'étape :
 
-- **Accord après lecture.** Tu ne publies (`publish_site` sans `dry_run`) qu'après un accord explicite de la personne, donné dans un message postérieur à ta présentation (étape 4). Un accord donné d'avance ne couvre pas des avertissements qu'elle n'a pas lus. Seule exception : le cas « rien à signaler » de l'étape 4. Tu ne confirmes jamais à sa place.
-- **Au nom de qui.** Montre toujours `acting_as` avant de publier. Si la personne dit que ce n'est pas elle, ne publie pas (étape 4, « Identité »).
-- **Site existant.** Une republication repart toujours de la version enregistrée du site ([republication.md](republication.md)), jamais de ta copie.
+- **Accord après lecture.** L'accord qui permet de publier est donné dans un message postérieur à ta présentation (étape 4) : un accord donné d'avance ne couvre pas des avertissements que la personne n'a pas lus. Seule exception : le cas « rien à signaler » de l'étape 4.
+- **Au nom de qui.** Montre toujours `acting_as` avant de publier (étape 4, « Identité »).
 - **Formulaire.** Un site avec un formulaire n'est jamais publié sans savoir où vont ses réponses ; un formulaire ajouté, modifié ou retiré est toujours présenté pour accord (skill **crm-form**).
 - **Diffusion et retrait.** Rendre public un site privé, référencer un site ou le dépublier demandent ce que dit [autres-demandes.md](autres-demandes.md) : lis-le avant d'agir.
-- **Site privé.** « Privé » et « protégé par une connexion » (mot des questions posées à la personne) désignent la même chose : `private=true`, réservé à l'équipe USTS, connexion avec le compte USTS. Il est toujours non référencé, et seulement sur `usts.ai`.
+- **Site privé.** « Privé » et « protégé par une connexion » (mot des questions posées à la personne) désignent la même chose : `private=true`. Il est toujours non référencé, et seulement sur `usts.ai`.
 
 ## Choisir le déroulé
 
-- **Le nom est déjà publié** (`site_status(nom)` répond sans erreur) : c'est une **republication**. Lis [republication.md](republication.md) et suis-le : il remplace l'étape 1 ci-dessous. Une republication repart toujours de la version enregistrée du site, qui peut contenir le travail d'un collègue (n'importe qui dans l'équipe peut reprendre un site) ou d'un développeur.
+- **Le nom est déjà publié** (`site_status(nom)` répond sans erreur) : c'est une **republication**. Lis [republication.md](republication.md) et suis-le : il remplace les étapes 0 à 1 bis ci-dessous.
 - **Nouveau site** : étapes 0 à 6. L'étape 0 (adresse, domaine, référencement, protection) passe toujours en premier.
 - **Mettre sa copie (artifact) à jour avec la version en ligne, sans publier** (« mets mon artifact à jour », « récupère la dernière version du site ») : section « Mettre l'artifact à jour » de [republication.md](republication.md).
 - **Accès (privé ou public), référencement, domaine ou classement (type, tags, description) seuls, lister, état d'un site, « au nom de qui je publie », dépublier** : lis [autres-demandes.md](autres-demandes.md) et suis-le. Rien n'est republié.
@@ -78,7 +77,7 @@ Nouveau site seulement : une republication garde l'adresse et les réglages du s
 - **`sans`** (charte écartée exprès) : rien à faire, à cette étape comme aux suivantes.
 - **`autonome usts/X.Y`**, **`kit usts/X.Y`** ou **`hors-kit`** : lis [charte.md](charte.md) et suis sa section « Étape 1 ». Il dit aussi ce que la charte ajoute aux étapes 3, 4 et 5.
 
-**Site privé** : quand la personne veut un site « privé », « interne », « réservé à l'équipe » ou « pour les collègues », publie avec `private=true`. Seules les personnes connectées avec leur compte USTS le voient ; les autres sont renvoyées vers la page de connexion USTS et ne voient ni texte ni image. Une republication garde le réglage du site.
+**Site privé** : « interne », « réservé à l'équipe » ou « pour les collègues » veulent dire `private=true`.
 
 ### 1 bis. Proposer un classement
 
@@ -86,9 +85,8 @@ Chaque site porte un **type**, des **tags** et une **description**, qui servent 
 
 ### 2. Envoyer et simuler
 
-1. `create_upload_url`, puis exécute la commande `curl` fournie (zip du dossier) dans l'environnement d'exécution.
-   - `403` sur `curl` : le domaine du connecteur n'est pas autorisé. Dis à la personne d'ajouter `publish.usts.ai` dans Paramètres → Capacités → *Allowed websites*, puis réessaie.
-2. `publish_site` avec `dry_run=true` (et le nom, plus `private=true` pour un site privé, plus le classement de l'étape 1 bis). Garde la réponse : `report` (bloquants, avertissements, infos), `changes`, `confirmation_token` s'il y en a un, `warnings` (DNS), `classification`.
+Envoie le dossier et simule comme le dit le connecteur (`create_upload_url`, `curl`, `publish_site` avec `dry_run=true`, les réglages de l'étape 0 et le classement de l'étape 1 bis). Garde la réponse : `report`, `changes`, `confirmation_token`, `warnings` (DNS), `classification`.
+- `403` sur `curl` : le domaine du connecteur n'est pas autorisé. Dis à la personne d'ajouter `publish.usts.ai` dans Paramètres → Capacités → *Allowed websites*, puis réessaie.
 
 ### 3. Relire le site (audit sémantique)
 
@@ -154,8 +152,8 @@ Publié au nom de : <acting_as de la réponse>
 ### 6. Rendre l'adresse
 
 - `status: "published"` : donne l'adresse, cliquable, ses réglages (`access` de la réponse), au nom de qui elle a été publiée (`acting_as`) et, pour un nouveau site, son classement (type et tags), modifiable à tout moment. Pour un site privé, ajoute que chaque visiteur devra se connecter avec son compte USTS (une seule fois pour tous les sites privés), et que l'aperçu de partage (vignette LinkedIn, WhatsApp) ne s'affiche pas. Rien d'autre à faire.
-- `status: "in_progress"` : le déploiement continue (premier certificat HTTPS : quelques minutes). Attends 30 s (`sleep 30` dans l'environnement d'exécution), puis `site_status(nom)` ; recommence jusqu'à `online: true` (pour un site privé : il renvoie bien vers la connexion USTS) ou une erreur, 6 fois au plus, puis dis à la personne de revenir vers toi un peu plus tard.
+- `status: "in_progress"` (premier certificat HTTPS : quelques minutes) : `sleep 30` puis `site_status(nom)`, jusqu'à `online: true` ou une erreur, 6 fois au plus ; sinon, dis à la personne de revenir vers toi un peu plus tard.
 
 ## Erreurs du connecteur
 
-Un outil répond par un code d'erreur (`name_taken`, `needs_confirmation`, `conflict`, `needs_current_version`, `busy`, `deploy_failed`, `invalid_settings`…) : lis [erreurs.md](erreurs.md), qui dit quoi faire pour chacun. `not_protected` est grave (un site privé s'affiche sans connexion) : dis-le tout de suite à la personne.
+Un outil répond par un code d'erreur (`name_taken`, `needs_confirmation`, `conflict`, `needs_current_version`, `busy`, `deploy_failed`, `invalid_settings`…) : lis [erreurs.md](erreurs.md), qui dit quoi faire pour chacun. `not_protected` est grave (un site privé s'affiche sans connexion) : dis-le tout de suite à la personne, conseille-lui de ne pas diffuser l'adresse et de prévenir l'équipe technique, et propose de dépublier le site en attendant.
