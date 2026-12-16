@@ -3,7 +3,7 @@ name: publish-site
 description: Publier un site statique (artifact Claude, page HTML, zip reçu) sur un sous-domaine de usts.ai avec le connecteur USTS Publish, en relisant le contenu et en présentant les avertissements avant chaque mise en ligne. À utiliser pour publier ou mettre en ligne, republier ou mettre à jour un site existant, publier un site privé réservé à l'équipe USTS, rendre un site privé ou public, changer son référencement, lister les sites, ou dépublier.
 ---
 
-Plugin USTS Publish, version 1.20261216.1206. Si la personne demande quelle version d'USTS Publish elle utilise, donne ce numéro.
+Plugin USTS Publish, version 1.20261216.1445. Si la personne demande quelle version d'USTS Publish elle utilise, donne ce numéro.
 
 # Publier un site avec USTS Publish
 
@@ -15,6 +15,7 @@ La personne n'est pas technicienne. Parle-lui en français simple, de son site e
 
 - `<publish-site>`, le dossier de cette skill : `${CLAUDE_SKILL_DIR}`.
 - `<charte>`, le dossier de la skill **charte-usts** : `${CLAUDE_PLUGIN_ROOT}/skills/charte-usts`.
+- `<travail>`, le dossier de travail : le chemin qu'affiche `echo "${TMPDIR:-/tmp}"`, à lancer une fois puis à réutiliser tel quel, y compris pour écrire des fichiers. Dans claude.ai c'est `/tmp` ; dans le bac à sable de Claude Code, `/tmp` est refusé et c'est un dossier propre à la session. Les commandes du connecteur (`how_to_fetch`, `how_to_send`) l'utilisent déjà.
 
 Claude Code remplace ces variables par les vrais chemins. S'il reste `${` dans les lignes ci-dessus (claude.ai), `<publish-site>` est le dossier d'où tu as lu ce SKILL.md, et `<charte>` est `<publish-site>/../charte-usts`. En dernier recours seulement, cherche le script : `find /mnt /tmp "$HOME" -path '*/charte-usts/scripts/charte.py' 2>/dev/null | head -1`. Ne cherche jamais dans tout le disque (`find /`) : c'est très lent.
 
@@ -66,13 +67,13 @@ Nouveau site seulement : une republication garde l'adresse et les réglages du s
 
 ### 1. Rassembler le site dans un dossier
 
-Écris les fichiers du site dans `/tmp/<nom>/nouveau/`, `index.html` à la racine, avec ses images, styles et scripts à côté (chemins relatifs).
+Écris les fichiers du site dans `<travail>/<nom>/nouveau/`, `index.html` à la racine, avec ses images, styles et scripts à côté (chemins relatifs).
 
 - **Artifact HTML** : son contenu devient `index.html`. Images jointes par la personne : copie-les dans le dossier et pointe-les en chemin relatif.
 - **Artifact React** : une page autonome est nécessaire. Réécris-le en HTML/CSS/JS ; à défaut, empaquette-le (esbuild) en un seul fichier JS local. Les fonctions propres aux artifacts (`window.claude`, `window.storage`) n'existent pas en ligne : remplace-les.
 - **Zip reçu** : décompresse-le tel quel ; si tout est dans un unique sous-dossier, c'est lui la racine.
 
-**Charte USTS.** Le dossier rassemblé, lis son état : `python3 <charte>/scripts/charte.py etat /tmp/<nom>/nouveau`, (`<charte>` : section « Chemins »). Garde la réponse pour les étapes 3 à 5.
+**Charte USTS.** Le dossier rassemblé, lis son état : `python3 <charte>/scripts/charte.py etat <travail>/<nom>/nouveau`, (`<charte>` : section « Chemins »). Garde la réponse pour les étapes 3 à 5.
 
 - **`sans`** (charte écartée exprès) : rien à faire, à cette étape comme aux suivantes.
 - **`autonome usts/X.Y`**, **`kit usts/X.Y`** ou **`hors-kit`** : lis [charte.md](charte.md) et suis sa section « Étape 1 ». Il dit aussi ce que la charte ajoute aux étapes 3, 4 et 5.
@@ -145,7 +146,7 @@ Publié au nom de : <acting_as de la réponse>
 
 ### 5. Corriger ou publier
 
-- **Corrections demandées** : modifie les fichiers dans `/tmp/<nom>/nouveau/`, renvoie-les (nouveau `create_upload_url`) et reprends à l'étape 2. Le rapport et le jeton changent : tu présentes à nouveau ce qui reste.
+- **Corrections demandées** : modifie les fichiers dans `<travail>/<nom>/nouveau/`, renvoie-les (nouveau `create_upload_url`) et reprends à l'étape 2. Le rapport et le jeton changent : tu présentes à nouveau ce qui reste.
   - **Site au kit** : section « Étape 5 » de [charte.md](charte.md).
 - **Accord explicite de la personne**, donné dans un message postérieur à la liste (« oui », « publie », « publie tel quel ») : `publish_site` sans `dry_run`, avec les mêmes paramètres, plus `confirm=<confirmation_token>` si le connecteur en a donné un.
 

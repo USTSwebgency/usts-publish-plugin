@@ -6,9 +6,9 @@ Sommaire : Étape 1, préparer le dossier · Étape 3, relire · Étape 4, prés
 
 ## Étape 1 : préparer le dossier
 
-- **`autonome usts/X.Y`** : page faite aux couleurs USTS en artifact, le kit est intégré à la page. Remets-la en fichiers : `python3 <charte>/scripts/charte.py extraire /tmp/<nom>/nouveau` (section « Publier » de `<charte>/environnements/claude-ai.md`). Le site part avec une page qui pointe vers `charte/` et le dossier `charte/` officiel, jamais avec la page autonome. Refus (le kit a été retouché dans la page) : rien n'est écrit ; régénère la page autonome depuis sa source avec `integrer`, recopie-la en `index.html`, puis recommence. Sans source (artifact d'une autre conversation, page reçue d'un collègue) : refais la page comme le cas « Page hors kit » de la skill charte-usts (gabarit, contenu et `<style>` propre de la page repris, jamais le bloc `usts-charte`), montre-la, puis recommence avec elle.
-- **`kit usts/X.Y`** : le site est déjà en fichiers. Ne touche jamais à `charte/` ; s'il manque, `python3 <charte>/scripts/charte.py installer /tmp/<nom>/nouveau` le dépose à la version du site.
-- Dans ces deux cas, pose d'office la typographie française (espaces insécables, texte visible seulement) : `python3 <charte>/scripts/charte.py typo /tmp/<nom>/nouveau`. Une republication la limite aux pages changées ([republication.md](republication.md), étape 3). Ce n'est pas un point à faire valider : annonce-le en une ligne à l'étape 4 si le script a changé quelque chose.
+- **`autonome usts/X.Y`** : page faite aux couleurs USTS en artifact, le kit est intégré à la page. Remets-la en fichiers : `python3 <charte>/scripts/charte.py extraire <travail>/<nom>/nouveau` (section « Publier » de `<charte>/environnements/claude-ai.md`). Le site part avec une page qui pointe vers `charte/` et le dossier `charte/` officiel, jamais avec la page autonome. Refus (le kit a été retouché dans la page) : rien n'est écrit ; régénère la page autonome depuis sa source avec `integrer`, recopie-la en `index.html`, puis recommence. Sans source (artifact d'une autre conversation, page reçue d'un collègue) : refais la page comme le cas « Page hors kit » de la skill charte-usts (gabarit, contenu et `<style>` propre de la page repris, jamais le bloc `usts-charte`), montre-la, puis recommence avec elle.
+- **`kit usts/X.Y`** : le site est déjà en fichiers. Ne touche jamais à `charte/` ; s'il manque, `python3 <charte>/scripts/charte.py installer <travail>/<nom>/nouveau` le dépose à la version du site.
+- Dans ces deux cas, pose d'office la typographie française (espaces insécables, texte visible seulement) : `python3 <charte>/scripts/charte.py typo <travail>/<nom>/nouveau`. Une republication la limite aux pages changées ([republication.md](republication.md), étape 3). Ce n'est pas un point à faire valider : annonce-le en une ligne à l'étape 4 si le script a changé quelque chose.
 - **`hors-kit`** (aucune balise `usts:charte`) : rien à faire ici ; l'étape 3 dit quoi proposer.
 
 ## Étape 3 : relire
@@ -39,7 +39,7 @@ Prépare la proposition « Mettre ce site aux couleurs USTS ? » de l'étape 4, 
 - La typographie posée d'office (étape 1) tient en une ligne : « Typographie : espaces insécables posées (avant : ; ! ?, dans « » et dans les prix). »
 - Les constats du connecteur sur la charte, en langage courant :
   - `charte_modifiee` : « Les fichiers de la charte USTS du site ont été retouchés (<fichiers>) : il ne serait plus aux couleurs officielles. » → remettre les fichiers officiels (`charte.py installer`, qui garde la version du site) et, si l'effet voulu respecte la charte, l'obtenir dans le `<style>` de la page.
-  - `charte_ancienne` : « Le site utilise la charte USTS <X> ; la version <Y> est sortie. » → question à choix **Passer à la charte <Y>** (recommandé) ou **Garder la charte <X>**. Pour passer : remplace `usts/<X>` par `usts/<Y>` dans la balise `usts:charte` de chaque page, `charte.py installer /tmp/<nom>/nouveau --version <Y>`, relis la page contre les règles de <Y> (`charte.py consignes --version <Y>`), montre-la, puis reprends à l'étape 2. Garder : rien ne change, le site reste conforme à sa version.
+  - `charte_ancienne` : « Le site utilise la charte USTS <X> ; la version <Y> est sortie. » → question à choix **Passer à la charte <Y>** (recommandé) ou **Garder la charte <X>**. Pour passer : remplace `usts/<X>` par `usts/<Y>` dans la balise `usts:charte` de chaque page, `charte.py installer <travail>/<nom>/nouveau --version <Y>`, relis la page contre les règles de <Y> (`charte.py consignes --version <Y>`), montre-la, puis reprends à l'étape 2. Garder : rien ne change, le site reste conforme à sa version.
 
 ### Site hors kit : proposer la charte
 
@@ -50,7 +50,7 @@ Ajoute à l'appel de « Que fait-on ? » une seconde question, **Mettre ce site 
 
 Sans outil de choix, c'est le dernier point de la liste, avec ces trois réponses. Suites :
 - **Mettre aux couleurs** : suis la section « Modifier une page existante », cas « Page hors kit », de la skill charte-usts, pour **chaque page HTML** du site (les images et autres fichiers restent ; les feuilles de style propres au site ne servent plus). Montre les nouvelles pages, puis reprends à l'étape 1 avec elles. Au-delà de trois pages, c'est une refonte : propose plutôt de la faire à part, après cette publication, et suis la réponse à « Que fait-on ? » pour celle-ci. La réponse à « Que fait-on ? » ne vaut pas accord pour cette nouvelle version : tu la présentes de nouveau.
-- **Garder ce style** : `python3 <charte>/scripts/charte.py ecarter /tmp/<nom>/nouveau`, renvoie et resimule, puis suis la réponse à « Que fait-on ? », la balise étant le seul changement ; annonce-la en une ligne.
+- **Garder ce style** : `python3 <charte>/scripts/charte.py ecarter <travail>/<nom>/nouveau`, renvoie et resimule, puis suis la réponse à « Que fait-on ? », la balise étant le seul changement ; annonce-la en une ligne.
 - **Pas maintenant** : suis la réponse à « Que fait-on ? ».
 
 ## Étape 5 : corriger

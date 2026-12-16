@@ -40,7 +40,11 @@ def is_text(*contents):
 
 
 def merge_text(base, depot, version):
-    """Fusion ligne à ligne (git merge-file, sinon diff3). Renvoie (contenu, conflits)."""
+    """Fusion ligne à ligne (git merge-file, sinon diff3). Renvoie (contenu, conflits).
+
+    Un outil qui échoue sans le dire (par exemple /usr/bin/git sous macOS dans un bac à sable,
+    qui ne rend rien) ne doit jamais produire un fichier vide : un résultat incohérent fait
+    essayer l'outil suivant, puis arrête la fusion avec une erreur."""
     with tempfile.TemporaryDirectory() as t:
         paths = []
         for name, c in (("version", version), ("base", base), ("depot", depot)):
@@ -48,19 +52,24 @@ def merge_text(base, depot, version):
             with open(p, "wb") as f:
                 f.write(c or b"")
             paths.append(p)
-        if shutil.which("git"):
-            cmd = ["git", "merge-file", "-p", "-L", "version de la personne", "-L", "version de départ",
-                   "-L", "version enregistrée", *paths]
-        elif shutil.which("diff3"):
-            cmd = ["diff3", "-m", "-L", "version de la personne", "-L", "version de départ",
-                   "-L", "version enregistrée", *paths]
-        else:
+        labels = ["-L", "version de la personne", "-L", "version de départ", "-L", "version enregistrée"]
+        tools = [cmd for cmd in (["git", "merge-file", "-p", *labels, *paths], ["diff3", "-m", *labels, *paths])
+                 if shutil.which(cmd[0])]
+        if not tools:
             sys.exit("Ni git ni diff3 ne sont disponibles : fusion impossible.")
-        r = subprocess.run(cmd, capture_output=True)
-        if r.returncode < 0 or r.returncode > 127 or (cmd[0] == "diff3" and r.returncode == 2):
-            sys.exit(f"Échec de la fusion : {r.stderr.decode(errors='replace')}")
-        conflicts = r.stdout.count(b"\n<<<<<<< ") + r.stdout.startswith(b"<<<<<<< ")
-        return r.stdout, conflicts
+        failures = []
+        for cmd in tools:
+            r = subprocess.run(cmd, capture_output=True)
+            out = r.stdout
+            conflicts = out.count(b"\n<<<<<<< ") + out.startswith(b"<<<<<<< ")
+            if cmd[0] == "git":
+                ok = 0 <= r.returncode <= 127 and r.returncode == conflicts
+            else:
+                ok = r.returncode in (0, 1) and (r.returncode == 1) == (conflicts > 0)
+            if ok and (out or not (depot or version)):
+                return out, conflicts
+            failures.append(f"{cmd[0]} (code {r.returncode}) : {r.stderr.decode(errors='replace').strip()[-300:] or 'aucune sortie'}")
+        sys.exit("Échec de la fusion, aucun fichier fiable produit :\n  " + "\n  ".join(failures))
 
 
 def main():
